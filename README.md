@@ -1,127 +1,129 @@
-# Token Lens · DSH Token 用量观测
+# Token Lens · Token Usage for DeepSeek Harness
 
 > **Token Lens is a native DeepSeek Harness dashboard for real token usage across your local sessions.**
-> 把本机 DSH 会话里真实的 Token 用量变成一张可读、可筛选、可下钻的仪表盘。
+> Turn the token usage in your local DSH session logs into a readable, filterable, drillable dashboard.
+
+**English** | [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3BA08E.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.3-blue.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
-![Token Lens 浅色主题预览（示例数据）](docs/screenshots/token-lens-light.png)
+![Token Lens light theme preview (sample data)](docs/screenshots/token-lens-light.png)
 
 <details>
-<summary>深色主题预览</summary>
+<summary>Dark theme preview</summary>
 
-![Token Lens 深色主题预览（示例数据）](docs/screenshots/token-lens-dark.png)
+![Token Lens dark theme preview (sample data)](docs/screenshots/token-lens-dark.png)
 
 </details>
 
-> 预览图是使用本仓库 `src/client` 的组件渲染、填入示例数据与示例单价后生成，不是真实 DSH 窗口截图；真实界面由 DSH 的原生主题、侧边栏与主面板槽位承载。
+> The previews were rendered from this repository's `src/client` with sample data and sample prices; they are not screenshots of a running DSH window. In DSH, the page uses the host's native theme, sidebar, and main-panel slot.
 
-## 为什么是 Token Lens
+## Why Token Lens
 
-DSH 自带的用量视图能告诉你当前会话用了多少；Token Lens 想回答的是更长时间尺度的问题：**最近 30/90 天哪些会话、模型、时间和 Token 类型吃掉了最多的量？** 所有数字都来自本机 DSH 的真实会话日志，没有演示数据，也不内置虚构价格。
+DSH's built-in usage view tells you what the current session has used. Token Lens answers the longer-term questions: **over the last 30 or 90 days, which sessions, models, dates, and token types consumed the most?** Every number comes from real local DSH session logs. There is no demo data and no fabricated pricing.
 
-- **入口**：安装后在 DSH 左侧栏出现「Token 用量」（英文界面：Token usage），点击打开完整仪表盘。
-- **7 / 30 / 90 天**范围，以及“全部模型 / 单模型”筛选；筛选作用于整页，详情抽屉也继承当前范围与模型。
-- **Hero 总览**：总 Token、较前一个等长周期、日均、单日峰值、有用量会话数，以及可悬停/键盘读数的「消耗节奏」折线。
-- **KPI**：输入 Token、输出 Token、缓存命中率、费用（仅在配置单价后显示估算）。
-- **趋势**：堆叠 / 累计切换、图例显隐、键盘遍历数据点；点击（或 Enter）把日期/周筛选应用到会话表。日期柱筛选**只**影响表格，不会偷偷改掉上面的总量。
-- **用量构成**：未缓存输入、缓存读取、缓存写入、输出的环图，可聚焦某一类型。
-- **模型用量**：Token / 费用视角切换；点击模型聚焦全页。
-- **会话明细**：搜索、排序、分页、CSV 导出；窄内容区会切换成卡片布局并保留排序控件。
-- **会话详情**：逐轮用量图（附可展开的数据表）、构成、统计和费用拆分；长会话展示最近 16 轮并明确标出总数。
-- **可访问性**：语义化标题、键盘操作、焦点陷阱/归还、抽屉背景 `inert`、`aria-live` 结果提示、可展开的逐轮数据表；支持 `prefers-reduced-motion`。
-- **原生主题**：全部样式使用 DSH `--dsw-*` 变量并跟随明暗主题；绿色统一为 `#3BA08E`，数据系列只使用图表/标记用途。页面在 Shadow DOM 中运行，不使用 iframe，不污染宿主样式。
-- **所有 Token 数字都是带千分位逗号的完整整数**（例如 `9,534,330`），不使用 K/M/B；金额为人民币两位小数。
+- **Entry point**: after installation, **Token usage** (Chinese UI: Token 用量) appears in the DSH sidebar and opens a full dashboard.
+- **7 / 30 / 90-day ranges** plus an “all models / single model” filter. The filter applies to the whole page, including the session drawer.
+- **Hero overview**: total tokens, comparison with the previous period of the same length, daily average, peak day, sessions with usage, and a sparkline you can explore with a mouse or keyboard.
+- **KPIs**: input tokens, output tokens, cache hit rate, and cost (only estimated when prices are configured).
+- **Trends**: stacked / cumulative modes, legend toggles, keyboard navigation through data points; click (or press Enter) on a date/week bar to filter the session table. Date-bar filtering affects **only** the table and never silently changes the headline totals.
+- **Usage composition**: a donut for uncached input, cache read, cache write, and output; each slice can be focused.
+- **Model breakdown**: token / cost views; click a model to focus the whole page.
+- **Session table**: search, sort, pagination, CSV export; narrow content areas switch to a card layout that keeps sorting available.
+- **Session details**: a per-turn usage chart (with an expandable data table), composition, stats, and a cost breakdown. Long sessions show the latest 16 turns and state the total turn count.
+- **Accessibility**: semantic headings, keyboard support, focus trapping/restoration, `inert` background behind the drawer, `aria-live` table updates, and an expandable per-turn data table; respects `prefers-reduced-motion`.
+- **Native theme**: all styles consume DSH `--dsw-*` tokens and follow the host's light/dark theme. The accent green is consistently `#3BA08E`, reserved for charts and marks. The page runs in a Shadow DOM without an iframe and does not leak styles into the host.
+- **Full integer token values with thousands separators** (e.g. `9,534,330`) — never K/M/B. Cost amounts are shown in CNY with two decimals.
 
-## 安装
+## Installation
 
-要求：**DSH 0.3.0-rc.3**（`engines.dsh: ^0.3.0-rc.3`）。本插件以 Git 仓库形式分发，不依赖 npm 发布。
+Requires **DSH 0.3.0-rc.3** (`engines.dsh: ^0.3.0-rc.3`). Token Lens is distributed as a Git repository, not as an npm package.
 
-### 方式 A：从 GitHub 安装（推荐）
+### Option A — install from GitHub (recommended)
 
-在 DSH 的 **插件管理页 → Add plugin** 中填入 Git 地址：
+In the DSH **Plugins page → Add plugin**, enter the Git address:
 
 ```text
 github:sxfang32/dsh-plugin
 ```
 
-或者在终端使用 DSH CLI（`--profile` 换成你的 profile 名，Desktop 安装是 `desktop`，Web 常见是 `web`）：
+Or use the DSH CLI (`desktop` is the Desktop app profile; Web installations usually use `web`):
 
 ```bash
 dsh plugin --profile desktop add github:sxfang32/dsh-plugin
 ```
 
-安装后请确认 `token-lens` 处于启用状态；侧边栏出现「Token 用量」即可使用。如果 DSH 客户端尚未刷新，重新打开或刷新 DSH 窗口。
+Make sure the `token-lens` plugin is enabled after installation. Once **Token usage** appears in the sidebar, you are ready to go. If the DSH client has not refreshed yet, reopen or refresh the DSH window.
 
-### 方式 B：本地源码安装
+### Option B — install from local source
 
 ```bash
 git clone https://github.com/sxfang32/dsh-plugin.git
 dsh plugin --profile desktop add /absolute/path/to/dsh-plugin
 ```
 
-### 更新与移除
+### Updating and removal
 
 ```bash
-# 查看已安装 bundle / 插件状态
+# inspect installed bundles / plugin status
 dsh plugin --profile desktop list
 ```
 
-要更新 Git 安装，推荐在 Git 地址后固定完整 commit：
+For a Git installation, pin a full commit for updates:
 
 ```text
 github:sxfang32/dsh-plugin#<40-char-commit>
 ```
 
-卸载插件会移除侧边栏入口；不会删除你的 DSH 会话日志。若之前配置过模型单价覆盖，请按 DSH 的配置方式清理。
+Removing the plugin removes the sidebar entry; it does not delete your DSH session logs. If you configured model price overrides, clean them up according to your DSH configuration workflow.
 
-## 数据是怎么来的
+## How the data is collected
 
-Host 入口是 `index.js`，纯聚合逻辑在 `src/host/usage.js`。只通过 DSH 已公开的服务读取本机数据：
+The Host entry point is `index.js`; the pure aggregation logic lives in `src/host/usage.js`. It only reads local data through public DSH services:
 
-1. `ctx.sessionController.list({}, signal)` 获取当前可见会话摘要；跳过 `blank` 会话和摘要已明确为零用量的会话。
-2. 对候选会话调用 `ctx.sessionQuery.observeSession(id, { projectionMode: 'none' })`，读取事件并**立即**折叠为用量样本，随后释放 observation；最多 5 个并发。
-3. 折叠规则与 DSH `tokenUsage` 投影一致：
-   - `assistant/attempt`、`assistant/message` 携带的 `usage` 样本；`assistant/message.data.usage` 优先，否则取 `stream` 中最后一个 `usage` chunk。
-   - 同一 `turn/step` 的新样本替换旧样本；`llm/retry-started` 命中当前 `turn/step` 时关闭替换槽，重试样本另行累加。
-   - 模型归属优先 `assistant/message.message.source` 的 provider/model，否则取最近一次 `request/header`。
-4. 每个样本按**事件时间**映射到浏览器本地时区的自然日；不按会话创建日归并。会话标题取最新 `session/title` 事件。
-5. 数据窗口按当前范围按需加载：7 天 → 最近 19 天、30 天 → 最近 65 天、90 天 → 最近 185 天（当前范围 + 前一个等长周期 + 少量时区边界余量）。
+1. `ctx.sessionController.list({}, signal)` returns summaries of the currently visible sessions. Blank sessions and sessions whose summary already reports zero usage are skipped.
+2. Candidate sessions are read with `ctx.sessionQuery.observeSession(id, { projectionMode: 'none' })`. Events are folded into usage samples **immediately** and the observation is released; at most 5 readers run concurrently.
+3. Folding follows the same rules as DSH's `tokenUsage` projection:
+   - Usage samples come from `assistant/attempt` and `assistant/message` events. `assistant/message.data.usage` takes precedence; otherwise the last `usage` chunk in `stream` is used.
+   - A newer sample for the same `turn/step` replaces the old one; `llm/retry-started` closes the replacement slot for the current `turn/step`, so retried attempts add instead of replace.
+   - Model attribution prefers `assistant/message.message.source` (provider/model), falling back to the latest `request/header`.
+4. Each sample is mapped to a local calendar day by **event time**, not by session creation date. Session titles come from the latest `session/title` event.
+5. The data window is loaded on demand: 7 days → last 19 days, 30 days → last 65 days, 90 days → last 185 days (the selected range + the previous period of equal length + a small timezone margin).
 
-字段口径：
+Metric definitions:
 
-- 输入 Token = 未缓存输入 + 缓存读取 + 缓存写入
-- 输出 Token = 输出
-- 总量 = 输入 + 输出
-- 缓存命中率 = 缓存读取 / 输入 Token
-- 轮次 = 当前范围与模型筛选下，有结算用量的不同 `turn` 数（缺失 `turn` 时退回 `step`）
+- Input tokens = uncached input + cache read + cache write
+- Output tokens = output
+- Total = input + output
+- Cache hit rate = cache read / input tokens
+- Turns = distinct `turn` values with settled usage in the current range/model filter (falls back to `step` when `turn` is missing)
 
-### 加载方式与边界
+### Loading behavior and boundaries
 
-- 默认 30 天视图只读取最近 65 天内有更新的会话；切换到更大范围时在页面内原地加载（可取消，失败保留原视图）。
-- 快照按数据窗口缓存 20 秒；若已有更宽窗口则直接复用。刷新按钮会强制重读当前范围。
-- 不会长期保留完整原始日志；读取时立即折叠。
-- 某个会话读取失败会被记录为 warning，页面显示可见警告（数据可能不完整），其余会话照常显示。
-- “今天”是未走完的本地自然日；日均按整个范围天数计算，因此当天视图的日均通常偏低。
-- 只统计当前可见会话；子代理/侧会话若在可见列表中，其用量会计入，且每个样本只计一次。模型筛选下，跨模型会话只累计所选模型的样本。
+- The default 30-day view reads only sessions updated in the last 65 days. Switching to a larger range loads it in place on the page (cancellable; a failure keeps the previous view).
+- Snapshots are cached per data window for 20 seconds; an already cached wider window is reused directly. The refresh button forces a re-read of the current range.
+- Full raw logs are not retained; they are folded immediately while reading.
+- If a session cannot be read, it is reported as a warning and the page shows a visible notice that the statistics may be incomplete; other sessions are still shown.
+- “Today” is a partial local day. The daily average uses the full number of days in the range, so it is naturally lower when looking at today.
+- Only currently visible sessions are counted. Subagent/side sessions in that list count too, and each usage sample is counted once. With a model filter, a multi-model session contributes only its samples for the selected model.
 
-## 隐私与安全
+## Privacy and security
 
-- 页面**不访问网络**，不上传会话内容；全部聚合在本机完成。
-- Host 的 `connection.rpc.handle('/token-lens', …)` 仅接受 `peer.principal.kind === 'owner'`；非 owner 返回 `token-lens/forbidden`。
-- 只读会话列表与事件，不会重命名、删除或发送会话，也不会修改 profile。
-- 页面不读取消息正文；只发送会话标题、时间戳、模型/提供方标识与用量桶。
-- 页面运行在 Shadow DOM 中，生命周期由 React slot 组件管理；卸载时会取消请求、移除观察者并清空资源。
+- The page makes **no network requests** and uploads no session content; all aggregation happens locally.
+- The Host's `connection.rpc.handle('/token-lens', …)` channel only accepts `peer.principal.kind === 'owner'`; other callers get `token-lens/forbidden`.
+- Sessions and events are read-only. Token Lens never renames, deletes, or sends sessions and does not modify your profile.
+- Page data contains only session titles, timestamps, model/provider identifiers, and usage buckets — never message bodies.
+- The page runs in a Shadow DOM with a React slot component lifecycle; on unmount it aborts requests, removes observers, and clears its resources.
 
-## 可选：配置模型单价
+## Optional: configure model prices
 
-**默认不启用费用估算**，没有内置“演示单价”。未配置时，费用 KPI 显示 `—`，模型面板的“费用”切换禁用，详情抽屉说明费用未配置。配置后会出现估算费用、缓存节省、模型费用视图和逐项费用拆分。
+**Cost estimation is disabled by default.** There are no built-in “demo prices.” Without configuration, the cost KPI shows `—`, the model panel's Cost view is disabled, and the drawer explains that prices are not configured. Once prices are configured, you get estimated cost, cache savings, a cost view for models, and itemized cost in the drawer.
 
-单价单位为 **人民币 / 每百万 tokens**，键可以是裸模型 id 或 `provider/model`（后者优先）。在当前 DSH 中，可以通过 profile 的 `cordis.patch.yml` 覆盖 bundle 行 `token-lens` 的配置（不同 DSH 版本的配置界面可能不同）：
+Prices are in **CNY per million tokens**. Keys may be bare model IDs or `provider/model` (the latter wins). In current DSH versions, override the `token-lens` bundle row's config in your profile's `cordis.patch.yml` (the available configuration UI may vary by DSH version):
 
 ```yaml
-# 示例：以实际供应商账单为准；不是内置价格
+# Example only — use your provider's actual prices; these are not built-in prices.
 - id: token-lens
   config:
     prices:
@@ -137,43 +139,45 @@ Host 入口是 `index.js`，纯聚合逻辑在 `src/host/usage.js`。只通过 D
         output: 16
 ```
 
-- 四个字段必须同时存在且为非负数；缺失或非法的模型视为未定价。
-- 部分模型定价时费用 KPI 标注“部分模型未配置单价”，只累加已定价样本；未定价模型显示 `—`，不会显示成 `¥0.00`。
-- 详情中若会话包含未定价样本，会明确说明费用不完整。
-- 费用只基于上述 Token 桶与单价，不包含订阅、最低消费、折扣或汇率；实际账单以供应商为准。
+- All four fields must be present and non-negative; models with missing or invalid rates are unpriced.
+- With partial pricing, the cost KPI says “some models are not priced” and only priced samples are summed. Unpriced models show `—`, never `¥0.00`.
+- A session containing unpriced samples is clearly marked as an incomplete cost estimate.
+- Cost is based only on these token buckets and rates. It excludes subscriptions, minimums, discounts, and exchange rates; the actual invoice prevails.
 
-## 开发
+## Development
 
-运行时文件：
+Runtime files:
 
-- `index.js`：Host 入口，注册用量 RPC
-- `src/host/usage.js`：纯函数聚合（可单独测试）
-- `src/client/{template.html,styles.css,app.js,entry.js}`：Client 源
-- `client.js`：由 `scripts/build-client.mjs` 生成的单文件 Client bundle
-- `locale/{zh,en}.json`、`icon.svg`：插件管理器展示元数据
+- `index.js` — Host entry point, registers the usage RPC
+- `src/host/usage.js` — pure aggregation helpers (tested separately)
+- `src/client/{template.html,styles.css,app.js,entry.js}` — Client source
+- `client.js` — single-file Client bundle generated by `scripts/build-client.mjs`
+- `locale/{zh,en}.json`, `icon.svg` — plugin manager display metadata
 
 ```bash
-npm install            # 安装测试用 playwright-core
-npm run build          # 重新生成 client.js
-npm test               # Host 聚合与 RPC 单元测试（17 项）
-npm run test:ui        # 组件级交互检查（19 项，需要本机 Chrome）
+npm install            # playwright-core for the UI checks
+npm run build          # regenerate client.js
+npm test               # Host aggregation and RPC tests (17)
+npm run test:ui        # component-level interaction checks (19; requires Chrome)
 node --check index.js && node --check client.js
 ```
 
-`tests/verify-client.mjs` 使用无头 Chrome 在 Shadow DOM 挂载环境中直接跑 `src/client/app.js`，以模拟 RPC + 示例快照检查加载/重试、真实数据聚合、筛选、图表、表格、抽屉、定价、CSV、主题、按需加载与容器响应式；它使用 `tests/fixtures/dsh-theme` 中的 DSH 原生主题变量作为测试夹具，**不是**在安装后的 DSH 中进行的端到端 UI 验证。`tests/*.test.mjs` 覆盖 Host 折叠、模型归属、窗口、按范围加载、凭据权限、缓存和错误。
+`tests/verify-client.mjs` mounts `src/client/app.js` in a Shadow DOM with a mocked RPC and sample snapshots, then runs headless Chrome checks for loading/retries, real-data aggregation, filters, charts, table, drawer, pricing, CSV, theme, on-demand loading, and container responsiveness. It uses copies of DSH's native theme tokens in `tests/fixtures/dsh-theme` as test fixtures and is **not** an end-to-end UI test inside an installed DSH. `tests/*.test.mjs` cover Host folding, model attribution, windows, range loading, owner checks, caching, and errors.
 
-本仓库不存放真实用户会话数据；测试使用合成 fixture。
+This repository contains no real user session data; tests use synthetic fixtures.
 
-## 已知限制
+## Known limitations
 
-- 当前版本已经通过 Host 单元测试、Client 组件检查和本机安装后的 Host 聚合调用验证；**在真实 DSH 窗口中的人工视觉/点击验收仍需补做**。如果你发现布局或交互问题，欢迎提 Issue 或 PR。
-- 90 天视图首次读取需要扫描最近 185 天有更新的会话；在历史很多的本地环境里可能需十余秒（当前版本没有持久化按会话明细索引）。30 天视图通常只需约 0.3 秒（取决于硬件与语料）。
-- 最大数据窗口 185 天，界面最大范围 90 天；更早历史不显示。
-- 页面文案目前以中文为主；侧边栏标签与插件元数据提供中英文。
-- 费用是可选、用户配置的估算，不是账单。
-- 没有 `usage` 事件的旧日志不会凭空估算。
-- 面向 DSH `0.3.0-rc.3`；DSH 升级后需按 `engines.dsh` 重新检查兼容性。
+- The current release has passed Host unit tests, Client component checks, and local Host aggregation on an installed plugin. **A hands-on visual/click review inside a real DSH window is still pending.** If you find layout or interaction issues, please open an issue or PR.
+- The first 90-day load scans sessions updated in the last 185 days; on machines with a large history it can take around ten seconds (there is no persistent per-session detail index yet). The 30-day view is usually about 0.3 seconds, depending on hardware and corpus.
+- Maximum data window is 185 days and the UI supports up to 90 days; older history is not shown.
+- Most UI copy is currently Chinese; sidebar labels and plugin metadata are available in Chinese and English.
+- Cost is an optional, user-configured estimate, not a bill.
+- Old logs without `usage` events are not estimated.
+- Built for DSH `0.3.0-rc.3`; after upgrading DSH, check compatibility against `engines.dsh`.
 
 ## License
 
 [MIT](LICENSE) © 2026 sxfang32
+
+Token Lens is a community project, not an official DeepSeek product.
