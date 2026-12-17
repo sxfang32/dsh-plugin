@@ -1,0 +1,67 @@
+{
+  "name": "dsh-token-lens",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Token Lens — a native DeepSeek Harness dashboard for real token usage across local sessions.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "token-usage",
+    "dashboard",
+    "observability"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sxfang32/dsh-plugin.git"
+  },
+  "homepage": "https://github.com/sxfang32/dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/sxfang32/dsh-plugin/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src/host/usage.js",
+    "src/client",
+    "scripts/build-client.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "node tests/verify-client.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.62.1"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

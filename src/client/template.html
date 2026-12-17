@@ -1,0 +1,161 @@
+<div id="pageShell">
+  <header class="topbar">
+    <div class="brand" aria-label="Token Lens">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+          <rect width="40" height="40" rx="12" fill="currentColor"></rect>
+          <circle cx="19.5" cy="20.5" r="9" fill="none" stroke="var(--accent)" stroke-width="2.2"></circle>
+          <path d="M19.5 11.5a9 9 0 0 1 8.7 6.7" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"></path>
+          <circle cx="28" cy="11.2" r="2.8" fill="var(--accent)"></circle>
+        </svg>
+      </span>
+      <div class="brand-copy">
+        <h1 class="brand-name">Token Lens</h1>
+        <span class="brand-sub">DEEPSEEK HARNESS</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="data-meta" id="dataMeta"></span>
+      <button id="refreshBtn" class="icon-btn refresh-btn" type="button" aria-label="刷新用量数据" title="刷新用量数据">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.3 6.2"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="toolbar" aria-label="仪表盘筛选">
+      <div class="segmented range-group" id="rangeGroup" role="group" aria-label="时间范围">
+        <button type="button" data-range="7" aria-pressed="false">7 天</button>
+        <button type="button" data-range="30" aria-pressed="true">30 天</button>
+        <button type="button" data-range="90" aria-pressed="false">90 天</button>
+      </div>
+      <span class="date-range" id="dateRange" aria-live="polite"></span>
+      <span class="toolbar-grow"></span>
+      <label class="model-field" for="modelSelect">
+        <span class="model-field-label">模型</span>
+        <span class="select-shell">
+          <select id="modelSelect" aria-label="按模型筛选">
+            <option value="all">全部模型</option>
+          </select>
+          <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </label>
+    </section>
+
+    <div id="dataWarning" class="data-warning" role="status" hidden></div>
+
+    <section id="heroSection" class="hero" aria-label="用量总览"></section>
+
+    <section id="kpiSection" class="kpi-grid" aria-label="关键指标"></section>
+
+    <div class="primary-grid">
+      <article id="trendPanel" class="panel trend-panel" aria-labelledby="trendTitle"></article>
+      <article id="mixPanel" class="panel mix-panel" aria-labelledby="mixTitle"></article>
+    </div>
+
+    <div class="secondary-grid">
+      <article id="modelPanel" class="panel model-panel" aria-labelledby="modelTitle"></article>
+      <article id="signalPanel" class="panel signal-panel" aria-labelledby="signalTitle"></article>
+    </div>
+
+    <section id="tablePanel" class="panel table-panel" aria-labelledby="tableTitle">
+      <header class="panel-head table-head">
+        <div class="panel-title-block">
+          <span class="eyebrow">SESSIONS</span>
+          <h2 id="tableTitle">会话明细</h2>
+        </div>
+        <div class="table-actions">
+          <label class="search-box">
+            <span class="sr-only">搜索会话标题或 ID</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.4"></circle>
+              <path d="m15.5 15.5 4.2 4.2"></path>
+            </svg>
+            <input id="sessionSearch" type="search" placeholder="搜索会话标题或 ID" autocomplete="off" spellcheck="false">
+          </label>
+          <button id="exportBtn" class="btn secondary export-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4.3-4.3M12 15l-4.3-4.3M4 17.5v1.7A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.7"></path>
+            </svg>
+            <span>导出 CSV</span>
+          </button>
+          <div class="sort-control" role="group" aria-label="会话排序">
+            <span class="select-shell sort-select">
+              <select id="sortSelect" aria-label="排序字段">
+                <option value="date">按时间</option>
+                <option value="total">按总量</option>
+                <option value="input">按输入</option>
+                <option value="output">按输出</option>
+                <option value="cacheHit">按缓存命中</option>
+              </select>
+              <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <button id="sortDirBtn" class="icon-btn sort-dir-btn" type="button" aria-label="切换排序方向" title="切换排序方向">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4.4 6.6 8 3l3.6 3.6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="table-meta" id="tableMeta"></div>
+      <span id="tableLive" class="sr-only" aria-live="polite"></span>
+
+      <div class="table-scroll" role="region" aria-label="会话用量表格" tabindex="0">
+        <table class="session-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-session">会话</th>
+              <th scope="col" class="col-model">模型</th>
+              <th scope="col" class="num col-date" data-sort-col="date" aria-sort="descending">
+                <button class="sort-btn" type="button" data-sort="date" title="按时间排序">时间<span class="sort-arrow" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="num col-total" data-sort-col="total">
+                <button class="sort-btn" type="button" data-sort="total" title="按总量排序">总量<span class="sort-arrow" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="num col-input" data-sort-col="input">
+                <button class="sort-btn" type="button" data-sort="input" title="按输入排序">输入<span class="sort-arrow" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="num col-output" data-sort-col="output">
+                <button class="sort-btn" type="button" data-sort="output" title="按输出排序">输出<span class="sort-arrow" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="num col-hit" data-sort-col="cacheHit">
+                <button class="sort-btn" type="button" data-sort="cacheHit" title="按缓存命中率排序">缓存命中<span class="sort-arrow" aria-hidden="true"></span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="sessionBody"></tbody>
+        </table>
+      </div>
+      <div id="tablePagination" class="table-pagination"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-brand">
+        <span class="footer-mark" aria-hidden="true"></span>
+        <span>Token Lens <span class="footer-sep">/</span> DSH 用量观测</span>
+      </div>
+      <div class="footer-meta">
+        <span>数据来源：本机 DSH 会话日志</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>Token = 未缓存输入 + 缓存读取 + 缓存写入 + 输出</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>统计范围最多 90 天；对比区间为前一个等长周期</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div id="drawerScrim" class="drawer-scrim" hidden></div>
+<aside id="sessionDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="rangeOverlay" class="range-overlay" hidden>
+  <div class="range-overlay-card" role="status" aria-live="polite" tabindex="-1">
+    <div class="tl-spinner" aria-hidden="true"></div>
+    <h2 class="range-overlay-title">正在加载更长的时间范围</h2>
+    <p class="range-overlay-text" id="rangeOverlayText"></p>
+    <button type="button" class="btn secondary" data-action="cancel-range-load">取消加载</button>
+  </div>
+</div>
