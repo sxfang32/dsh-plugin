@@ -31,15 +31,21 @@ function mountTokenLens(root, options) {
   const DAYS_IN_HISTORY = 185;
   const PAGE_SIZE = 8;
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const PROVIDER_FALLBACK_NAMES = {
+    'deepseek-official': 'DeepSeek API',
+    'deepseek-account': 'DeepSeek Account',
+    zai: 'Z.AI',
+  };
 
   let TODAY = startOfDay(new Date());
   let DAYS = [];
   let ALL_SESSIONS = [];
   let MODELS = [];
   let MODEL_BY_ID = {};
+  let ACCOUNTS = [];
   let PRICES = {};
   let PRICING_ENABLED = false;
-  let DATA_META = { generatedAt: 0, warnings: 0, stats: null };
+  let DATA_META = { generatedAt: 0, warnings: 0, stats: null, windowDays: 0, providerNames: {} };
 
   /* ========================================================================
      State
@@ -47,6 +53,7 @@ function mountTokenLens(root, options) {
 
   const state = {
     range: 30,
+    account: 'all',
     model: 'all',
     modelMetric: 'tokens',
     trendMode: 'daily',
@@ -216,9 +223,27 @@ function mountTokenLens(root, options) {
     return input > 0 ? usage.cacheReadTokens / input : 0;
   }
 
+  function accountDisplayName(provider) {
+    if (!provider || provider === 'unknown') return '未识别账号';
+    return DATA_META.providerNames?.[provider] || PROVIDER_FALLBACK_NAMES[provider] || provider;
+  }
+
+  function modelKeyFor(provider, model) {
+    return `${encodeURIComponent(provider || 'unknown')}/${encodeURIComponent(model || 'unknown')}`;
+  }
+
   function modelName(id) {
     if (id === 'all') return '全部模型';
     return MODEL_BY_ID[id]?.name || id;
+  }
+
+  function filterScopeLabel() {
+    if (state.model !== 'all') {
+      const model = MODEL_BY_ID[state.model];
+      return model ? `${model.accountName} · ${model.name}` : state.model;
+    }
+    if (state.account !== 'all') return `${accountDisplayName(state.account)} · 全部模型`;
+    return '全部账号 · 全部模型';
   }
 
   /* ========================================================================
@@ -304,11 +329,15 @@ function mountTokenLens(root, options) {
       warnings: Array.isArray(nextSnapshot?.warnings) ? nextSnapshot.warnings.length : 0,
       stats: nextSnapshot?.stats ?? null,
       windowDays: Number.isFinite(nextSnapshot?.historyDays) ? nextSnapshot.historyDays : 0,
+      providerNames: nextSnapshot?.providerNames && typeof nextSnapshot.providerNames === 'object'
+        ? nextSnapshot.providerNames
+        : {},
     };
 
     const sourceSessions = Array.isArray(nextSnapshot?.sessions) ? nextSnapshot.sessions : [];
     const sessions = [];
     const modelMeta = new Map();
+    const accountMeta = new Map();
 
     for (const source of sourceSessions) {
       if (!source || typeof source !== 'object' || !Array.isArray(source.samples)) continue;
@@ -324,7 +353,7 @@ function mountTokenLens(root, options) {
         if (dayIndex === undefined) continue;
         const total = totalTokensOf(usage);
         if (total <= 0) continue;
-        const provider = typeof entry.provider === 'string' ? entry.provider : '';
+        const provider = typeof entry.provider === 'string' && entry.provider.trim() ? entry.provider.trim() : 'unknown';
         const costs = computeSampleCosts(usage, rateFor(provider, model));
         const turn = Number.isFinite(entry.turn) ? entry.turn : null;
         const step = Number.isFinite(entry.step) ? entry.step : null;
@@ -343,10 +372,20 @@ function mountTokenLens(root, options) {
           savings: costs.savings,
           breakdown: costs.breakdown,
         });
-        const meta = modelMeta.get(model) ?? { id: model, name: model, total: 0, providers: new Set() };
+        const key = modelKeyFor(provider, model);
+        const meta = modelMeta.get(key) ?? {
+          id: key,
+          provider,
+          model,
+          name: model,
+          accountName: accountDisplayName(provider),
+          total: 0,
+        };
         meta.total += total;
-        if (provider) meta.providers.add(provider);
-        modelMeta.set(model, meta);
+        modelMeta.set(key, meta);
+        const account = accountMeta.get(provider) ?? { id: provider, name: accountDisplayName(provider), total: 0 };
+        account.total += total;
+        accountMeta.set(provider, account);
       }
       if (samples.length === 0) continue;
       samples.sort((left, right) => left.t - right.t);
@@ -363,21 +402,40 @@ function mountTokenLens(root, options) {
     sessions.sort((left, right) => right.lastEventAt - left.lastEventAt);
     ALL_SESSIONS = sessions;
     MODELS = Array.from(modelMeta.values())
-      .sort((left, right) => left.name.localeCompare(right.name))
-      .map((model) => ({ id: model.id, name: model.name, providers: Array.from(model.providers) }));
+      .sort((left, right) => left.accountName.localeCompare(right.accountName) || left.name.localeCompare(right.name, 'zh-CN'))
+      .map((model) => ({
+        id: model.id,
+        provider: model.provider,
+        model: model.model,
+        name: model.name,
+        accountName: model.accountName,
+      }));
     MODEL_BY_ID = Object.fromEntries(MODELS.map((model) => [model.id, model]));
+    ACCOUNTS = Array.from(accountMeta.values())
+      .sort((left, right) => right.total - left.total || left.name.localeCompare(right.name))
+      .map((account) => ({ id: account.id, name: account.name, total: account.total }));
 
+    if (state.account !== 'all' && !ACCOUNTS.some((account) => account.id === state.account)) state.account = 'all';
     if (state.model !== 'all' && !MODEL_BY_ID[state.model]) state.model = 'all';
+    if (state.model !== 'all' && state.account !== 'all' && MODEL_BY_ID[state.model].provider !== state.account) {
+      state.model = 'all';
+    }
     if (state.modelMetric !== 'tokens' && !PRICING_ENABLED) state.modelMetric = 'tokens';
   }
 
-  function collectSamples(startIdx, endIdx, model = 'all') {
+  function sampleMatchesFilters(sample, model = state.model, account = state.account) {
+    if (account !== 'all' && sample.provider !== account) return false;
+    if (model !== 'all' && modelKeyFor(sample.provider, sample.model) !== model) return false;
+    return true;
+  }
+
+  function collectSamples(startIdx, endIdx, model = 'all', account = 'all') {
     if (startIdx > endIdx) return [];
     const output = [];
     for (const session of ALL_SESSIONS) {
       for (const sample of session.samples) {
         if (sample.dayIndex < startIdx || sample.dayIndex > endIdx) continue;
-        if (model !== 'all' && sample.model !== model) continue;
+        if (!sampleMatchesFilters(sample, model, account)) continue;
         output.push(sample);
       }
     }
@@ -412,13 +470,13 @@ function mountTokenLens(root, options) {
     return (DATA_META.windowDays || 0) >= range * 2;
   }
 
-  function getCurrentSamples(range = state.range, model = state.model) {
-    return collectSamples(getRangeStart(range), DAYS.length - 1, model);
+  function getCurrentSamples(range = state.range, model = state.model, account = state.account) {
+    return collectSamples(getRangeStart(range), DAYS.length - 1, model, account);
   }
 
-  function getPreviousSamples(range = state.range, model = state.model) {
+  function getPreviousSamples(range = state.range, model = state.model, account = state.account) {
     const end = getRangeStart(range);
-    return collectSamples(end - range, end - 1, model);
+    return collectSamples(end - range, end - 1, model, account);
   }
 
   function aggregate(samples) {
@@ -452,10 +510,10 @@ function mountTokenLens(root, options) {
     };
   }
 
-  function buildBuckets(range = state.range, model = state.model) {
+  function buildBuckets(range = state.range, model = state.model, account = state.account) {
     const start = getRangeStart(range);
     const bucketSize = getBucketSize(range);
-    const samples = getCurrentSamples(range, model);
+    const samples = getCurrentSamples(range, model, account);
     const buckets = [];
     for (let offset = 0; offset < range; offset += bucketSize) {
       const startIdx = start + offset;
@@ -506,19 +564,22 @@ function mountTokenLens(root, options) {
 
   function getModelStats() {
     const start = getRangeStart();
-    const allSamples = collectSamples(start, DAYS.length - 1, 'all');
+    const allSamples = collectSamples(start, DAYS.length - 1, 'all', state.account);
     const grand = aggregate(allSamples);
     const grandTotal = totalTokensOf(grand.usage);
     const grandCost = grand.cost;
     const stats = [];
     for (const model of MODELS) {
-      const samples = allSamples.filter((sample) => sample.model === model.id);
+      if (state.account !== 'all' && model.provider !== state.account) continue;
+      const samples = allSamples.filter((sample) => modelKeyFor(sample.provider, sample.model) === model.id);
       const agg = aggregate(samples);
       const total = totalTokensOf(agg.usage);
       if (total <= 0) continue;
       stats.push({
         id: model.id,
         name: model.name,
+        provider: model.provider,
+        accountName: model.accountName,
         total,
         input: inputTokensOf(agg.usage),
         output: agg.usage.outputTokens,
@@ -533,6 +594,31 @@ function mountTokenLens(root, options) {
     return stats.sort((left, right) => right.total - left.total);
   }
 
+  function getAccountStats() {
+    const start = getRangeStart();
+    const allSamples = collectSamples(start, DAYS.length - 1, 'all', 'all');
+    const grand = aggregate(allSamples);
+    const grandTotal = totalTokensOf(grand.usage);
+    const grandCost = grand.cost;
+    const stats = [];
+    for (const account of ACCOUNTS) {
+      const samples = allSamples.filter((sample) => sample.provider === account.id);
+      const agg = aggregate(samples);
+      const total = totalTokensOf(agg.usage);
+      stats.push({
+        id: account.id,
+        name: account.name,
+        total,
+        sessions: agg.sessionCount,
+        share: grandTotal > 0 ? total / grandTotal : 0,
+        cost: agg.cost,
+        costShare: grandCost > 0 ? agg.cost / grandCost : 0,
+        priced: agg.unpricedCount < agg.sampleCount,
+      });
+    }
+    return stats.sort((left, right) => right.total - left.total || left.name.localeCompare(right.name));
+  }
+
   function buildSessionView(session, samples, model) {
     if (!samples.length) return null;
     const agg = aggregate(samples);
@@ -540,14 +626,34 @@ function mountTokenLens(root, options) {
     if (total <= 0) return null;
 
     const modelTotals = new Map();
+    const accountTotals = new Map();
     for (const sample of samples) {
-      modelTotals.set(sample.model, (modelTotals.get(sample.model) || 0) + sample.total);
+      const key = modelKeyFor(sample.provider, sample.model);
+      modelTotals.set(key, (modelTotals.get(key) || 0) + sample.total);
+      accountTotals.set(sample.provider, (accountTotals.get(sample.provider) || 0) + sample.total);
     }
     const modelIds = Array.from(modelTotals.entries()).sort((a, b) => b[1] - a[1]).map(([id]) => id);
-    const primaryModel = model !== 'all' ? model : (modelIds[0] || 'unknown');
-    const modelLabel = model !== 'all'
-      ? modelName(model)
-      : (modelIds.length > 1 ? `${primaryModel} +${modelIds.length - 1}` : primaryModel);
+    const accountIds = Array.from(accountTotals.entries()).sort((a, b) => b[1] - a[1]).map(([id]) => id);
+    const primaryModel = model !== 'all'
+      ? model
+      : (modelIds[0] || modelKeyFor('unknown', 'unknown'));
+    const selectedModelMeta = model !== 'all' ? MODEL_BY_ID[model] : null;
+    const primaryAccount = selectedModelMeta?.provider || accountIds[0] || 'unknown';
+    const primaryModelName = selectedModelMeta?.name || MODEL_BY_ID[primaryModel]?.name || (model !== 'all' ? primaryModel : 'unknown');
+    const modelLabel = selectedModelMeta
+      ? primaryModelName
+      : (modelIds.length > 1 ? `${primaryModelName} +${modelIds.length - 1}` : primaryModelName);
+    const accountLabelBase = accountDisplayName(primaryAccount);
+    const accountLabel = accountIds.length > 1 ? `${accountLabelBase} +${accountIds.length - 1}` : accountLabelBase;
+    const modelDetails = modelIds.map((key) => {
+      const meta = MODEL_BY_ID[key];
+      return {
+        key,
+        provider: meta?.provider || 'unknown',
+        accountName: meta?.accountName || accountDisplayName('unknown'),
+        model: meta?.name || key,
+      };
+    });
 
     const turnMap = new Map();
     let lastTime = 0;
@@ -587,6 +693,11 @@ function mountTokenLens(root, options) {
       model: primaryModel,
       modelName: modelLabel,
       modelIds,
+      provider: primaryAccount,
+      accountName: accountLabelBase,
+      accountLabel,
+      accountIds,
+      modelDetails,
       usage: agg.usage,
       input: inputTokensOf(agg.usage),
       output: agg.usage.outputTokens,
@@ -605,12 +716,12 @@ function mountTokenLens(root, options) {
     };
   }
 
-  function getSessionViews(startIdx, endIdx, model = state.model, bucket = null) {
+  function getSessionViews(startIdx, endIdx, model = state.model, bucket = null, account = state.account) {
     const views = [];
     for (const session of ALL_SESSIONS) {
       const samples = session.samples.filter((sample) =>
         sample.dayIndex >= startIdx && sample.dayIndex <= endIdx &&
-        (model === 'all' || sample.model === model) &&
+        sampleMatchesFilters(sample, model, account) &&
         (!bucket || (sample.dayIndex >= bucket.startIdx && sample.dayIndex <= bucket.endIdx)),
       );
       if (!samples.length) continue;
@@ -621,7 +732,7 @@ function mountTokenLens(root, options) {
   }
 
   function getCurrentSessionViews(bucket = null) {
-    return getSessionViews(getRangeStart(), DAYS.length - 1, state.model, bucket);
+    return getSessionViews(getRangeStart(), DAYS.length - 1, state.model, bucket, state.account);
   }
 
   function makeChange(current, previous, options = {}) {
@@ -732,12 +843,32 @@ function mountTokenLens(root, options) {
     if (dateRange) {
       dateRange.textContent = fmtRange(currentDays[0].date, currentDays[currentDays.length - 1].date);
     }
+    const accountSelect = $('#accountSelect');
+    if (accountSelect) {
+      accountSelect.innerHTML = [
+        '<option value="all">全部账号</option>',
+        ...ACCOUNTS.map((account) => `<option value="${escapeHtml(account.id)}">${escapeHtml(accountDisplayName(account.id))}</option>`),
+      ].join('');
+      accountSelect.value = state.account;
+    }
     const select = $('#modelSelect');
     if (select) {
-      select.innerHTML = [
-        '<option value="all">全部模型</option>',
-        ...MODELS.map((model) => `<option value="${escapeHtml(model.id)}">${escapeHtml(model.name)}</option>`),
-      ].join('');
+      const visibleModels = MODELS.filter((model) => state.account === 'all' || model.provider === state.account);
+      const groups = new Map();
+      for (const model of visibleModels) {
+        if (!groups.has(model.provider)) groups.set(model.provider, []);
+        groups.get(model.provider).push(model);
+      }
+      const options = ['<option value="all">全部模型</option>'];
+      for (const [provider, models] of groups) {
+        options.push(`<optgroup label="${escapeHtml(accountDisplayName(provider))}">`);
+        for (const model of models) {
+          options.push(`<option value="${escapeHtml(model.id)}">${escapeHtml(model.name)}</option>`);
+        }
+        options.push('</optgroup>');
+      }
+      select.innerHTML = options.join('');
+      if (state.model !== 'all' && !visibleModels.some((model) => model.id === state.model)) state.model = 'all';
       select.value = state.model;
     }
   }
@@ -776,7 +907,7 @@ function mountTokenLens(root, options) {
           <div class="hero-sub">
             <span class="hero-period">总 Token · 最近 ${state.range} 天（含今天）</span>
             <span class="hero-sep" aria-hidden="true">/</span>
-            <span>${escapeHtml(modelName(state.model))}</span>
+            <span>${escapeHtml(filterScopeLabel())}</span>
             <span class="hero-compare" title="对比区间：${escapeHtml(fmtFullDate(previousStart))} 至 ${escapeHtml(fmtFullDate(previousEnd))}">较前 ${state.range} 天（${compareLabel}）</span>
             ${deltaHtml(change, '', `较前${state.range}天 `)}
           </div>
@@ -1643,31 +1774,58 @@ function mountTokenLens(root, options) {
   function renderModelPanel() {
     const root = $('#modelPanel');
     const metric = state.modelMetric;
-    const stats = [...getModelStats()].sort((a, b) =>
-      metric === 'cost' ? b.cost - a.cost : b.total - a.total,
-    );
     const valueOf = (model) => (metric === 'cost' ? (model.priced ? model.cost : 0) : model.total);
+    const stats = [...getModelStats()].sort((a, b) =>
+      metric === 'cost'
+        ? (valueOf(b) - valueOf(a)) || (b.total - a.total)
+        : b.total - a.total,
+    );
     const maxValue = Math.max(...stats.map(valueOf), 1);
+    const accountStats = getAccountStats().sort((a, b) =>
+      metric === 'cost'
+        ? ((b.priced ? b.cost : 0) - (a.priced ? a.cost : 0)) || (b.total - a.total)
+        : b.total - a.total,
+    );
     const footNote = metric === 'cost'
       ? '按已配置单价估算；— 表示未定价'
-      : state.model === 'all'
-        ? '点击模型，聚焦全页数据'
-        : `已聚焦 ${escapeHtml(modelName(state.model))}`;
+      : state.model !== 'all'
+        ? `已聚焦 ${escapeHtml(filterScopeLabel())}`
+        : state.account !== 'all'
+          ? `已聚焦账号 ${escapeHtml(accountDisplayName(state.account))}`
+          : '点击模型或账号，聚焦全页数据';
+    const accountPills = accountStats.map((account) => {
+      const active = state.account === account.id;
+      const value = metric === 'cost'
+        ? (account.priced ? formatMoney(account.cost) : '—')
+        : formatInteger(account.total);
+      const title = active ? `取消只看 ${account.name}` : `只看 ${account.name}`;
+      return `
+        <button type="button" class="account-pill ${active ? 'is-active' : ''}" data-account-filter="${escapeHtml(account.id)}" aria-pressed="${active}" title="${escapeHtml(title)}">
+          <span>${escapeHtml(account.name)}</span>
+          <span class="account-pill-value">${value}</span>
+        </button>
+      `;
+    }).join('');
 
     root.innerHTML = `
       <header class="panel-head model-head">
         <div class="panel-title-block">
-          <span class="eyebrow">BY MODEL</span>
-          <h2 id="modelTitle">模型用量</h2>
+          <span class="eyebrow">BY ACCOUNT &amp; MODEL</span>
+          <h2 id="modelTitle">模型与账号</h2>
         </div>
         <div class="model-head-controls">
-          <span class="model-scope-tag">${state.range} 天 · 全模型</span>
+          <span class="model-scope-tag">${state.range} 天 · 按账号与模型</span>
           <div class="segmented small" role="group" aria-label="模型面板显示指标">
             <button type="button" data-model-metric="tokens" aria-pressed="${metric === 'tokens'}">Token</button>
             <button type="button" data-model-metric="cost" aria-pressed="${metric === 'cost'}" ${PRICING_ENABLED ? '' : 'disabled title="在插件配置中填写 prices 后可用"'}>费用</button>
           </div>
         </div>
       </header>
+      <div class="account-filter" role="group" aria-label="按账号筛选全页数据">
+        <span class="account-filter-label">账号</span>
+        <button type="button" class="account-pill ${state.account === 'all' ? 'is-active' : ''}" data-account-filter="all" aria-pressed="${state.account === 'all'}" title="显示全部账号">全部账号</button>
+        ${accountPills}
+      </div>
       <div class="model-list" role="group" aria-label="按模型筛选全页数据">
         ${stats.length ? stats.map((model, index) => {
           const itemValue = valueOf(model);
@@ -1677,14 +1835,17 @@ function mountTokenLens(root, options) {
           const shareTitle = metric === 'cost'
             ? (model.priced ? `估算费用占比 ${shareText}` : '未配置该模型单价')
             : `Token 用量占比 ${shareText}`;
+          const rowLabel = `${model.accountName} · ${model.name}`;
+          const rowTitle = state.model === model.id ? `取消只看 ${rowLabel}` : `只看 ${rowLabel}`;
           return `
-            <button type="button" class="model-row ${state.model === model.id ? 'is-active' : ''}" data-model-filter="${model.id}" aria-pressed="${state.model === model.id}" title="${state.model === model.id ? `取消只看 ${model.name}` : `只看 ${model.name}`}">
+            <button type="button" class="model-row ${state.model === model.id ? 'is-active' : ''}" data-model-filter="${escapeHtml(model.id)}" aria-pressed="${state.model === model.id}" title="${escapeHtml(rowTitle)}">
               <span class="model-rank">${String(index + 1).padStart(2, '0')}</span>
               <span class="model-body">
                 <span class="model-top">
                   <span class="model-name">${escapeHtml(model.name)}</span>
                   <span class="model-share" title="${escapeHtml(shareTitle)}"><span class="model-share-prefix">${metric === 'cost' ? '费用' : 'Token'} </span>${shareText}</span>
                 </span>
+                <span class="model-account">${escapeHtml(model.accountName)}</span>
                 <span class="model-track"><span class="model-fill" style="width:${(maxValue > 0 ? (itemValue / maxValue) * 100 : 0).toFixed(1)}%"></span></span>
               </span>
               <span class="model-value-wrap">
@@ -1799,14 +1960,15 @@ function mountTokenLens(root, options) {
       bucket = buildBuckets().find((item) => item.key === state.selectedBucket) ?? null;
       if (!bucket) state.selectedBucket = null;
     }
-    let rows = getSessionViews(start, DAYS.length - 1, state.model, bucket);
+    let rows = getSessionViews(start, DAYS.length - 1, state.model, bucket, state.account);
 
     const query = state.search.trim().toLowerCase();
     if (query) {
       rows = rows.filter((session) =>
         session.title.toLowerCase().includes(query) ||
         session.id.toLowerCase().includes(query) ||
-        session.modelName.toLowerCase().includes(query),
+        session.modelName.toLowerCase().includes(query) ||
+        session.accountLabel.toLowerCase().includes(query),
       );
     }
 
@@ -1828,6 +1990,9 @@ function mountTokenLens(root, options) {
   }
 
   function tableRowHtml(session) {
+    const accountTitle = session.modelDetails?.length
+      ? session.modelDetails.map((detail) => `${detail.accountName} · ${detail.model}`).join('、')
+      : session.accountLabel;
     return `
       <tr data-session-row="${session.id}">
         <td class="session-title-cell">
@@ -1837,7 +2002,12 @@ function mountTokenLens(root, options) {
           </button>
           <span class="session-id">${session.id}</span>
         </td>
-        <td><span class="model-chip">${escapeHtml(session.modelName)}</span></td>
+        <td>
+          <span class="model-stack">
+            <span class="model-chip">${escapeHtml(session.modelName)}</span>
+            <span class="account-chip" title="${escapeHtml(accountTitle)}">${escapeHtml(session.accountLabel)}</span>
+          </span>
+        </td>
         <td class="num"><span class="date-cell">${escapeHtml(fmtDateTime(session.timestamp))}</span></td>
         <td class="num" data-label="总量">${formatInteger(session.total)}</td>
         <td class="num muted-num" data-label="输入">${formatInteger(session.input)}</td>
@@ -1897,7 +2067,7 @@ function mountTokenLens(root, options) {
     `;
 
     if (!pageRows.length) {
-      const filtersActive = state.search.trim().length > 0 || state.model !== 'all' || state.selectedBucket !== null;
+      const filtersActive = state.search.trim().length > 0 || state.account !== 'all' || state.model !== 'all' || state.selectedBucket !== null;
       tbody.innerHTML = `
         <tr class="table-empty-row">
           <td class="table-empty" colspan="7">
@@ -2072,7 +2242,12 @@ function mountTokenLens(root, options) {
       `;
     }
 
-    const modelTitle = session.modelIds?.length ? session.modelIds.join('、') : session.modelName;
+    const modelTitle = session.modelDetails?.length
+      ? session.modelDetails.map((detail) => `${detail.accountName} · ${detail.model}`).join('、')
+      : session.modelName;
+    const accountTitle = session.accountIds?.length
+      ? session.accountIds.map((id) => accountDisplayName(id)).join('、')
+      : session.accountLabel;
     const turnNote = session.allTurnCount > session.turns.length
       ? `最近 ${session.turns.length} 轮，共 ${session.allTurnCount} 轮`
       : '每根柱 = 一轮';
@@ -2110,6 +2285,7 @@ function mountTokenLens(root, options) {
         <h2 class="drawer-title" id="drawerTitle">${escapeHtml(session.title)}</h2>
         <div class="drawer-meta">
           <span class="model-chip" title="${escapeHtml(modelTitle)}">${escapeHtml(session.modelName)}</span>
+          <span class="account-chip" title="${escapeHtml(accountTitle)}">${escapeHtml(session.accountLabel)}</span>
           <span title="最近一次有用量记录的时间">${escapeHtml(fmtFullDateTime(session.timestamp))}</span>
         </div>
 
@@ -2175,7 +2351,7 @@ function mountTokenLens(root, options) {
       : null;
     const samples = raw.samples.filter((sample) =>
       sample.dayIndex >= start &&
-      (state.model === 'all' || sample.model === state.model) &&
+      sampleMatchesFilters(sample, state.model, state.account) &&
       (!bucket || (sample.dayIndex >= bucket.startIdx && sample.dayIndex <= bucket.endIdx)),
     );
     const view = buildSessionView(raw, samples, state.model);
@@ -2212,7 +2388,7 @@ function mountTokenLens(root, options) {
     const rows = getTableData();
     if (!rows.length) return;
     const headers = [
-      '会话ID', '标题', '模型', '最近用量时间', '会话开始时间', '总Token',
+      '会话ID', '标题', '账号', '模型', '最近用量时间', '会话开始时间', '总Token',
       '未缓存输入', '缓存读取', '缓存写入', '输出',
       '缓存命中率', '有用量轮次', '估算费用(CNY)',
     ];
@@ -2220,7 +2396,8 @@ function mountTokenLens(root, options) {
     const lines = rows.map((session) => [
       session.id,
       session.title,
-      session.modelName,
+      session.accountIds.map((id) => accountDisplayName(id)).join('、'),
+      session.modelIds.map((key) => MODEL_BY_ID[key]?.name || key).join('、'),
       isoDateTime(session.timestamp),
       isoDateTime(session.createdAt),
       Math.round(session.total),
@@ -2360,6 +2537,16 @@ function mountTokenLens(root, options) {
     renderAll();
   }
 
+  function setAccountFilter(accountId) {
+    if (accountId !== 'all' && !ACCOUNTS.some((account) => account.id === accountId)) accountId = 'all';
+    state.account = accountId;
+    if (state.model !== 'all' && accountId !== 'all' && MODEL_BY_ID[state.model]?.provider !== accountId) {
+      state.model = 'all';
+    }
+    resetScope({ keepBucket: true });
+    renderAll();
+  }
+
   function changePage(step) {
     const pages = Math.max(1, Math.ceil(getTableData().length / PAGE_SIZE));
     state.page = Math.min(pages, Math.max(1, state.page + step));
@@ -2438,6 +2625,18 @@ function mountTokenLens(root, options) {
       return;
     }
 
+    const accountButton = element.closest('[data-account-filter]');
+    if (accountButton) {
+      const accountId = accountButton.dataset.accountFilter;
+      const nextAccount = state.account === accountId && accountId !== 'all' ? 'all' : accountId;
+      if (nextAccount !== state.account) setAccountFilter(nextAccount);
+      if (event.detail === 0) {
+        const target = nextAccount === 'all' ? $('#accountSelect') : $(`[data-account-filter="${accountId}"]`);
+        target?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
     const modelButton = element.closest('[data-model-filter]');
     if (modelButton) {
       const modelId = modelButton.dataset.modelFilter;
@@ -2505,6 +2704,7 @@ function mountTokenLens(root, options) {
       state.search = '';
       state.selectedBucket = null;
       state.hoverIndex = null;
+      state.account = 'all';
       state.model = 'all';
       state.page = 1;
       const searchInput = $('#sessionSearch');
@@ -2578,6 +2778,9 @@ function mountTokenLens(root, options) {
 
   function onAppChange(event) {
     const target = event.target;
+    if (target instanceof Element && target.id === 'accountSelect') {
+      setAccountFilter(target.value);
+    }
     if (target instanceof Element && target.id === 'modelSelect') {
       setModelFilter(target.value);
     }

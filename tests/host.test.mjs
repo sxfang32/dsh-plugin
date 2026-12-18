@@ -9,7 +9,7 @@ const usage = (input, output, cacheRead = 0, cacheWrite = 0) => ({
   cacheWriteTokens: cacheWrite,
 });
 
-function makeHarness({ items, logs, listError } = {}) {
+function makeHarness({ items, logs, listError, providers } = {}) {
   const handles = [];
   const reads = [];
   const disposed = [];
@@ -45,6 +45,12 @@ function makeHarness({ items, logs, listError } = {}) {
           },
         };
       },
+    },
+    get(name) {
+      if (name === 'llm' && providers !== undefined) {
+        return { listProviders: async () => providers };
+      }
+      return undefined;
     },
     inject(deps, callback) {
       assert.deepEqual(deps, ['connection', 'webServer']);
@@ -117,6 +123,27 @@ test('non-owner, unknown methods, and missing owner principals are rejected with
   assert.equal(unknown.ok, false);
   assert.equal(unknown.error.code, 'token-lens/unknown-method');
   assert.equal(reads.length, 0);
+});
+
+test('snapshot includes provider display names when the llm service is available', async () => {
+  const { ctx, handles } = makeHarness({
+    items: [summary('s1')],
+    logs: { s1: log('s1', Date.now() - 100) },
+    providers: [
+      { id: 'deepseek-official', name: 'DeepSeek API' },
+      { id: 'zai', name: 'Z.AI' },
+      { id: 'anonymous' },
+      { id: '', name: 'ignored' },
+    ],
+  });
+  apply(ctx, {});
+  const result = await handles[0].handler('summary', {}, signal(), owner);
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.value.providerNames, {
+    'deepseek-official': 'DeepSeek API',
+    zai: 'Z.AI',
+    anonymous: 'anonymous',
+  });
 });
 
 test('snapshots reuse a short cache and refresh=true bypasses it', async () => {

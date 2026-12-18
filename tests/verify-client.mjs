@@ -228,14 +228,14 @@ try {
     const total7 = sumSamples(samplesInRange(snapshot, { days: 7 })).total;
     const total30 = sumSamples(samplesInRange(snapshot, { days: 30 })).total;
     const total90 = sumSamples(samplesInRange(snapshot, { days: 90 })).total;
-    const reasoner30 = sumSamples(samplesInRange(snapshot, { days: 30, model: 'deepseek-reasoner' })).total;
+    const reasoner30 = sumSamples(samplesInRange(snapshot, { days: 30, model: 'deepseek-reasoner', account: 'deepseek-official' })).total;
     await page.locator('#rangeGroup [data-range="7"]').click();
     assert((await heroNumber(page)) === fmtInteger(total7), '7 天总量不正确');
     await page.locator('#rangeGroup [data-range="90"]').click();
     assert((await heroNumber(page)) === fmtInteger(total90), '90 天总量不正确');
     await page.locator('#rangeGroup [data-range="30"]').click();
     assert((await heroNumber(page)) === fmtInteger(total30), '30 天总量不正确');
-    await page.locator('#modelSelect').selectOption('deepseek-reasoner');
+    await page.locator('#modelSelect').selectOption('deepseek-official/deepseek-reasoner');
     await page.waitForTimeout(100);
     assert((await heroNumber(page)) === fmtInteger(reasoner30), '模型筛选后总量不正确');
     const chips = await page.locator('#sessionBody .model-chip').allInnerTexts();
@@ -255,6 +255,61 @@ try {
     assert((await row.count()) === 1, '多模型会话应出现在第一页');
     const chip = (await row.locator('.model-chip').innerText()).trim();
     assert(chip === 'deepseek-reasoner +1', `多模型标签应显示 deepseek-reasoner +1，实际 ${chip}`);
+    const accountChip = (await row.locator('.account-chip').innerText()).trim();
+    assert(accountChip === 'Z.AI +1', `跨账号会话应显示 Z.AI +1，实际 ${accountChip}`);
+    await page.close();
+  });
+
+  await step('账号筛选、账号汇总与模型-账号绑定能区分 DeepSeek API 与 Z.AI', async () => {
+    const page = await newPage('accounts');
+    await mount(page);
+    await waitReady(page);
+    const zai30 = sumSamples(samplesInRange(snapshot, { days: 30, account: 'zai' }));
+    const official30 = sumSamples(samplesInRange(snapshot, { days: 30, account: 'deepseek-official' })).total;
+    const zaiReasoner30 = sumSamples(samplesInRange(snapshot, { days: 30, account: 'zai', model: 'deepseek-reasoner' })).total;
+
+    const accountOptions = await page.locator('#accountSelect option').allTextContents();
+    assert(accountOptions.includes('全部账号') && accountOptions.includes('DeepSeek API') && accountOptions.includes('Z.AI'), `账号筛选项不完整：${accountOptions.join(', ')}`);
+    const modelOptionTexts = await page.locator('#modelSelect option').allTextContents();
+    assert(modelOptionTexts.filter((label) => label === 'deepseek-reasoner').length === 2, '同名模型应分别在 DeepSeek API 与 Z.AI 下出现');
+
+    await page.locator('#accountSelect').selectOption('zai');
+    await page.waitForTimeout(140);
+    assert((await heroNumber(page)) === fmtInteger(zai30.total), 'Z.AI 账号总量不正确');
+    assert((await page.locator('.hero-sub').innerText()).includes('Z.AI'), 'Hero 应显示账号聚焦');
+    const zaiModelOptions = await page.locator('#modelSelect option').allTextContents();
+    assert(zaiModelOptions.includes('deepseek-reasoner') && zaiModelOptions.includes('other-model'), 'Z.AI 账号下应保留该账号的模型选项');
+    assert(!zaiModelOptions.includes('deepseek-chat'), 'Z.AI 账号下不应出现 DeepSeek API 专用模型');
+    const zaiRows = page.locator('#sessionBody tr[data-session-row]');
+    assert((await zaiRows.count()) === 2, `Z.AI 账号在 30 天内应有 2 个会话，实际 ${await zaiRows.count()}`);
+    const zaiChips = await page.locator('#sessionBody tr[data-session-row] .account-chip').allInnerTexts();
+    assert(zaiChips.length === 2 && zaiChips.every((label) => label.trim() === 'Z.AI'), '账号筛选后表格账号标签应均为 Z.AI');
+
+    await page.locator('#accountSelect').selectOption('all');
+    await page.waitForTimeout(140);
+    const pills = await page.locator('.account-filter [data-account-filter]').allInnerTexts();
+    assert(pills.some((label) => label.includes('DeepSeek API')) && pills.some((label) => label.includes('Z.AI')), '模型面板应有按账号汇总的胶囊');
+    const modelRows = page.locator('.model-row');
+    assert((await modelRows.count()) === 4, `30 天视图应列出 4 个账号-模型组合，实际 ${await modelRows.count()}`);
+    const reasonerRows = page.locator('.model-row', { hasText: 'deepseek-reasoner' });
+    assert((await reasonerRows.count()) === 2, '同名模型应在模型面板按账号分两行');
+    const reasonerAccounts = await reasonerRows.locator('.model-account').allInnerTexts();
+    assert(reasonerAccounts.includes('DeepSeek API') && reasonerAccounts.includes('Z.AI'), '模型行应标明对应账号');
+
+    await page.locator('[data-account-filter="deepseek-official"]').click();
+    await page.waitForTimeout(140);
+    assert((await page.locator('#accountSelect').inputValue()) === 'deepseek-official', '点击账号胶囊应同步账号筛选');
+    assert((await heroNumber(page)) === fmtInteger(official30), 'DeepSeek API 账号总量不正确');
+    assert((await page.locator('.model-row').count()) === 2, 'DeepSeek API 账号下应只显示其 2 个模型行');
+
+    await page.locator('#accountSelect').selectOption('zai');
+    await page.waitForTimeout(140);
+    await page.locator('#modelSelect').selectOption('zai/deepseek-reasoner');
+    await page.waitForTimeout(140);
+    assert((await heroNumber(page)) === fmtInteger(zaiReasoner30), 'Z.AI 下 deepseek-reasoner 的模型筛选总量不正确');
+    assert((await page.locator('#sessionBody tr[data-session-row]').count()) === 1, 'Z.AI 的 deepseek-reasoner 只应匹配 1 个会话');
+    assert((await page.locator('#sessionBody .model-chip').innerText()).trim() === 'deepseek-reasoner', '账号内模型筛选应显示对应模型');
+    assert((await page.locator('#sessionBody .account-chip').innerText()).trim() === 'Z.AI', '账号内模型筛选应显示 Z.AI 账号');
     await page.close();
   });
 
@@ -393,11 +448,11 @@ try {
     await page.waitForTimeout(100);
     assert((await page.locator('[data-model-metric="cost"]').getAttribute('aria-pressed')) === 'true', '费用视角应可切换');
     assert((await page.locator('.model-value').first().innerText()).startsWith('¥'), '费用视角模型值应带人民币符号');
-    await page.locator('#modelSelect').selectOption('other-model');
+    await page.locator('#modelSelect').selectOption('zai/other-model');
     await page.waitForTimeout(120);
     assert((await kpiValues(page))[3] === '—', '当前筛选全未定价时费用 KPI 应显示 —');
     assert((await kpiNotes(page))[3] === '当前筛选的模型未配置单价', '全未定价模型应说明未定价');
-    assert((await page.locator('.model-row[data-model-filter="other-model"] .model-value').innerText()) === '—', '未定价模型的费用值不应显示 ¥0.00');
+    assert((await page.locator('.model-row[data-model-filter="zai/other-model"] .model-value').innerText()) === '—', '未定价模型的费用值不应显示 ¥0.00');
     await page.locator('#modelSelect').selectOption('all');
     await page.waitForTimeout(100);
     await page.evaluate((next) => { window.__rpc.refresh = next; }, priced);
@@ -471,10 +526,11 @@ try {
     const csv = fs.readFileSync(archivePath, 'utf8');
     assert(download.suggestedFilename().startsWith('token-lens-usage-30d-'), `CSV 文件名不正确：${download.suggestedFilename()}`);
     assert(csv.charCodeAt(0) === 0xFEFF, 'CSV 应带 UTF-8 BOM');
-    assert(csv.includes('"估算费用(CNY)"') && csv.includes('"最近用量时间"'), 'CSV 应包含新表头');
+    assert(csv.includes('"账号"') && csv.includes('"模型"') && csv.includes('"估算费用(CNY)"') && csv.includes('"最近用量时间"'), 'CSV 应包含账号等新表头');
     const lines = csv.replace(/^\uFEFF/, '').split(/\r\n/);
     assert(lines.length === 2, `搜索过滤后应导出 1 个会话 + 表头，实际 ${lines.length} 行`);
     assert(lines[1].includes('"修复 Token 面板"') && lines[1].includes('"深') === false, 'CSV 内容应包含会话标题');
+    assert(lines[1].includes('Z.AI') && lines[1].includes('DeepSeek API'), 'CSV 应导出该会话涉及的账号');
     await page.close();
   });
 

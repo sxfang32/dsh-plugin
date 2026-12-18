@@ -105,11 +105,28 @@ export function apply(ctx, config = {}) {
       }
     }, signal);
 
+    const providerNames = {};
+    try {
+      const llm = typeof ctx.get === 'function' ? ctx.get('llm') : undefined;
+      if (llm && typeof llm.listProviders === 'function') {
+        const providers = await llm.listProviders();
+        for (const provider of Array.isArray(providers) ? providers : []) {
+          if (provider && typeof provider.id === 'string' && provider.id) {
+            const display = typeof provider.name === 'string' && provider.name.trim() ? provider.name.trim() : provider.id;
+            providerNames[provider.id] = display;
+          }
+        }
+      }
+    } catch {
+      // Provider display names are optional decoration; provider ids still identify accounts.
+    }
+
     const snapshot = buildSnapshot(entries, {
       now: Date.now(),
       windowDays,
       prices,
       warnings,
+      providerNames,
     });
     snapshot.stats = {
       durationMs: Math.max(0, Date.now() - startedAt),

@@ -183,12 +183,14 @@ export function buildSnapshot(entries, options = {}) {
 
   sessions.sort((left, right) => right.lastEventAt - left.lastEventAt);
   const prices = options.prices && typeof options.prices === 'object' ? options.prices : {};
+  const providerNames = options.providerNames && typeof options.providerNames === 'object' ? options.providerNames : {};
   return {
     version: 1,
     generatedAt: now,
     historyDays: windowDays,
     pricingEnabled: Object.keys(prices).length > 0,
     prices,
+    providerNames,
     sessions,
     warnings: Array.isArray(options.warnings) ? options.warnings : [],
   };

@@ -34,6 +34,15 @@
       </div>
       <span class="date-range" id="dateRange" aria-live="polite"></span>
       <span class="toolbar-grow"></span>
+      <label class="model-field" for="accountSelect">
+        <span class="model-field-label">账号</span>
+        <span class="select-shell">
+          <select id="accountSelect" aria-label="按账号筛选" title="账号按模型调用使用的 provider 路由区分">
+            <option value="all">全部账号</option>
+          </select>
+          <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </label>
       <label class="model-field" for="modelSelect">
         <span class="model-field-label">模型</span>
         <span class="select-shell">
@@ -108,7 +117,7 @@
           <thead>
             <tr>
               <th scope="col" class="col-session">会话</th>
-              <th scope="col" class="col-model">模型</th>
+              <th scope="col" class="col-model">模型 / 账号</th>
               <th scope="col" class="num col-date" data-sort-col="date" aria-sort="descending">
                 <button class="sort-btn" type="button" data-sort="date" title="按时间排序">时间<span class="sort-arrow" aria-hidden="true"></span></button>
               </th>
@@ -143,6 +152,8 @@
         <span>Token = 未缓存输入 + 缓存读取 + 缓存写入 + 输出</span>
         <span class="footer-dot" aria-hidden="true">·</span>
         <span>统计范围最多 90 天；对比区间为前一个等长周期</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>账号 = 模型调用的 provider 路由</span>
       </div>
     </footer>
   </main>

@@ -212,12 +212,14 @@ test('buildSnapshot keeps only the recent window, sorts by activity, and preserv
     now,
     prices: { 'deepseek-chat': { uncachedInput: 2, cacheRead: 0.2, cacheWrite: 2, output: 8 } },
     warnings: [{ code: 'example' }],
+    providerNames: { 'deepseek-chat': 'DeepSeek API' },
   });
   assert.equal(snapshot.version, 1);
   assert.equal(snapshot.generatedAt, now);
   assert.equal(snapshot.historyDays, HISTORY_DAYS);
   assert.equal(snapshot.pricingEnabled, true);
   assert.equal(snapshot.warnings.length, 1);
+  assert.deepEqual(snapshot.providerNames, { 'deepseek-chat': 'DeepSeek API' });
   assert.equal(snapshot.sessions.length, 1);
   const session = snapshot.sessions[0];
   assert.equal(session.id, 'recent');

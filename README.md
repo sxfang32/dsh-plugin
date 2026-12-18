@@ -29,7 +29,8 @@ DSH's built-in usage view tells you what the current session has used. Token Len
 - **KPIs**: input tokens, output tokens, cache hit rate, and cost (only estimated when prices are configured).
 - **Trends**: stacked / cumulative modes, legend toggles, keyboard navigation through data points; click (or press Enter) on a date/week bar to filter the session table. Date-bar filtering affects **only** the table and never silently changes the headline totals.
 - **Usage composition**: a donut for uncached input, cache read, cache write, and output; each slice can be focused.
-- **Model breakdown**: token / cost views; click a model to focus the whole page.
+- **Accounts (provider routes)**: an account filter and per-account totals. Model options are grouped by account, and the same model used through two provider routes is counted separately. Account labels appear on model rows, table rows, CSV, and the session drawer; sessions that span accounts show a `+N` label.
+- **Model breakdown**: token / cost views, per-account summary pills, and model rows tagged with their account; click a model or account to focus the page.
 - **Session table**: search, sort, pagination, CSV export; narrow content areas switch to a card layout that keeps sorting available.
 - **Session details**: a per-turn usage chart (with an expandable data table), composition, stats, and a cost breakdown. Long sessions show the latest 16 turns and state the total turn count.
 - **Accessibility**: semantic headings, keyboard support, focus trapping/restoration, `inert` background behind the drawer, `aria-live` table updates, and an expandable per-turn data table; respects `prefers-reduced-motion`.
@@ -107,6 +108,7 @@ Metric definitions:
 - If a session cannot be read, it is reported as a warning and the page shows a visible notice that the statistics may be incomplete; other sessions are still shown.
 - “Today” is a partial local day. The daily average uses the full number of days in the range, so it is naturally lower when looking at today.
 - Only currently visible sessions are counted. Subagent/side sessions in that list count too, and each usage sample is counted once. With a model filter, a multi-model session contributes only its samples for the selected model.
+- **Account** means the provider route recorded on the session event (`provider`). DSH does not record which raw API key served a call, so different routes (for example `deepseek-official` vs `zai`) are separated, while rotating several keys under the same route cannot be distinguished. Display names come from DSH's provider list when available (e.g. DeepSeek API, Z.AI), with a fallback alias for common providers.
 
 ## Privacy and security
 
@@ -157,8 +159,8 @@ Runtime files:
 ```bash
 npm install            # playwright-core for the UI checks
 npm run build          # regenerate client.js
-npm test               # Host aggregation and RPC tests (17)
-npm run test:ui        # component-level interaction checks (19; requires Chrome)
+npm test               # Host aggregation and RPC tests (18)
+npm run test:ui        # component-level interaction checks (20; requires Chrome)
 node --check index.js && node --check client.js
 ```
 
@@ -173,6 +175,7 @@ This repository contains no real user session data; tests use synthetic fixtures
 - Maximum data window is 185 days and the UI supports up to 90 days; older history is not shown.
 - Most UI copy is currently Chinese; sidebar labels and plugin metadata are available in Chinese and English.
 - Cost is an optional, user-configured estimate, not a bill.
+- Accounts follow provider routes. Multiple API keys under the same provider route, or usage outside DSH, are not distinguishable.
 - Old logs without `usage` events are not estimated.
 - Built for DSH `0.3.0-rc.3`; after upgrading DSH, check compatibility against `engines.dsh`.
 

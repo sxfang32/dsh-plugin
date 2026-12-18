@@ -8,9 +8,9 @@ const u = (uncachedInputTokens, cacheReadTokens, cacheWriteTokens, outputTokens)
 });
 
 const PROVIDER = {
-  'deepseek-chat': 'deepseek',
-  'deepseek-reasoner': 'deepseek',
-  'other-model': 'other',
+  'deepseek-chat': 'deepseek-official',
+  'deepseek-reasoner': 'deepseek-official',
+  'other-model': 'zai',
 };
 
 function at(daysAgo, hour = 12, minute = 0) {
@@ -47,7 +47,7 @@ export function makeUnpricedSnapshot() {
       samples: [
         sample(0, 1, 1, 'deepseek-chat', u(1000, 500, 50, 100), 9),
         sample(1, 1, 2, 'deepseek-chat', u(300, 0, 0, 30), 15),
-        sample(0, 2, 1, 'deepseek-reasoner', u(2000, 800, 20, 200), 10),
+        { ...sample(0, 2, 1, 'deepseek-reasoner', u(2000, 800, 20, 200), 10), provider: 'zai' },
       ],
     },
     {
@@ -133,6 +133,10 @@ export function makeUnpricedSnapshot() {
     historyDays: 185,
     pricingEnabled: false,
     prices: {},
+    providerNames: {
+      'deepseek-official': 'DeepSeek API',
+      zai: 'Z.AI',
+    },
     sessions,
     warnings: [],
     stats: { durationMs: 321, listed: sessions.length, candidates: sessions.length, read: sessions.length, readFailed: 0 },
@@ -167,7 +171,7 @@ export function windowedSnapshot(snapshot, windowDays) {
   };
 }
 
-export function samplesInRange(snapshot, { days = 30, model = 'all', now = Date.now() } = {}) {
+export function samplesInRange(snapshot, { days = 30, model = 'all', account = 'all', now = Date.now() } = {}) {
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
   const end = today.getTime() + DAY - 1;
@@ -177,6 +181,7 @@ export function samplesInRange(snapshot, { days = 30, model = 'all', now = Date.
     for (const entry of session.samples) {
       if (entry.t < start || entry.t > end) continue;
       if (model !== 'all' && entry.model !== model) continue;
+      if (account !== 'all' && entry.provider !== account) continue;
       samples.push({ ...entry, sessionId: session.id });
     }
   }
@@ -194,6 +199,6 @@ export function sumSamples(samples) {
   return { usage, total: totalOf(usage), count: samples.length };
 }
 
-export function samplesForSession(snapshot, id, { days = 30, model = 'all' } = {}) {
-  return samplesInRange(snapshot, { days, model }).filter((entry) => entry.sessionId === id);
+export function samplesForSession(snapshot, id, { days = 30, model = 'all', account = 'all' } = {}) {
+  return samplesInRange(snapshot, { days, model, account }).filter((entry) => entry.sessionId === id);
 }
