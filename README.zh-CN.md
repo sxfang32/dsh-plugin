@@ -125,26 +125,28 @@ Host 入口是 `index.js`，纯聚合逻辑在 `src/host/usage.js`。只通过 D
 单价单位为 **人民币 / 每百万 tokens**；键可以是裸模型 id 或 `provider/model`（后者优先）。在当前 DSH 中，可通过 profile 的 `cordis.patch.yml` 覆盖 bundle 行 `token-lens` 的配置（不同 DSH 版本的配置界面可能不同）：
 
 ```yaml
-# 示例：以实际供应商账单为准；不是内置价格
+# 示例：不是内置价格；使用前请核对当前官方价
 - id: token-lens
   config:
     prices:
-      deepseek-chat:
+      deepseek-flash:
         uncachedInput: 2
-        cacheRead: 0.2
+        cacheRead: 0.04
         cacheWrite: 2
         output: 8
-      'deepseek/deepseek-reasoner':
-        uncachedInput: 4
-        cacheRead: 0.4
-        cacheWrite: 4
-        output: 16
+      deepseek-v4-pro:
+        uncachedInput: 9
+        cacheRead: 0.30
+        cacheWrite: 9
+        output: 27
 ```
+
+**固定单价口径。** 每个模型每个 Token 桶只有一个单价；插件不会自动区分 DeepSeek 高峰/空闲时段，也不会自动把美元换算成人民币。请按你需要的口径选好单价，并把时段或汇率调整计入这四个值。[docs/pricing.example.yml](docs/pricing.example.yml) 是一份按 2026-12-18 官方公开价整理的日期化示例（DeepSeek 取高峰价；Z.AI 美元价按 2026-12-18 人民币汇率中间价 6.7060 折算）；使用前请以当前官方价和自己的套餐为准。
 
 - 四个字段必须同时存在且为非负数；缺失或非法的模型视为未定价。
 - 部分模型定价时费用 KPI 标注“部分模型未配置单价”，只累加已定价样本；未定价模型显示 `—`，不会显示成 `¥0.00`。
 - 详情中若会话包含未定价样本，会明确说明费用不完整。
-- 费用只基于上述 Token 桶与单价，不包含订阅、最低消费、折扣或汇率；实际账单以供应商为准。
+- 费用只基于上述 Token 桶与所配置的单价，不包含订阅、最低消费、折扣，也不会自动做汇率换算；实际账单以供应商为准。
 
 ## 开发
 

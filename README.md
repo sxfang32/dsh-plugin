@@ -125,26 +125,28 @@ Metric definitions:
 Prices are in **CNY per million tokens**. Keys may be bare model IDs or `provider/model` (the latter wins). In current DSH versions, override the `token-lens` bundle row's config in your profile's `cordis.patch.yml` (the available configuration UI may vary by DSH version):
 
 ```yaml
-# Example only — use your provider's actual prices; these are not built-in prices.
+# Example — not bundled defaults; verify current prices before using.
 - id: token-lens
   config:
     prices:
-      deepseek-chat:
+      deepseek-flash:
         uncachedInput: 2
-        cacheRead: 0.2
+        cacheRead: 0.04
         cacheWrite: 2
         output: 8
-      'deepseek/deepseek-reasoner':
-        uncachedInput: 4
-        cacheRead: 0.4
-        cacheWrite: 4
-        output: 16
+      deepseek-v4-pro:
+        uncachedInput: 9
+        cacheRead: 0.30
+        cacheWrite: 9
+        output: 27
 ```
+
+**Flat rates only.** Each model has one rate per token bucket. The estimator does not switch automatically between DeepSeek peak and off-peak pricing, and it does not convert USD to CNY: choose the rates you want and fold any adjustment into the four values. [docs/pricing.example.yml](docs/pricing.example.yml) contains a dated, ready-to-adapt table based on official list prices from 2026-12-18 (DeepSeek peak rates; Z.AI USD converted at the 2026-12-18 CNY central parity of 6.7060). Check current prices and your own plan before using it.
 
 - All four fields must be present and non-negative; models with missing or invalid rates are unpriced.
 - With partial pricing, the cost KPI says “some models are not priced” and only priced samples are summed. Unpriced models show `—`, never `¥0.00`.
 - A session containing unpriced samples is clearly marked as an incomplete cost estimate.
-- Cost is based only on these token buckets and rates. It excludes subscriptions, minimums, discounts, and exchange rates; the actual invoice prevails.
+- Cost is based only on these token buckets and the configured rates. It excludes subscriptions, minimums, discounts, and automatic exchange-rate conversion; the actual invoice prevails.
 
 ## Development
 

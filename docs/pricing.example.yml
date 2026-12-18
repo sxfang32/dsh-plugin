@@ -1,0 +1,63 @@
+# Token Lens pricing example — based on official public list prices on 2026-12-18.
+#
+# This is an EXAMPLE, not a built-in default. Prices and exchange rates change;
+# check the official pages and your own plan before using it.
+#
+# Units: CNY per million tokens.
+#
+# DeepSeek: https://api-docs.deepseek.com/zh-cn/quick_start/pricing
+#   - The official price has peak and off-peak rates. This example uses the
+#     PEAK rate conservatively; the off-peak rate is half of it.
+#   - "deepseek-v4-flash" and "deepseek-v4-flash-vision-exp" are older aliases
+#     that the official page says are still served by DeepSeek-V4.1-Flash-1214
+#     and billed at the Flash price.
+#   - DeepSeek does not publish a separate cache-write rate here; this example
+#     approximates cacheWrite with uncachedInput (normally this bucket is 0).
+#
+# Z.AI: https://docs.z.ai/guides/overview/pricing
+#   - Official prices are in USD per million tokens:
+#       GLM-5.3-Flash: input $0.15, cached input $0.03, output $0.50
+#       GLM-5.4:       input $1.40, cached input $0.26, output $4.40
+#   - USD→CNY uses the 2026-12-18 CNY central parity of 6.7060:
+#       https://www.chinamoney.com.cn/chinese/bkccpr/
+#   - Cache-write is approximated by the uncached input rate. Cached input
+#     storage was listed as limited-time free and is not modelled separately.
+#
+# The plugin uses one fixed rate per model and token bucket. It does not switch
+# automatically between DeepSeek peak/off-peak hours and does not convert
+# currencies. The invoice from each provider prevails.
+
+- id: token-lens
+  name: dsh-token-lens
+  config:
+    prices:
+      deepseek-flash:
+        uncachedInput: 2
+        cacheRead: 0.04
+        cacheWrite: 2
+        output: 8
+      deepseek-v4-flash:
+        uncachedInput: 2
+        cacheRead: 0.04
+        cacheWrite: 2
+        output: 8
+      deepseek-v4-flash-vision-exp:
+        uncachedInput: 2
+        cacheRead: 0.04
+        cacheWrite: 2
+        output: 8
+      deepseek-v4-pro:
+        uncachedInput: 9
+        cacheRead: 0.30
+        cacheWrite: 9
+        output: 27
+      glm-5.3-flash:
+        uncachedInput: 1.0059
+        cacheRead: 0.20118
+        cacheWrite: 1.0059
+        output: 3.353
+      glm-5.4:
+        uncachedInput: 9.3884
+        cacheRead: 1.74356
+        cacheWrite: 9.3884
+        output: 29.5064
