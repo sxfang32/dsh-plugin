@@ -32,6 +32,8 @@
     const hostRef = React.useRef(null);
     const callRef = React.useRef(props.load);
     callRef.current = props.load;
+    const saveSettingsRef = React.useRef(props.saveSettings);
+    saveSettingsRef.current = props.saveSettings;
 
     React.useEffect(() => {
       const host = hostRef.current;
@@ -45,7 +47,8 @@
       let dispose;
       try {
         dispose = mountTokenLens(root, {
-          call: (refresh, rangeDays, signal) => callRef.current(refresh, rangeDays, signal),
+          call: (refresh, windowDays, signal) => callRef.current(refresh, windowDays, signal),
+          saveSettings: (settings, signal) => saveSettingsRef.current(settings, signal),
           css: CLIENT_CSS,
           template: TEMPLATE,
         });
@@ -83,7 +86,7 @@
       const t = ctx.locale.bind(NS);
       const connection = ctx.get('connection');
 
-      const load = (refresh, rangeDays, signal) => {
+      const load = (refresh, windowDays, signal) => {
         if (!connection || !connection.rpc || typeof connection.rpc.call !== 'function') {
           return Promise.resolve({
             ok: false,
@@ -92,15 +95,22 @@
         }
         return connection.rpc.call(RPC_CHANNEL, RPC_METHOD, {
           refresh: refresh === true,
-          rangeDays,
+          windowDays,
         }, signal);
+      };
+
+      const saveSettings = (settings, signal) => {
+        if (!connection || !connection.rpc || typeof connection.rpc.call !== 'function') {
+          return Promise.resolve({ ok: false, error: { code: 'token-lens/no-connection', message: 'Connection service is unavailable.', details: {} } });
+        }
+        return connection.rpc.call(RPC_CHANNEL, 'saveSettings', { settings }, signal);
       };
 
       ctx.slots.inject('main', () => ctx.slots.register({
         name: 'main',
         key: PANEL_ID,
         locale: NS,
-        inject: () => ({ load }),
+        inject: () => ({ load, saveSettings }),
       }, TokenLensPage));
 
       ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({

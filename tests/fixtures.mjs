@@ -56,6 +56,7 @@ export function makeUnpricedSnapshot() {
       createdAt: at(1, 8),
       lastEventAt: at(0, 11),
       origin: null,
+      cwd: '/Users/demo/projects/deepseek-harness',
       samples: [
         sample(0, 1, 1, 'deepseek-chat', u(1000, 500, 50, 100), 9),
         sample(1, 1, 2, 'deepseek-chat', u(300, 0, 0, 30), 15),
@@ -67,7 +68,9 @@ export function makeUnpricedSnapshot() {
       title: '分析缓存命中率',
       createdAt: at(0, 7),
       lastEventAt: at(0, 8),
-      origin: 'side',
+      origin: 'subagent',
+      parentSession: 'session-alpha',
+      cwd: '/Users/demo/projects/deepseek-harness',
       samples: [
         sample(0, 1, 1, 'deepseek-reasoner', u(4000, 3000, 0, 400), 8),
       ],
@@ -77,7 +80,8 @@ export function makeUnpricedSnapshot() {
       title: '旧模型会话',
       createdAt: at(20, 11),
       lastEventAt: at(20, 12),
-      origin: null,
+      origin: 'side',
+      cwd: '/Users/demo/projects/starpolaris',
       samples: [sample(20, 1, 1, 'other-model', u(50000, 20000, 1000, 5000), 12)],
     },
     {
@@ -86,6 +90,7 @@ export function makeUnpricedSnapshot() {
       createdAt: at(40, 11),
       lastEventAt: at(40, 12),
       origin: null,
+      cwd: '/Users/demo/projects/starpolaris',
       samples: [sample(40, 1, 1, 'deepseek-chat', u(2000, 1000, 0, 100), 12)],
     },
     {
@@ -94,6 +99,7 @@ export function makeUnpricedSnapshot() {
       createdAt: at(70, 11),
       lastEventAt: at(70, 12),
       origin: null,
+      cwd: '/Users/demo/projects/deepseek-harness',
       samples: [sample(70, 1, 1, 'deepseek-reasoner', u(7000, 700, 70, 700), 12)],
     },
     {
@@ -102,6 +108,7 @@ export function makeUnpricedSnapshot() {
       createdAt: at(100, 11),
       lastEventAt: at(100, 12),
       origin: null,
+      cwd: '/Users/demo/projects/archive',
       samples: [sample(100, 1, 1, 'deepseek-chat', u(500, 0, 0, 50), 12)],
     },
     {
@@ -122,6 +129,7 @@ export function makeUnpricedSnapshot() {
       createdAt: at(daysAgo, 10),
       lastEventAt: at(daysAgo, 11),
       origin: null,
+      cwd: '/Users/demo/projects/starpolaris',
       samples: [sample(daysAgo, 1, 1, 'deepseek-chat', u(90, 10, 0, 0), 11)],
     });
   }
@@ -136,6 +144,7 @@ export function makeUnpricedSnapshot() {
     createdAt: at(0, 6),
     lastEventAt: at(0, 11),
     origin: null,
+    cwd: '/Users/demo/projects/deepseek-harness',
     samples: longTurns,
   });
 
@@ -149,6 +158,9 @@ export function makeUnpricedSnapshot() {
       'deepseek-official': 'DeepSeek API',
       zai: 'Z.AI',
     },
+    usdToCny: null,
+    budgets: { monthly: 0, accounts: {} },
+    aliases: { accounts: {}, workspaces: {} },
     sessions,
     warnings: [],
     stats: { durationMs: 321, listed: sessions.length, candidates: sessions.length, read: sessions.length, readFailed: 0 },
@@ -169,6 +181,16 @@ export function withPrices(snapshot, { complete = true } = {}) {
     generatedAt: snapshot.generatedAt + 5_000,
     pricingEnabled: true,
     prices,
+  };
+}
+
+export function withSettings(snapshot, settings = {}) {
+  return {
+    ...snapshot,
+    ...(settings.budgets ? { budgets: settings.budgets } : {}),
+    ...(settings.aliases ? { aliases: settings.aliases } : {}),
+    ...(settings.usdToCny !== undefined ? { usdToCny: settings.usdToCny } : {}),
+    ...(settings.prices !== undefined ? { prices: settings.prices, pricingEnabled: true } : {}),
   };
 }
 

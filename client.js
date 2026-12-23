@@ -4,14 +4,15 @@ window.__ModuleLoader__.load({
   factory(require) {
     'use strict';
     const React = require('react');
-    const CLIENT_CSS = "/* ==========================================================================\n   Token Lens client · native DSH theme inside Shadow DOM\n   The host owns the palette through --dsw-* custom properties, which inherit\n   across the shadow boundary. Everything here is scoped to the shadow tree.\n   ========================================================================== */\n\n:host {\n  display: block;\n  height: 100%;\n  min-height: 0;\n}\n\n.tl-app {\n  --font-sans: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif);\n  --font-num: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif);\n  --font-mono: var(--ds-font-family-code, \"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberation Mono\", Menlo, Courier, \"PingFang SC\", \"Microsoft YaHei\");\n\n  --bg: var(--dsw-alias-bg-base, #ffffff);\n  --surface: var(--dsw-alias-bg-layer-1, #ffffff);\n  --surface-2: var(--dsw-alias-bg-module-platform, #f5f6f7);\n  --ink: var(--dsw-alias-label-primary, #0f1115);\n  --ink-2: var(--dsw-alias-label-primary, #0f1115);\n  --muted: var(--dsw-alias-label-secondary, #61666b);\n  --faint: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 78%, var(--dsw-alias-label-primary, #0f1115));\n  --line: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\n  --line-strong: var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));\n  --focus: var(--dsw-alias-state-business-primary, #4176e6);\n  --focus-soft: rgba(65, 118, 230, 0.16);\n  --good: #3BA08E;\n  --good-text: #0f766e;\n  --bad: #b42318;\n  --amber-soft: rgba(245, 158, 11, 0.14);\n  --teal-soft: rgba(59, 160, 142, 0.14);\n  --selection: var(--dsw-static-deepseek-100, #e4edfd);\n  --selection-ink: var(--dsw-alias-label-primary, #0f1115);\n\n  --hero-ink: var(--dsw-alias-label-primary, #0f1115);\n  --hero-muted: var(--dsw-alias-label-tertiary, #81858c);\n  --accent: var(--dsw-alias-brand-primary-new-colorprimary-new-color, #4176e6);\n  --brand-bg: var(--dsw-alias-bg-module-platform, #f5f6f7);\n\n  --chart-grid: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\n  --chart-hover: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06));\n\n  --s-uncached: var(--dsw-static-deepseek-500, #4176e6);\n  --s-cache: #3BA08E;\n  --s-write: #b45309;\n  --s-output: var(--dsw-static-red-500, #ef4444);\n\n  --tooltip-bg: var(--dsw-alias-tooltip-bg, #2c2c2e);\n  --tooltip-ink: var(--dsw-alias-tooltip-label, #ffffff);\n  --tooltip-muted: var(--dsw-static-neutral-bluish-300, #cfd3d6);\n  --tooltip-line: rgba(255, 255, 255, 0.14);\n  --tooltip-border: rgba(255, 255, 255, 0.08);\n  --tip-up: #c9f7d4;\n  --tip-down: #ffd0c9;\n\n  --shadow-soft: none;\n  --shadow-float: none;\n\n  --radius-panel: var(--dsw-radius-xl, 20px);\n  --radius-card: var(--dsw-radius-lg, 16px);\n\n  position: relative;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  container-type: inline-size;\n  container-name: tl;\n  background-color: var(--bg);\n  color: var(--ink);\n  font-family: var(--font-sans);\n  font-size: 12.5px;\n  line-height: 1.5;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n}\n\n.tl-app[data-tl-theme=\"dark\"] {\n  --focus-soft: rgba(122, 170, 255, 0.18);\n  --bad: #ff8a80;\n  --good-text: #3BA08E;\n  --amber-soft: rgba(247, 173, 49, 0.16);\n  --teal-soft: rgba(59, 160, 142, 0.18);\n  --selection: var(--dsw-static-deepseek-900, #283142);\n  --s-uncached: var(--dsw-static-deepseek-400, #7aaaff);\n  --s-write: var(--dsw-static-amber-400, #f7ad31);\n  --s-output: var(--dsw-static-red-400, #f25a5a);\n  --tooltip-line: rgba(255, 255, 255, 0.16);\n}\n\n/* --------------------------------------------------------------------------\n   Reset + base\n   -------------------------------------------------------------------------- */\n\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n#pageShell {\n  height: 100%;\n  min-height: 0;\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n\n.tl-app.drawer-open #pageShell {\n  overflow: hidden;\n}\n\n::selection {\n  background: var(--selection);\n  color: var(--selection-ink);\n}\n\nbutton,\nselect,\ninput {\n  font: inherit;\n}\n\nbutton {\n  -webkit-tap-highlight-color: transparent;\n}\n\nbutton:not(:disabled) {\n  cursor: pointer;\n}\n\nbutton:disabled {\n  cursor: not-allowed;\n}\n\nh1,\nh2,\nh3,\np,\ndl,\ndd {\n  margin: 0;\n}\n\nsvg {\n  flex: none;\n}\n\n:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 2px;\n}\n\n* {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line-strong) transparent;\n}\n\nhtml.theme-changing,\nhtml.theme-changing * {\n  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;\n}\n\n.sr-only {\n  position: absolute !important;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.skip-link {\n  position: fixed;\n  top: -80px;\n  left: 16px;\n  z-index: 100;\n  padding: 10px 14px;\n  border-radius: 10px;\n  background: var(--ink);\n  color: var(--surface);\n  text-decoration: none;\n  font-size: 11.5px;\n  font-weight: 600;\n  transition: top 0.15s ease;\n}\n\n.skip-link:focus {\n  top: 12px;\n}\n\n.eyebrow {\n  display: inline-block;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  line-height: 1.4;\n  text-transform: uppercase;\n}\n\n/* Delta pills are shared by the hero and KPI cards. */\n.delta {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n}\n\n.delta svg {\n  width: 11px;\n  height: 11px;\n}\n\n.delta.up {\n  color: var(--good-text);\n}\n\n.delta.down {\n  color: var(--bad);\n}\n\n.delta.flat {\n  color: var(--muted);\n}\n\n/* --------------------------------------------------------------------------\n   Top bar\n   -------------------------------------------------------------------------- */\n\n.topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 20px 28px 12px;\n}\n\n/* DSH's macOS window chrome overlays the top of main-panel entry pages. */\n.tl-app[data-platform=\"darwin\"] .topbar {\n  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));\n}\n\n.brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 11px;\n  min-width: 0;\n}\n\n.brand-mark {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  flex: none;\n}\n\n.brand-mark svg {\n  display: block;\n}\n\n.brand-mark rect {\n  fill: var(--brand-bg);\n}\n\n.brand-mark path {\n  stroke: var(--ink);\n}\n\n.brand-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.brand-name {\n  margin: 0;\n  color: var(--ink);\n  font-size: 15.5px;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  line-height: 1.1;\n}\n\n.brand-sub {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0.1em;\n  line-height: 1.3;\n  white-space: nowrap;\n}\n\n.topbar-right {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex: none;\n}\n\n.prototype-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 13px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.pill-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--accent);\n  box-shadow: 0 0 0 4px var(--focus-soft);\n}\n\n.icon-btn {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;\n}\n\n.icon-btn:hover {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.icon-btn:active {\n  transform: translateY(1px);\n}\n\n.theme-toggle .icon-sun {\n  display: none;\n}\n\n.tl-app[data-tl-theme=\"dark\"] .theme-toggle .icon-moon {\n  display: none;\n}\n\n.tl-app[data-tl-theme=\"dark\"] .theme-toggle .icon-sun {\n  display: block;\n}\n\n/* --------------------------------------------------------------------------\n   Page shell, toolbar, segmented controls\n   -------------------------------------------------------------------------- */\n\n.page {\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 0 28px 30px;\n}\n\n.toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px 12px;\n  margin: 2px 2px 14px;\n}\n\n.toolbar-grow {\n  flex: 1 1 12px;\n}\n\n.segmented {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface-2);\n}\n\n.segmented button {\n  min-height: 32px;\n  padding: 6px 13px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--muted);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.3;\n  white-space: nowrap;\n  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;\n}\n\n.segmented button:hover {\n  color: var(--ink);\n}\n\n.segmented button[aria-pressed=\"true\"] {\n  background: var(--ink);\n  color: var(--surface);\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);\n}\n\n.segmented.small button {\n  min-height: 28px;\n  padding: 5px 11px;\n  font-size: 11px;\n}\n\n.date-range {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-field {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  margin-left: auto;\n  color: var(--muted);\n  font-size: 11px;\n  white-space: nowrap;\n}\n\n.model-field-label {\n  font-weight: 500;\n}\n\n.select-shell {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n\n.select-shell select {\n  appearance: none;\n  -webkit-appearance: none;\n  min-width: 162px;\n  min-height: 38px;\n  padding: 7px 36px 7px 12px;\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  background: var(--surface);\n  color: var(--ink);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.4;\n  cursor: pointer;\n  transition: background-color 0.16s ease, border-color 0.16s ease;\n}\n\n.select-shell select:hover {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.select-shell > svg {\n  position: absolute;\n  top: 50%;\n  right: 12px;\n  color: var(--muted);\n  pointer-events: none;\n  transform: translateY(-50%);\n}\n\n/* --------------------------------------------------------------------------\n   Hero\n   -------------------------------------------------------------------------- */\n\n.hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.88fr);\n  gap: 28px;\n  min-height: 190px;\n  padding: 18px 22px 18px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-panel);\n  background: var(--surface-2);\n  color: var(--ink);\n  animation: enter 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.hero-main {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  min-width: 0;\n}\n\n.hero-topline {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 10px;\n}\n\n.hero .eyebrow {\n  color: var(--muted);\n}\n\n.hero-zh {\n  color: var(--muted);\n  font-size: 11px;\n  letter-spacing: 0.02em;\n}\n\n.hero-total {\n  display: flex;\n  align-items: baseline;\n  gap: 2px;\n  min-width: 0;\n  max-width: 100%;\n  margin: 10px 0 0;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: clamp(30px, 3.8cqw, 48px);\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.035em;\n  line-height: 0.96;\n}\n\n.hero-total .hero-number {\n  display: inline-block;\n  white-space: nowrap;\n}\n\n.hero-total .hero-unit {\n  align-self: flex-end;\n  margin-left: 6px;\n  padding-bottom: 0.34em;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11.5px;\n  font-weight: 500;\n  letter-spacing: 0;\n  line-height: 1.2;\n}\n\n.hero-sub {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 8px;\n  min-height: 24px;\n  margin-top: 10px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.hero-period {\n  color: var(--ink);\n  font-weight: 500;\n}\n\n.hero-compare {\n  color: var(--muted);\n  white-space: nowrap;\n}\n\n.hero-sep {\n  color: var(--line-strong);\n}\n\n.hero .delta {\n  gap: 3px;\n  padding: 2px 8px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 10.5px;\n  font-weight: 500;\n}\n\n.hero .delta.up {\n  border-color: color-mix(in srgb, var(--good) 24%, var(--line));\n  background: color-mix(in srgb, var(--good) 8%, var(--surface));\n  color: var(--good-text);\n}\n\n.hero .delta.down {\n  border-color: color-mix(in srgb, var(--bad) 24%, var(--line));\n  background: color-mix(in srgb, var(--bad) 8%, var(--surface));\n  color: var(--bad);\n}\n\n.hero .delta.flat {\n  color: var(--muted);\n}\n\n.hero-side {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n}\n\n.hero-spark-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.4;\n}\n\n.hero-spark-head span:first-child {\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 500;\n}\n\n.hero-spark {\n  position: relative;\n  width: 100%;\n  height: 82px;\n  margin: 2px 0 5px;\n}\n\n.hero-spark svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n.hero-spark #heroSpark {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: 6px;\n  cursor: crosshair;\n  touch-action: manipulation;\n}\n\n.hero-spark #heroSpark:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 3px;\n}\n\n.hero-spark-guide {\n  position: absolute;\n  top: 4%;\n  bottom: 3%;\n  width: 1px;\n  background: var(--line-strong);\n  pointer-events: none;\n  transform: translateX(-0.5px);\n}\n\n.hero-spark-dot {\n  position: absolute;\n  width: 9px;\n  height: 9px;\n  box-sizing: content-box;\n  border: 2px solid var(--surface-2);\n  border-radius: 50%;\n  background: var(--accent);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);\n  pointer-events: none;\n  transform: translate(-50%, -50%);\n}\n\n.hero-spark-tooltip {\n  position: absolute;\n  z-index: 5;\n  padding: 7px 10px 8px;\n  border: 1px solid var(--tooltip-border);\n  border-radius: 10px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  max-width: calc(100% - 12px);\n  pointer-events: none;\n  white-space: normal;\n}\n\n.hero-spark-tooltip[hidden] {\n  display: none;\n}\n\n.spark-tip-date {\n  display: block;\n  margin-bottom: 3px;\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.35;\n}\n\n.spark-tip-value {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.spark-tip-value strong {\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  font-family: var(--font-num);\n  font-size: 14.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  line-height: 1.15;\n}\n\n.spark-tip-value span {\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.3;\n}\n\n.hero-facts {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 10px;\n  padding-top: 9px;\n  border-top: 1px solid var(--line);\n}\n\n.hero-fact-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.hero-fact-value {\n  max-width: 100%;\n  margin-top: 2px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 14.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  line-height: 1.2;\n  white-space: nowrap;\n}\n\n/* --------------------------------------------------------------------------\n   KPI cards\n   -------------------------------------------------------------------------- */\n\n.kpi-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 12px;\n  margin-top: 12px;\n}\n\n.kpi {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  padding: 14px 16px 11px;\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-card);\n  background: var(--surface);\n  box-shadow: var(--shadow-soft);\n  animation: enter 0.5s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.kpi:nth-child(1) {\n  animation-delay: 0.04s;\n}\n\n.kpi:nth-child(2) {\n  animation-delay: 0.08s;\n}\n\n.kpi:nth-child(3) {\n  animation-delay: 0.12s;\n}\n\n.kpi:nth-child(4) {\n  animation-delay: 0.16s;\n}\n\n.kpi::before {\n  position: absolute;\n  top: 0;\n  left: 16px;\n  width: 30px;\n  height: 3px;\n  border-radius: 0 0 4px 4px;\n  background: var(--kpi-accent, var(--ink));\n  content: \"\";\n}\n\n.kpi-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.kpi-label {\n  color: var(--ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  letter-spacing: 0.005em;\n  line-height: 1.4;\n}\n\n.kpi-code {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.09em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.kpi-main {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: 8px;\n}\n\n.kpi-value-wrap {\n  display: flex;\n  align-items: baseline;\n  min-width: 0;\n  max-width: 100%;\n  white-space: nowrap;\n}\n\n.kpi-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: clamp(19px, 1.9cqw, 27px);\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1;\n}\n\n.kpi-unit {\n  margin-left: 5px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: -0.02em;\n}\n\n.kpi-spark {\n  width: 60px;\n  height: 32px;\n  flex: none;\n  margin-bottom: 2px;\n  opacity: 0.94;\n}\n\n.kpi-spark svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n.kpi-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  margin-top: 8px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.kpi-note {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.kpi-foot .delta {\n  flex: none;\n  font-size: 10px;\n  font-weight: 600;\n}\n\n/* --------------------------------------------------------------------------\n   Dashboard panels\n   -------------------------------------------------------------------------- */\n\n.primary-grid,\n.secondary-grid {\n  display: grid;\n  gap: 14px;\n  margin-top: 14px;\n  align-items: stretch;\n}\n\n.primary-grid {\n  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 0.82fr);\n}\n\n.secondary-grid {\n  grid-template-columns: minmax(0, 1.17fr) minmax(0, 0.83fr);\n}\n\n.panel {\n  min-width: 0;\n  padding: 18px 20px 16px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-panel);\n  background: var(--surface);\n  box-shadow: var(--shadow-soft);\n  animation: enter 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.primary-grid > .panel {\n  animation-delay: 0.1s;\n}\n\n.secondary-grid > .panel {\n  animation-delay: 0.15s;\n}\n\n.table-panel {\n  margin-top: 14px;\n  padding-bottom: 14px;\n  animation-delay: 0.2s;\n}\n\n.panel-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.panel h2 {\n  margin: 2px 0 0;\n  color: var(--ink);\n  font-size: 17px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.2;\n}\n\n.panel-sub {\n  margin-top: 4px;\n  color: var(--muted);\n  font-size: 11px;\n}\n\n/* --------------------------------------------------------------------------\n   Trend panel\n   -------------------------------------------------------------------------- */\n\n.trend-head-controls {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.trend-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n  margin-top: 8px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.trend-meta strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 13px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.meta-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 8px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.02em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.meta-chip--filter {\n  cursor: pointer;\n  border-color: var(--line-strong);\n  background: var(--surface);\n  color: var(--ink-2);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.meta-chip--filter:hover {\n  background: var(--surface-2);\n}\n\n.meta-chip--filter span:last-child {\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1;\n}\n\n.chart-wrap {\n  position: relative;\n  min-width: 0;\n  margin-top: 8px;\n}\n\n.chart-canvas {\n  width: 100%;\n  min-height: 0;\n}\n\n#trendChart {\n  display: block;\n  width: 100%;\n  border-radius: 10px;\n  cursor: crosshair;\n  touch-action: manipulation;\n}\n\n#trendChart:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 4px;\n}\n\n.axis-label {\n  fill: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.02em;\n}\n\n.grid-line {\n  stroke: var(--chart-grid);\n  stroke-width: 1;\n  stroke-dasharray: 2 5;\n}\n\n.axis-base {\n  stroke: var(--line-strong);\n  stroke-width: 1;\n}\n\n.focus-col {\n  fill: var(--chart-hover);\n  opacity: 0;\n  transition: opacity 0.16s ease;\n}\n\n.bar-group {\n  transform-box: fill-box;\n  transform-origin: center bottom;\n  opacity: 1;\n  animation: bar-rise 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n  animation-delay: calc(var(--i, 0) * 11ms);\n  transition: opacity 0.18s ease;\n}\n\n.chart-wrap.has-focus .bar-group:not(.is-active) {\n  opacity: 0.5;\n}\n\n.bar-group .bar-seg {\n  transition: filter 0.16s ease;\n}\n\n.bar-group.is-active .bar-seg {\n  filter: brightness(1.06) saturate(1.06);\n}\n\n.hit-area {\n  cursor: pointer;\n}\n\n.chart-tooltip {\n  position: absolute;\n  z-index: 3;\n  width: 268px;\n  max-width: calc(100% - 12px);\n  padding: 13px 14px 11px;\n  border: 1px solid var(--tooltip-border);\n  border-radius: 14px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  pointer-events: none;\n}\n\n.chart-tooltip[hidden] {\n  display: none;\n}\n\n.tip-date {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  color: var(--tooltip-ink);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.35;\n}\n\n.tip-date span {\n  margin-left: auto;\n  color: var(--tooltip-muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  white-space: nowrap;\n}\n\n.tip-total {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 7px;\n}\n\n.tip-total strong {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  font-family: var(--font-num);\n  font-size: 23.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n\n.tip-unit {\n  color: var(--tooltip-muted);\n  font-size: 10px;\n}\n\n.tip-total .delta {\n  margin-left: auto;\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  font-weight: 600;\n}\n\n.chart-tooltip .delta.up {\n  color: var(--tip-up);\n}\n\n.chart-tooltip .delta.down {\n  color: var(--tip-down);\n}\n\n.tip-list {\n  display: grid;\n  gap: 5px;\n  margin-top: 9px;\n}\n\n.tip-row {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--tooltip-muted);\n  font-size: 10.5px;\n  line-height: 1.4;\n}\n\n.tip-row .swatch {\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.tip-row strong {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  margin-left: auto;\n  color: var(--tooltip-ink);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.tip-pct {\n  width: 38px;\n  text-align: right;\n  color: var(--tooltip-muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n}\n\n.tip-foot {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin-top: 9px;\n  padding-top: 8px;\n  border-top: 1px solid var(--tooltip-line);\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.chart-tooltip.is-pinned .tip-foot {\n  color: var(--tip-up);\n  font-weight: 600;\n}\n\n.chart-legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 7px;\n  margin-top: 8px;\n  padding-top: 11px;\n  border-top: 1px solid var(--line);\n}\n\n.legend-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 8px;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--ink-2);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.4;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.legend-btn:hover {\n  background: var(--surface-2);\n}\n\n.legend-btn[aria-pressed=\"false\"] {\n  color: var(--faint);\n}\n\n.legend-dot {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--dot-color);\n  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);\n  flex: none;\n}\n\n.legend-btn[aria-pressed=\"false\"] .legend-dot {\n  opacity: 0.3;\n  box-shadow: none;\n}\n\n.legend-btn[aria-pressed=\"false\"] .legend-label {\n  text-decoration: line-through;\n  text-decoration-thickness: 1px;\n}\n\n.chart-hint {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  margin-left: auto;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n  white-space: nowrap;\n}\n\n.chart-hint kbd {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 19px;\n  height: 18px;\n  padding: 0 4px;\n  border: 1px solid var(--line);\n  border-bottom-color: var(--line-strong);\n  border-radius: 5px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  line-height: 1;\n}\n\n.chart-data {\n  margin-top: 9px;\n  padding-top: 9px;\n  border-top: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 11px;\n}\n\n.chart-data summary {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 2px 0;\n  border-radius: 5px;\n  color: var(--ink-2);\n  font-weight: 500;\n  list-style: none;\n  cursor: pointer;\n}\n\n.chart-data summary::-webkit-details-marker {\n  display: none;\n}\n\n.chart-data summary::after {\n  width: 5px;\n  height: 5px;\n  margin-left: 2px;\n  border-right: 1.5px solid currentColor;\n  border-bottom: 1.5px solid currentColor;\n  content: \"\";\n  transform: rotate(45deg);\n  transition: transform 0.18s ease;\n}\n\n.chart-data[open] summary::after {\n  transform: rotate(-135deg) translate(-1px, -1px);\n}\n\n.data-table-wrap {\n  max-height: 256px;\n  margin-top: 8px;\n  overflow: auto;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n}\n\n.data-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 10.5px;\n}\n\n.data-table th,\n.data-table td {\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--line);\n  text-align: right;\n  white-space: nowrap;\n}\n\n.data-table th {\n  position: sticky;\n  z-index: 1;\n  top: 0;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-size: 10px;\n  font-weight: 600;\n}\n\n.data-table th:first-child,\n.data-table td:first-child {\n  text-align: left;\n}\n\n.data-table td {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.data-table td:first-child {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n}\n\n.data-table tr:last-child td {\n  border-bottom: 0;\n}\n\n/* --------------------------------------------------------------------------\n   Mix / donut panel\n   -------------------------------------------------------------------------- */\n\n.mix-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mix-head-chip {\n  flex: none;\n  padding: 4px 9px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.01em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.mix-content {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n}\n\n.donut-zone {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 1;\n  min-height: 210px;\n  padding: 10px 0 4px;\n}\n\n.donut-svg {\n  display: block;\n  width: min(218px, 76%);\n  height: auto;\n  overflow: visible;\n}\n\n.donut-base {\n  fill: none;\n  stroke: var(--chart-grid);\n  stroke-width: 18;\n}\n\n.donut-seg {\n  fill: none;\n  stroke-width: 18;\n  cursor: pointer;\n  transition: opacity 0.18s ease, stroke-width 0.18s ease;\n}\n\n.donut-seg.is-active {\n  stroke-width: 22;\n}\n\n.donut-center {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 56%;\n  color: var(--ink);\n  text-align: center;\n  pointer-events: none;\n  transform: translate(-50%, -50%);\n}\n\n.donut-center-value {\n  display: block;\n  font-family: var(--font-num);\n  font-size: 27px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1;\n}\n\n.donut-center-label {\n  display: block;\n  margin-top: 6px;\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.donut-center-sub {\n  display: block;\n  margin-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.mix-list {\n  display: grid;\n  gap: 2px;\n  margin-top: 4px;\n}\n\n.mix-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 42px;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: var(--ink-2);\n  font-size: 11px;\n  line-height: 1.4;\n  text-align: left;\n  transition: background-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n.mix-row:hover {\n  background: var(--surface-2);\n}\n\n.mix-row.is-active,\n.mix-row[aria-pressed=\"true\"] {\n  background: var(--surface-2);\n  box-shadow: inset 0 0 0 1px var(--line);\n}\n\n.mix-row-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mix-row .swatch {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.mix-row-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.mix-row-pct {\n  width: 42px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: right;\n}\n\n.mix-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-top: 12px;\n  padding-top: 10px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.mix-foot strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n/* --------------------------------------------------------------------------\n   Model panel\n   -------------------------------------------------------------------------- */\n\n.model-scope-tag {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.model-head {\n  flex-wrap: wrap;\n}\n\n.model-head-controls {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.model-list {\n  display: grid;\n  gap: 3px;\n  margin-top: 13px;\n}\n\n.account-filter {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  margin-top: 11px;\n}\n\n.account-filter-label {\n  margin-right: 2px;\n  color: var(--faint);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n}\n\n.account-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 10px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font: inherit;\n  font-size: 10px;\n  line-height: 1.3;\n  cursor: pointer;\n  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;\n}\n\n.account-pill:hover {\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.account-pill.is-active {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.account-pill-value {\n  color: var(--faint);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.account-pill.is-active .account-pill-value {\n  color: var(--muted);\n}\n\n.model-row {\n  display: grid;\n  grid-template-columns: 26px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 9px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 1px solid transparent;\n  border-radius: 12px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.model-row:hover {\n  background: var(--surface-2);\n}\n\n.model-row.is-active {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.model-rank {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.model-body {\n  display: block;\n  min-width: 0;\n}\n\n.model-top {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.model-name {\n  overflow: hidden;\n  color: var(--ink);\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.4;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.model-account {\n  display: block;\n  margin-top: 1px;\n  overflow: hidden;\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.model-share {\n  flex: none;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.model-track {\n  display: block;\n  height: 7px;\n  margin-top: 8px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--surface-2);\n  box-shadow: inset 0 0 0 1px var(--line);\n}\n\n.model-row.is-active .model-track {\n  background: var(--surface);\n}\n\n.model-fill {\n  display: block;\n  height: 100%;\n  border-radius: inherit;\n  background: var(--ink-2);\n  transition: width 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);\n}\n\n.model-row.is-active .model-fill {\n  background: var(--good);\n}\n\n.model-value-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  min-width: 94px;\n  max-width: 160px;\n}\n\n.model-value {\n  max-width: 100%;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 15px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.model-sessions {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  margin-top: 10px;\n  padding-top: 10px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.model-panel .model-foot {\n  margin-top: auto;\n}\n\n.model-reset {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 3px 0;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--ink-2);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 1.4;\n}\n\n.model-reset:hover {\n  color: var(--good-text);\n}\n\n/* --------------------------------------------------------------------------\n   Signals panel\n   -------------------------------------------------------------------------- */\n\n.signal-list {\n  display: grid;\n  margin-top: 7px;\n}\n\n.signal-item {\n  display: grid;\n  grid-template-columns: 25px minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 0;\n  border-bottom: 1px solid var(--line);\n}\n\n.signal-item:last-child {\n  padding-bottom: 2px;\n  border-bottom: 0;\n}\n\n.signal-index {\n  padding-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.signal-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.09em;\n  line-height: 1.4;\n  text-transform: uppercase;\n}\n\n.signal-value {\n  margin: 4px 0 5px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 20px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  line-height: 1.12;\n  white-space: nowrap;\n}\n\n.signal-desc {\n  margin: 0;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.signal-desc strong {\n  color: var(--ink-2);\n  font-weight: 600;\n}\n\n.top-session-list {\n  display: grid;\n  gap: 2px;\n  margin: 8px 0 6px;\n}\n\n.top-session {\n  display: grid;\n  grid-template-columns: 21px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 6px 6px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: var(--ink-2);\n  font: inherit;\n  text-align: left;\n  transition: background-color 0.15s ease;\n}\n\n.top-session:hover {\n  background: var(--surface-2);\n}\n\n.top-session-rank {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.top-session-title {\n  overflow: hidden;\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.45;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.top-session-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 12.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.2;\n  white-space: nowrap;\n}\n\n.signal-item--top .signal-desc {\n  margin-top: 6px;\n}\n\n/* --------------------------------------------------------------------------\n   Session table\n   -------------------------------------------------------------------------- */\n\n.table-head {\n  align-items: center;\n  flex-wrap: wrap;\n}\n\n.table-actions {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.search-box {\n  position: relative;\n  display: flex;\n  align-items: center;\n  width: 228px;\n  max-width: 100%;\n  height: 38px;\n  padding: 0 12px 0 34px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--bg);\n  color: var(--muted);\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n.search-box:focus-within {\n  border-color: var(--focus);\n  box-shadow: 0 0 0 3px var(--focus-soft);\n  color: var(--ink-2);\n}\n\n.search-box > svg {\n  position: absolute;\n  top: 50%;\n  left: 12px;\n  pointer-events: none;\n  transform: translateY(-50%);\n}\n\n.search-box input {\n  width: 100%;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: var(--ink);\n  font-size: 11px;\n}\n\n.search-box input::placeholder {\n  color: var(--faint);\n}\n\n.search-box input::-webkit-search-cancel-button {\n  cursor: pointer;\n}\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  height: 38px;\n  padding: 0 13px;\n  border: 1px solid transparent;\n  border-radius: 12px;\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.4;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n\n.btn.secondary {\n  border-color: var(--line);\n  background: var(--surface);\n  color: var(--ink-2);\n}\n\n.btn.secondary:hover:not(:disabled) {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.btn:disabled {\n  opacity: 0.4;\n}\n\n.table-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 10px;\n  min-height: 28px;\n  margin: 7px 0 2px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.table-meta-count strong {\n  color: var(--ink-2);\n  font-weight: 600;\n}\n\n.table-meta-dot {\n  color: var(--line-strong);\n}\n\n.filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  margin-left: 1px;\n  padding: 0 5px 0 9px;\n  border: 1px solid var(--line-strong);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--ink-2);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 1.4;\n  cursor: pointer;\n}\n\n.filter-chip:hover {\n  background: var(--bg);\n}\n\n.filter-chip .chip-x {\n  display: grid;\n  place-items: center;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background: var(--line);\n  color: var(--ink-2);\n  font-size: 10px;\n  line-height: 1;\n}\n\n.table-scroll {\n  margin-top: 6px;\n  overflow-x: auto;\n  border-radius: 10px;\n  outline-offset: 3px;\n}\n\n.session-table {\n  width: 100%;\n  min-width: 960px;\n  border-collapse: collapse;\n  color: var(--ink-2);\n}\n\n.session-table th {\n  padding: 9px 10px;\n  border-bottom: 1px solid var(--line-strong);\n  background: transparent;\n  color: var(--muted);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  line-height: 1.4;\n  text-align: left;\n  white-space: nowrap;\n}\n\n.session-table th.num {\n  text-align: right;\n}\n\n.sort-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px 0;\n  border: 0;\n  border-radius: 4px;\n  background: none;\n  color: inherit;\n  font-size: inherit;\n  font-weight: 600;\n  line-height: 1.4;\n}\n\n.sort-btn:hover {\n  color: var(--ink);\n}\n\n.sort-arrow {\n  display: inline-block;\n  width: 13px;\n  font-size: 10px;\n  text-align: center;\n  color: var(--faint);\n}\n\nth[aria-sort=\"descending\"] .sort-arrow::before {\n  color: var(--ink);\n  content: \"↓\";\n}\n\nth[aria-sort=\"ascending\"] .sort-arrow::before {\n  color: var(--ink);\n  content: \"↑\";\n}\n\nth[aria-sort=\"none\"] .sort-arrow::before,\nth:not([aria-sort]) .sort-arrow::before {\n  content: \"↕\";\n  opacity: 0.62;\n}\n\n.session-table tbody tr {\n  border-bottom: 1px solid var(--line);\n  cursor: pointer;\n  transition: background-color 0.14s ease;\n}\n\n.session-table tbody tr:last-child {\n  border-bottom: 0;\n}\n\n.session-table tbody tr:hover {\n  background: var(--surface-2);\n}\n\n.session-table td {\n  padding: 10px;\n  vertical-align: middle;\n  font-size: 11px;\n  line-height: 1.45;\n  white-space: nowrap;\n}\n\n.session-table td.num {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 12.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  text-align: right;\n}\n\n.session-table td.num.muted-num {\n  color: var(--ink-2);\n  font-weight: 500;\n}\n\n.session-table td.num .date-cell {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-weight: 500;\n}\n\n.session-title-cell {\n  max-width: 430px;\n  white-space: normal;\n}\n\n.session-title-btn {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: 5px;\n  max-width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--ink);\n  font-size: 11.5px;\n  font-weight: 600;\n  line-height: 1.45;\n  text-align: left;\n  transition: color 0.15s ease;\n}\n\n.session-title-btn:hover {\n  color: var(--good-text);\n}\n\n.row-open {\n  width: 12px;\n  height: 12px;\n  margin-top: 2px;\n  color: var(--muted);\n  opacity: 0;\n  transform: translate(-3px, 3px);\n  transition: opacity 0.15s ease, transform 0.15s ease;\n}\n\n.session-table tr:hover .row-open,\n.session-title-btn:focus-visible .row-open {\n  opacity: 1;\n  transform: none;\n}\n\n.session-id {\n  display: block;\n  margin-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.01em;\n  line-height: 1.4;\n}\n\n.model-chip {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 8px;\n  border: 1px solid var(--line);\n  border-radius: 7px;\n  background: var(--bg);\n  color: var(--ink-2);\n  font-size: 10.5px;\n  line-height: 1.25;\n  white-space: nowrap;\n}\n\n.model-stack {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  min-width: 0;\n}\n\n.account-chip {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n  overflow: hidden;\n  padding: 2px 6px;\n  border-radius: 6px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.25;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.date-cell {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.cache-cell {\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 7px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.cache-mini {\n  position: relative;\n  display: inline-block;\n  width: 36px;\n  height: 4px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--surface-2);\n}\n\n.cache-mini span {\n  position: absolute;\n  inset: 0 auto 0 0;\n  border-radius: inherit;\n  background: var(--s-cache);\n}\n\n.table-empty {\n  padding: 36px 16px 32px !important;\n  text-align: center !important;\n  white-space: normal !important;\n}\n\n.empty-art {\n  display: grid;\n  place-items: center;\n  width: 62px;\n  height: 62px;\n  margin: 0 auto 10px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n  background: var(--surface-2);\n  color: var(--faint);\n}\n\n.empty-title {\n  color: var(--ink);\n  font-size: 12.5px;\n  font-weight: 600;\n  line-height: 1.5;\n}\n\n.empty-text {\n  margin: 5px 0 13px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.table-pagination {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px 12px;\n  margin-top: 11px;\n  padding-top: 11px;\n  border-top: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.pagination-count {\n  font-variant-numeric: tabular-nums;\n}\n\n.pagination-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.page-btn {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;\n}\n\n.page-btn:hover:not(:disabled) {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.page-btn:disabled {\n  opacity: 0.35;\n}\n\n.page-indicator {\n  min-width: 54px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: center;\n}\n\n/* --------------------------------------------------------------------------\n   Footer\n   -------------------------------------------------------------------------- */\n\n.page-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 16px;\n  padding: 24px 4px 4px;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.footer-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-weight: 600;\n}\n\n.footer-mark {\n  position: relative;\n  display: inline-block;\n  width: 14px;\n  height: 14px;\n  border: 2px solid var(--ink-2);\n  border-radius: 50%;\n}\n\n.footer-mark::after {\n  position: absolute;\n  top: -3px;\n  right: -3px;\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  background: var(--s-cache);\n  content: \"\";\n}\n\n.footer-sep {\n  color: var(--line-strong);\n}\n\n.footer-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 8px;\n  max-width: 940px;\n}\n\n.footer-dot {\n  color: var(--line-strong);\n}\n\n/* --------------------------------------------------------------------------\n   Session drawer\n   -------------------------------------------------------------------------- */\n\n.drawer-scrim {\n  position: absolute;\n  z-index: 60;\n  inset: 0;\n  background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.48));\n  animation: scrim-in 0.24s ease both;\n}\n\n.drawer-scrim[hidden],\n.drawer[hidden] {\n  display: none;\n}\n\n.drawer {\n  position: absolute;\n  z-index: 70;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  display: flex;\n  flex-direction: column;\n  width: min(480px, 100%);\n  border-left: 1px solid var(--line);\n  background: var(--surface);\n  box-shadow: var(--dsw-elevation-prominent, -24px 0 48px -30px rgba(0, 0, 0, 0.35));\n  animation: drawer-in 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) both;\n}\n\n.drawer-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex: none;\n  gap: 12px;\n  padding: 18px 20px 8px 26px;\n}\n\n.drawer-kicker {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  line-height: 1.4;\n}\n\n.drawer-kicker::before {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--s-cache);\n  box-shadow: 0 0 0 4px var(--teal-soft);\n  content: \"\";\n}\n\n.drawer-close {\n  display: grid;\n  place-items: center;\n  width: 38px;\n  height: 38px;\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.drawer-close:hover {\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.drawer-body {\n  padding: 3px 26px 32px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.drawer-title {\n  margin: 7px 0 9px;\n  color: var(--ink);\n  font-size: 22px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.25;\n}\n\n.drawer-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 10px;\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.drawer-id {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n}\n\n.drawer-total-card {\n  position: relative;\n  margin-top: 20px;\n  padding: 17px 18px 15px;\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface-2);\n}\n\n.drawer-total-card::after {\n  display: none;\n  content: none;\n}\n\n.drawer-total-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  line-height: 1.4;\n}\n\n.drawer-total {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  min-width: 0;\n  max-width: 100%;\n  margin-top: 9px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 32px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.035em;\n  line-height: 0.95;\n}\n\n.drawer-total .unit {\n  color: var(--muted);\n  font-size: 0.3em;\n  font-weight: 600;\n  letter-spacing: 0;\n}\n\n.drawer-total-exact {\n  margin-top: 9px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.drawer-section {\n  margin-top: 22px;\n}\n\n.drawer-section-title {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 9px;\n  color: var(--ink);\n  font-size: 11.5px;\n  font-weight: 600;\n  letter-spacing: -0.005em;\n  line-height: 1.5;\n}\n\n.drawer-section-title span {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  font-weight: 500;\n  letter-spacing: 0.06em;\n}\n\n.drawer-mix-bar {\n  display: flex;\n  gap: 2px;\n  height: 10px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--line);\n}\n\n.drawer-mix-bar span {\n  height: 100%;\n  min-width: 2px;\n  background: var(--swatch);\n}\n\n.drawer-mix-list {\n  display: grid;\n  gap: 1px;\n  margin-top: 9px;\n}\n\n.drawer-mix-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 42px;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 0;\n  color: var(--ink-2);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.drawer-mix-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.drawer-mix-label .swatch {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.drawer-mix-row strong {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.drawer-mix-row .pct {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: right;\n}\n\n.drawer-chart {\n  margin-top: 5px;\n  padding: 11px 12px 8px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: var(--surface-2);\n}\n\n.drawer-chart svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.drawer-chart-foot {\n  display: flex;\n  justify-content: space-between;\n  gap: 10px;\n  margin-top: 5px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  line-height: 1.45;\n}\n\n.drawer-stats {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 9px;\n  margin-top: 12px;\n}\n\n.drawer-stat {\n  padding: 10px 11px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n}\n\n.drawer-stat dt {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.drawer-stat dd {\n  margin-top: 5px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 18px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.1;\n}\n\n.drawer-cost-list {\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n}\n\n.drawer-cost-row {\n  display: flex;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.drawer-cost-row:last-child {\n  border-bottom: 0;\n}\n\n.drawer-cost-row strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.drawer-cost-row.total {\n  background: var(--surface-2);\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.drawer-cost-row.total strong {\n  color: var(--ink);\n  font-size: 14.5px;\n}\n\n.drawer-footnote {\n  margin-top: 9px;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.55;\n}\n\n.drawer-footer-meta {\n  margin-top: 21px;\n  padding-top: 13px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.6;\n  word-break: break-all;\n}\n\n/* --------------------------------------------------------------------------\n   Toast\n   -------------------------------------------------------------------------- */\n\n.toast {\n  position: absolute;\n  z-index: 90;\n  bottom: 26px;\n  left: 50%;\n  max-width: calc(100vw - 32px);\n  padding: 10px 16px;\n  border-radius: 999px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  font-size: 11px;\n  line-height: 1.5;\n  text-align: center;\n  opacity: 0;\n  pointer-events: none;\n  transform: translate(-50%, 12px);\n  transition: opacity 0.22s ease, transform 0.22s ease;\n}\n\n.toast.is-visible {\n  opacity: 1;\n  transform: translate(-50%, 0);\n}\n\n/* IDs stay in the host's code stack; labels use the native UI stack. */\n.session-id,\n.drawer-id {\n  font-family: var(--font-mono);\n}\n\n.data-warning {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  margin: 0 2px 14px;\n  padding: 10px 13px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 32%, var(--line));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 9%, var(--surface));\n  color: var(--ink);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.data-warning[hidden] {\n  display: none;\n}\n\n.data-warning svg {\n  flex: none;\n  margin-top: 2px;\n  color: var(--dsw-alias-state-warn-primary, #b45309);\n}\n\n.sort-control {\n  display: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.sort-select select {\n  min-width: 118px;\n  min-height: 36px;\n  padding: 6px 30px 6px 10px;\n  font-size: 11px;\n}\n\n.sort-select > svg {\n  right: 10px;\n}\n\n.sort-dir-btn {\n  width: 36px;\n  height: 36px;\n}\n\n.sort-dir-btn[data-dir=\"desc\"] svg {\n  transform: rotate(180deg);\n}\n\n.range-overlay {\n  position: absolute;\n  z-index: 55;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: color-mix(in srgb, var(--bg) 78%, transparent);\n}\n\n.range-overlay[hidden] {\n  display: none;\n}\n\n.range-overlay-card {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 9px;\n  max-width: 380px;\n  padding: 24px 28px 22px;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface);\n  color: var(--ink);\n  text-align: center;\n}\n\n.range-overlay-card:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 2px;\n}\n\n.range-overlay-title {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.range-overlay-text {\n  margin: 0 0 3px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.6;\n}\n\n.drawer-chart-data {\n  margin-top: 8px;\n}\n\n.data-meta {\n  color: var(--muted);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.refresh-btn:disabled {\n  cursor: wait;\n  opacity: 0.55;\n}\n\n.refresh-btn.is-loading svg {\n  animation: tl-spin 0.9s linear infinite;\n}\n\n.tl-state {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  min-height: 360px;\n  padding: 32px;\n  color: var(--ink);\n  text-align: center;\n}\n\n.tl-state .brand-mark {\n  margin-bottom: 4px;\n}\n\n.tl-state-title {\n  margin: 0;\n  color: var(--ink);\n  font-size: 18px;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n}\n\n.tl-spinner {\n  width: 22px;\n  height: 22px;\n  margin: 8px 0 2px;\n  border: 2px solid var(--line);\n  border-top-color: var(--accent);\n  border-radius: 50%;\n  animation: tl-spin 0.85s linear infinite;\n}\n\n.tl-state-text {\n  margin: 0;\n  color: var(--ink);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.tl-state-sub {\n  max-width: 420px;\n  margin: 0;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.tl-state-error {\n  max-width: 460px;\n  color: var(--bad);\n  font-size: 11px;\n  line-height: 1.55;\n  overflow-wrap: anywhere;\n}\n\n.tl-state .btn {\n  margin-top: 6px;\n}\n\n@keyframes tl-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* --------------------------------------------------------------------------\n   Motion\n   -------------------------------------------------------------------------- */\n\n@keyframes enter {\n  from {\n    opacity: 0;\n    transform: translateY(10px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n@keyframes bar-rise {\n  from {\n    opacity: 0.2;\n    transform: scaleY(0.02);\n  }\n  to {\n    opacity: 1;\n    transform: scaleY(1);\n  }\n}\n\n@keyframes drawer-in {\n  from {\n    opacity: 0.6;\n    transform: translateX(36px);\n  }\n  to {\n    opacity: 1;\n    transform: translateX(0);\n  }\n}\n\n@keyframes scrim-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n/* --------------------------------------------------------------------------\n   Responsive\n   -------------------------------------------------------------------------- */\n\n@container tl (max-width: 1180px) {\n  .secondary-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .signal-list {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 0 20px;\n  }\n\n  .signal-item {\n    grid-template-columns: 23px minmax(0, 1fr);\n    border-bottom: 0;\n    padding-bottom: 4px;\n  }\n}\n\n@container tl (max-width: 1040px) {\n  .primary-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .mix-content {\n    display: grid;\n    grid-template-columns: minmax(200px, 0.45fr) minmax(240px, 1fr);\n    align-items: center;\n    gap: 20px;\n  }\n\n  .donut-zone {\n    min-height: 220px;\n  }\n\n  .mix-list {\n    margin-top: 0;\n  }\n}\n\n@container tl (max-width: 980px) {\n  .kpi-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@container tl (min-width: 981px) and (max-width: 1410px) {\n  .kpi-spark {\n    display: none;\n  }\n}\n\n@container tl (max-width: 900px) {\n  .topbar {\n    padding: 18px 22px 10px;\n  }\n\n  .page {\n    padding: 0 22px 30px;\n  }\n\n  .hero {\n    grid-template-columns: 1fr;\n    gap: 20px;\n    padding: 25px 26px 22px;\n  }\n\n  .hero-spark {\n    height: 86px;\n  }\n\n  .hero-facts {\n    max-width: 560px;\n  }\n\n  .kpi-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@container tl (max-width: 1080px) {\n  .sort-control {\n    display: flex;\n  }\n\n  .table-scroll {\n    overflow-x: visible;\n  }\n\n  .session-table {\n    display: block;\n    min-width: 0;\n  }\n\n  /* Keep the header row available to assistive technology in card mode. */\n  .session-table thead {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n    border: 0;\n  }\n\n  .session-table tbody {\n    display: grid;\n    gap: 10px;\n  }\n\n  .session-table tbody tr {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    grid-template-areas:\n      \"title total\"\n      \"model hit\"\n      \"date date\";\n    align-items: start;\n    gap: 6px 14px;\n    padding: 12px 13px 10px;\n    border: 1px solid var(--line);\n    border-radius: 14px;\n    background: var(--bg);\n  }\n\n  .session-table tbody tr:last-child {\n    border-bottom: 1px solid var(--line);\n  }\n\n  .session-table tbody tr:hover {\n    background: var(--surface-2);\n  }\n\n  .session-table tbody tr.table-empty-row {\n    display: block;\n    padding: 0;\n    border: 1px solid var(--line);\n    border-radius: 14px;\n    background: var(--surface);\n  }\n\n  .session-table tbody td {\n    display: block;\n    padding: 0;\n    border: 0;\n    white-space: normal;\n  }\n\n  .session-title-cell {\n    grid-area: title;\n    max-width: none;\n  }\n\n  .session-table tbody td:nth-child(2) {\n    grid-area: model;\n    align-self: center;\n  }\n\n  .session-table tbody td:nth-child(3) {\n    grid-area: date;\n    align-self: center;\n    padding-top: 3px;\n    text-align: left;\n  }\n\n  .session-table tbody td:nth-child(4) {\n    grid-area: total;\n    align-self: start;\n  }\n\n  .session-table tbody td:nth-child(5),\n  .session-table tbody td:nth-child(6) {\n    display: none;\n  }\n\n  .session-table tbody td:nth-child(7) {\n    grid-area: hit;\n    align-self: center;\n  }\n\n  .session-table td[data-label]::before {\n    display: block;\n    margin-bottom: 2px;\n    color: var(--muted);\n    content: attr(data-label);\n    font-family: var(--font-sans);\n    font-size: 10px;\n    font-weight: 500;\n    letter-spacing: 0.02em;\n    line-height: 1.3;\n  }\n\n  .session-table td.num .date-cell {\n    font-size: 10.5px;\n  }\n\n  .session-table td.table-empty {\n    grid-area: auto;\n    display: block;\n  }\n}\n\n@container tl (max-width: 760px) {\n  .signal-list {\n    grid-template-columns: 1fr;\n    gap: 0;\n  }\n\n  .signal-item {\n    padding: 12px 0;\n    border-bottom: 1px solid var(--line);\n  }\n\n  .signal-item:last-child {\n    border-bottom: 0;\n  }\n\n  .table-actions {\n    width: 100%;\n    justify-content: flex-start;\n  }\n\n  .search-box {\n    flex: 1 1 180px;\n    width: auto;\n    min-width: 0;\n  }\n\n  .chart-hint {\n    width: 100%;\n    margin-left: 2px;\n    white-space: normal;\n  }\n\n  .panel {\n    padding: 20px 20px 18px;\n  }\n}\n\n@container tl (max-width: 640px) {\n  .topbar {\n    padding: 16px 16px 10px;\n  }\n\n  .page {\n    padding: 0 16px 26px;\n  }\n\n  .hero-total {\n    font-size: clamp(28px, 7.4cqw, 38px);\n  }\n\n  .kpi-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .kpi {\n    padding: 14px 15px 11px;\n  }\n\n  .kpi-value {\n    font-size: 25px;\n  }\n\n  .kpi-spark {\n    width: 56px;\n  }\n\n  .model-share-prefix {\n    display: none;\n  }\n\n  .model-rank {\n    display: none;\n  }\n\n  .model-row {\n    grid-template-columns: minmax(0, 1fr) auto;\n  }\n\n  .model-value-wrap {\n    min-width: 84px;\n  }\n\n  .model-value {\n    font-size: 14.5px;\n  }\n\n  .mix-content {\n    display: flex;\n    flex-direction: column;\n    gap: 0;\n  }\n\n  .mix-list {\n    margin-top: 2px;\n  }\n\n  .panel-head {\n    gap: 10px;\n  }\n\n  .panel h2 {\n    font-size: 17px;\n  }\n\n  .trend-head-controls {\n    flex: none;\n  }\n}\n\n@container tl (max-width: 520px) {\n  .prototype-pill {\n    height: 34px;\n    padding: 0 11px;\n  }\n\n  .model-field {\n    width: 100%;\n    margin-left: 0;\n  }\n\n  .select-shell {\n    flex: 1;\n    justify-content: flex-end;\n  }\n\n  .select-shell select {\n    width: 100%;\n    min-width: 0;\n  }\n\n  .hero {\n    padding: 22px 20px 20px;\n    border-radius: 22px;\n  }\n\n  .hero-sub {\n    margin-top: 13px;\n  }\n\n  .hero-total {\n    font-size: clamp(26px, 7.2cqw, 34px);\n  }\n\n  .hero-facts {\n    gap: 8px;\n  }\n\n  .hero-fact-value {\n    font-size: 13.5px;\n  }\n\n  .hero-spark {\n    height: 76px;\n  }\n\n  .panel {\n    padding: 18px 16px 16px;\n    border-radius: 22px;\n  }\n\n  .trend-head-controls .segmented button {\n    padding-right: 9px;\n    padding-left: 9px;\n  }\n\n  .chart-legend {\n    gap: 2px 3px;\n  }\n\n  .legend-btn {\n    padding-right: 6px;\n    padding-left: 6px;\n  }\n\n  .table-meta {\n    margin-top: 6px;\n  }\n\n  .drawer {\n    border-left: 0;\n  }\n\n  .drawer-topbar {\n    padding: 14px 14px 8px 20px;\n  }\n\n  .drawer-body {\n    padding: 3px 20px 28px;\n  }\n\n  .drawer-title {\n    font-size: 20px;\n  }\n\n  .drawer-total {\n    font-size: 27px;\n  }\n\n  .page-footer {\n    padding-top: 20px;\n    font-size: 10px;\n  }\n}\n\n@container tl (max-width: 440px) {\n  .pill-long {\n    display: none;\n  }\n\n  .brand-sub {\n    letter-spacing: 0.09em;\n  }\n}\n\n@container tl (max-width: 380px) {\n  .topbar-right {\n    gap: 7px;\n  }\n\n  .brand-sub {\n    font-size: 9px;\n  }\n\n  .kpi-value {\n    font-size: 21px;\n  }\n\n  .kpi-spark {\n    width: 48px;\n  }\n\n  .hero-fact-value {\n    font-size: 12.5px;\n  }\n\n  .model-share {\n    display: none;\n  }\n\n  .trend-head-controls .segmented button {\n    padding-right: 8px;\n    padding-left: 8px;\n  }\n}\n\n@container tl (max-width: 340px) {\n  .brand {\n    gap: 8px;\n  }\n\n  .brand-sub {\n    display: none;\n  }\n\n  .topbar {\n    gap: 10px;\n  }\n\n  .prototype-pill {\n    padding: 0 9px;\n  }\n}\n\n@media (pointer: coarse) {\n  .icon-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .segmented button {\n    min-height: 44px;\n    padding: 9px 14px;\n  }\n\n  .segmented.small button {\n    min-height: 44px;\n    padding: 8px 12px;\n  }\n\n  .search-box,\n  .btn,\n  .select-shell select {\n    height: 44px;\n    min-height: 44px;\n  }\n\n  .legend-btn,\n  .mix-row {\n    min-height: 44px;\n    padding-top: 10px;\n    padding-bottom: 10px;\n  }\n\n  .page-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .drawer-close {\n    width: 44px;\n    height: 44px;\n  }\n\n  .filter-chip {\n    height: 32px;\n  }\n\n  .model-reset {\n    min-height: 36px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n\n  .top-session {\n    min-height: 40px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n}\n\n@container tl (max-width: 640px) {\n  .icon-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .segmented button {\n    min-height: 44px;\n    padding: 9px 14px;\n  }\n\n  .segmented.small button {\n    min-height: 44px;\n    padding: 8px 12px;\n  }\n\n  .search-box,\n  .btn,\n  .select-shell select {\n    height: 44px;\n    min-height: 44px;\n  }\n\n  .legend-btn,\n  .mix-row {\n    min-height: 44px;\n    padding-top: 10px;\n    padding-bottom: 10px;\n  }\n\n  .page-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .drawer-close {\n    width: 44px;\n    height: 44px;\n  }\n\n  .filter-chip {\n    height: 32px;\n  }\n\n  .model-reset {\n    min-height: 36px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n\n  .top-session {\n    min-height: 40px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    scroll-behavior: auto !important;\n    animation-duration: 0.01ms !important;\n    animation-delay: 0ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n\n  .bar-group {\n    transform: none !important;\n  }\n}\n";
-    const TEMPLATE = "<div id=\"pageShell\">\n  <header class=\"topbar\">\n    <div class=\"brand\" aria-label=\"Token Lens\">\n      <span class=\"brand-mark\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\" focusable=\"false\">\n          <rect width=\"40\" height=\"40\" rx=\"12\" fill=\"currentColor\"></rect>\n          <circle cx=\"19.5\" cy=\"20.5\" r=\"9\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"></circle>\n          <path d=\"M19.5 11.5a9 9 0 0 1 8.7 6.7\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"></path>\n          <circle cx=\"28\" cy=\"11.2\" r=\"2.8\" fill=\"var(--accent)\"></circle>\n        </svg>\n      </span>\n      <div class=\"brand-copy\">\n        <h1 class=\"brand-name\">Token Lens</h1>\n        <span class=\"brand-sub\">DEEPSEEK HARNESS</span>\n      </div>\n    </div>\n    <div class=\"topbar-right\">\n      <span class=\"data-meta\" id=\"dataMeta\"></span>\n      <button id=\"refreshBtn\" class=\"icon-btn refresh-btn\" type=\"button\" aria-label=\"刷新用量数据\" title=\"刷新用量数据\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <path d=\"M20 11a8 8 0 1 0-2.3 6.2\"></path>\n          <path d=\"M20 4v7h-7\"></path>\n        </svg>\n      </button>\n    </div>\n  </header>\n\n  <main id=\"main\" class=\"page\">\n    <section class=\"toolbar\" aria-label=\"仪表盘筛选\">\n      <div class=\"segmented range-group\" id=\"rangeGroup\" role=\"group\" aria-label=\"时间范围\">\n        <button type=\"button\" data-range=\"7\" aria-pressed=\"false\">7 天</button>\n        <button type=\"button\" data-range=\"30\" aria-pressed=\"true\">30 天</button>\n        <button type=\"button\" data-range=\"90\" aria-pressed=\"false\">90 天</button>\n      </div>\n      <span class=\"date-range\" id=\"dateRange\" aria-live=\"polite\"></span>\n      <span class=\"toolbar-grow\"></span>\n      <label class=\"model-field\" for=\"accountSelect\">\n        <span class=\"model-field-label\">账号</span>\n        <span class=\"select-shell\">\n          <select id=\"accountSelect\" aria-label=\"按账号筛选\" title=\"账号按模型调用使用的 provider 路由区分\">\n            <option value=\"all\">全部账号</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n      <label class=\"model-field\" for=\"modelSelect\">\n        <span class=\"model-field-label\">模型</span>\n        <span class=\"select-shell\">\n          <select id=\"modelSelect\" aria-label=\"按模型筛选\">\n            <option value=\"all\">全部模型</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n    </section>\n\n    <div id=\"dataWarning\" class=\"data-warning\" role=\"status\" hidden></div>\n\n    <section id=\"heroSection\" class=\"hero\" aria-label=\"用量总览\"></section>\n\n    <section id=\"kpiSection\" class=\"kpi-grid\" aria-label=\"关键指标\"></section>\n\n    <div class=\"primary-grid\">\n      <article id=\"trendPanel\" class=\"panel trend-panel\" aria-labelledby=\"trendTitle\"></article>\n      <article id=\"mixPanel\" class=\"panel mix-panel\" aria-labelledby=\"mixTitle\"></article>\n    </div>\n\n    <div class=\"secondary-grid\">\n      <article id=\"modelPanel\" class=\"panel model-panel\" aria-labelledby=\"modelTitle\"></article>\n      <article id=\"signalPanel\" class=\"panel signal-panel\" aria-labelledby=\"signalTitle\"></article>\n    </div>\n\n    <section id=\"tablePanel\" class=\"panel table-panel\" aria-labelledby=\"tableTitle\">\n      <header class=\"panel-head table-head\">\n        <div class=\"panel-title-block\">\n          <span class=\"eyebrow\">SESSIONS</span>\n          <h2 id=\"tableTitle\">会话明细</h2>\n        </div>\n        <div class=\"table-actions\">\n          <label class=\"search-box\">\n            <span class=\"sr-only\">搜索会话标题或 ID</span>\n            <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <circle cx=\"10.8\" cy=\"10.8\" r=\"6.4\"></circle>\n              <path d=\"m15.5 15.5 4.2 4.2\"></path>\n            </svg>\n            <input id=\"sessionSearch\" type=\"search\" placeholder=\"搜索会话标题或 ID\" autocomplete=\"off\" spellcheck=\"false\">\n          </label>\n          <button id=\"exportBtn\" class=\"btn secondary export-btn\" type=\"button\">\n            <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M12 3v12m0 0 4.3-4.3M12 15l-4.3-4.3M4 17.5v1.7A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.7\"></path>\n            </svg>\n            <span>导出 CSV</span>\n          </button>\n          <div class=\"sort-control\" role=\"group\" aria-label=\"会话排序\">\n            <span class=\"select-shell sort-select\">\n              <select id=\"sortSelect\" aria-label=\"排序字段\">\n                <option value=\"date\">按时间</option>\n                <option value=\"total\">按总量</option>\n                <option value=\"input\">按输入</option>\n                <option value=\"output\">按输出</option>\n                <option value=\"cacheHit\">按缓存命中</option>\n              </select>\n              <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n            </span>\n            <button id=\"sortDirBtn\" class=\"icon-btn sort-dir-btn\" type=\"button\" aria-label=\"切换排序方向\" title=\"切换排序方向\">\n              <svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 13V3M4.4 6.6 8 3l3.6 3.6\"></path></svg>\n            </button>\n          </div>\n        </div>\n      </header>\n\n      <div class=\"table-meta\" id=\"tableMeta\"></div>\n      <span id=\"tableLive\" class=\"sr-only\" aria-live=\"polite\"></span>\n\n      <div class=\"table-scroll\" role=\"region\" aria-label=\"会话用量表格\" tabindex=\"0\">\n        <table class=\"session-table\">\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"col-session\">会话</th>\n              <th scope=\"col\" class=\"col-model\">模型 / 账号</th>\n              <th scope=\"col\" class=\"num col-date\" data-sort-col=\"date\" aria-sort=\"descending\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"date\" title=\"按时间排序\">时间<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-total\" data-sort-col=\"total\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"total\" title=\"按总量排序\">总量<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-input\" data-sort-col=\"input\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"input\" title=\"按输入排序\">输入<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-output\" data-sort-col=\"output\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"output\" title=\"按输出排序\">输出<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-hit\" data-sort-col=\"cacheHit\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"cacheHit\" title=\"按缓存命中率排序\">缓存命中<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n            </tr>\n          </thead>\n          <tbody id=\"sessionBody\"></tbody>\n        </table>\n      </div>\n      <div id=\"tablePagination\" class=\"table-pagination\"></div>\n    </section>\n\n    <footer class=\"page-footer\">\n      <div class=\"footer-brand\">\n        <span class=\"footer-mark\" aria-hidden=\"true\"></span>\n        <span>Token Lens <span class=\"footer-sep\">/</span> DSH 用量观测</span>\n      </div>\n      <div class=\"footer-meta\">\n        <span>数据来源：本机 DSH 会话日志</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>Token = 未缓存输入 + 缓存读取 + 缓存写入 + 输出</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>统计范围最多 90 天；对比区间为前一个等长周期</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>账号 = 模型调用的 provider 路由</span>\n      </div>\n    </footer>\n  </main>\n</div>\n\n<div id=\"drawerScrim\" class=\"drawer-scrim\" hidden></div>\n<aside id=\"sessionDrawer\" class=\"drawer\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawerTitle\" hidden></aside>\n<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"rangeOverlay\" class=\"range-overlay\" hidden>\n  <div class=\"range-overlay-card\" role=\"status\" aria-live=\"polite\" tabindex=\"-1\">\n    <div class=\"tl-spinner\" aria-hidden=\"true\"></div>\n    <h2 class=\"range-overlay-title\">正在加载更长的时间范围</h2>\n    <p class=\"range-overlay-text\" id=\"rangeOverlayText\"></p>\n    <button type=\"button\" class=\"btn secondary\" data-action=\"cancel-range-load\">取消加载</button>\n  </div>\n</div>\n";
+    const CLIENT_CSS = "/* ==========================================================================\n   Token Lens client · native DSH theme inside Shadow DOM\n   The host owns the palette through --dsw-* custom properties, which inherit\n   across the shadow boundary. Everything here is scoped to the shadow tree.\n   ========================================================================== */\n\n:host {\n  display: block;\n  height: 100%;\n  min-height: 0;\n}\n\n.tl-app {\n  --font-sans: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif);\n  --font-num: var(--dsw-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif);\n  --font-mono: var(--ds-font-family-code, \"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberation Mono\", Menlo, Courier, \"PingFang SC\", \"Microsoft YaHei\");\n\n  --bg: var(--dsw-alias-bg-base, #ffffff);\n  --surface: var(--dsw-alias-bg-layer-1, #ffffff);\n  --surface-2: var(--dsw-alias-bg-module-platform, #f5f6f7);\n  --ink: var(--dsw-alias-label-primary, #0f1115);\n  --ink-2: var(--dsw-alias-label-primary, #0f1115);\n  --muted: var(--dsw-alias-label-secondary, #61666b);\n  --faint: color-mix(in srgb, var(--dsw-alias-label-tertiary, #81858c) 78%, var(--dsw-alias-label-primary, #0f1115));\n  --line: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\n  --line-strong: var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));\n  --focus: var(--dsw-alias-state-business-primary, #4176e6);\n  --focus-soft: rgba(65, 118, 230, 0.16);\n  --good: #3BA08E;\n  --good-text: #0f766e;\n  --bad: #b42318;\n  --amber-soft: rgba(245, 158, 11, 0.14);\n  --teal-soft: rgba(59, 160, 142, 0.14);\n  --selection: var(--dsw-static-deepseek-100, #e4edfd);\n  --selection-ink: var(--dsw-alias-label-primary, #0f1115);\n\n  --hero-ink: var(--dsw-alias-label-primary, #0f1115);\n  --hero-muted: var(--dsw-alias-label-tertiary, #81858c);\n  --accent: var(--dsw-alias-brand-primary-new-colorprimary-new-color, #4176e6);\n  --brand-bg: var(--dsw-alias-bg-module-platform, #f5f6f7);\n\n  --chart-grid: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));\n  --chart-hover: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06));\n\n  --s-uncached: var(--dsw-static-deepseek-500, #4176e6);\n  --s-cache: #3BA08E;\n  --s-write: #b45309;\n  --s-output: var(--dsw-static-red-500, #ef4444);\n\n  --tooltip-bg: var(--dsw-alias-tooltip-bg, #2c2c2e);\n  --tooltip-ink: var(--dsw-alias-tooltip-label, #ffffff);\n  --tooltip-muted: var(--dsw-static-neutral-bluish-300, #cfd3d6);\n  --tooltip-line: rgba(255, 255, 255, 0.14);\n  --tooltip-border: rgba(255, 255, 255, 0.08);\n  --tip-up: #c9f7d4;\n  --tip-down: #ffd0c9;\n\n  --shadow-soft: none;\n  --shadow-float: none;\n\n  --radius-panel: var(--dsw-radius-xl, 20px);\n  --radius-card: var(--dsw-radius-lg, 16px);\n\n  position: relative;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  container-type: inline-size;\n  container-name: tl;\n  background-color: var(--bg);\n  color: var(--ink);\n  font-family: var(--font-sans);\n  font-size: 12.5px;\n  line-height: 1.5;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n}\n\n.tl-app[data-tl-theme=\"dark\"] {\n  --focus-soft: rgba(122, 170, 255, 0.18);\n  --bad: #ff8a80;\n  --good-text: #3BA08E;\n  --amber-soft: rgba(247, 173, 49, 0.16);\n  --teal-soft: rgba(59, 160, 142, 0.18);\n  --selection: var(--dsw-static-deepseek-900, #283142);\n  --s-uncached: var(--dsw-static-deepseek-400, #7aaaff);\n  --s-write: var(--dsw-static-amber-400, #f7ad31);\n  --s-output: var(--dsw-static-red-400, #f25a5a);\n  --tooltip-line: rgba(255, 255, 255, 0.16);\n}\n\n/* --------------------------------------------------------------------------\n   Reset + base\n   -------------------------------------------------------------------------- */\n\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\n#pageShell {\n  height: 100%;\n  min-height: 0;\n  overflow-x: hidden;\n  overflow-y: auto;\n}\n\n.tl-app.drawer-open #pageShell {\n  overflow: hidden;\n}\n\n::selection {\n  background: var(--selection);\n  color: var(--selection-ink);\n}\n\nbutton,\nselect,\ninput {\n  font: inherit;\n}\n\nbutton {\n  -webkit-tap-highlight-color: transparent;\n}\n\nbutton:not(:disabled) {\n  cursor: pointer;\n}\n\nbutton:disabled {\n  cursor: not-allowed;\n}\n\nh1,\nh2,\nh3,\np,\ndl,\ndd {\n  margin: 0;\n}\n\nsvg {\n  flex: none;\n}\n\n:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 2px;\n}\n\n* {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line-strong) transparent;\n}\n\nhtml.theme-changing,\nhtml.theme-changing * {\n  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;\n}\n\n.sr-only {\n  position: absolute !important;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.skip-link {\n  position: fixed;\n  top: -80px;\n  left: 16px;\n  z-index: 100;\n  padding: 10px 14px;\n  border-radius: 10px;\n  background: var(--ink);\n  color: var(--surface);\n  text-decoration: none;\n  font-size: 11.5px;\n  font-weight: 600;\n  transition: top 0.15s ease;\n}\n\n.skip-link:focus {\n  top: 12px;\n}\n\n.eyebrow {\n  display: inline-block;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  line-height: 1.4;\n  text-transform: uppercase;\n}\n\n/* Delta pills are shared by the hero and KPI cards. */\n.delta {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.3;\n  white-space: nowrap;\n}\n\n.delta svg {\n  width: 11px;\n  height: 11px;\n}\n\n.delta.up {\n  color: var(--good-text);\n}\n\n.delta.down {\n  color: var(--bad);\n}\n\n.delta.flat {\n  color: var(--muted);\n}\n\n/* --------------------------------------------------------------------------\n   Top bar\n   -------------------------------------------------------------------------- */\n\n.topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 20px 28px 12px;\n}\n\n/* DSH's macOS window chrome overlays the top of main-panel entry pages. */\n.tl-app[data-platform=\"darwin\"] .topbar {\n  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));\n}\n\n.brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 11px;\n  min-width: 0;\n}\n\n.brand-mark {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  flex: none;\n}\n\n.brand-mark svg {\n  display: block;\n}\n\n.brand-mark rect {\n  fill: var(--brand-bg);\n}\n\n.brand-mark path {\n  stroke: var(--ink);\n}\n\n.brand-copy {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.brand-name {\n  margin: 0;\n  color: var(--ink);\n  font-size: 15.5px;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  line-height: 1.1;\n}\n\n.brand-sub {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  font-weight: 500;\n  letter-spacing: 0.1em;\n  line-height: 1.3;\n  white-space: nowrap;\n}\n\n.topbar-right {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex: none;\n}\n\n.prototype-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  height: 36px;\n  padding: 0 13px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.pill-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--accent);\n  box-shadow: 0 0 0 4px var(--focus-soft);\n}\n\n.icon-btn {\n  display: grid;\n  place-items: center;\n  width: 40px;\n  height: 40px;\n  padding: 0;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;\n}\n\n.icon-btn:hover {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.icon-btn:active {\n  transform: translateY(1px);\n}\n\n.theme-toggle .icon-sun {\n  display: none;\n}\n\n.tl-app[data-tl-theme=\"dark\"] .theme-toggle .icon-moon {\n  display: none;\n}\n\n.tl-app[data-tl-theme=\"dark\"] .theme-toggle .icon-sun {\n  display: block;\n}\n\n/* --------------------------------------------------------------------------\n   Page shell, toolbar, segmented controls\n   -------------------------------------------------------------------------- */\n\n.page {\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 0 28px 30px;\n}\n\n.toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px 12px;\n  margin: 2px 2px 14px;\n}\n\n.toolbar-grow {\n  flex: 1 1 12px;\n}\n\n.segmented {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface-2);\n}\n\n.segmented button {\n  min-height: 32px;\n  padding: 6px 13px;\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--muted);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.3;\n  white-space: nowrap;\n  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;\n}\n\n.segmented button:hover {\n  color: var(--ink);\n}\n\n.segmented button[aria-pressed=\"true\"] {\n  background: var(--ink);\n  color: var(--surface);\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);\n}\n\n.segmented.small button {\n  min-height: 28px;\n  padding: 5px 11px;\n  font-size: 11px;\n}\n\n.date-range {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-field {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  margin-left: auto;\n  color: var(--muted);\n  font-size: 11px;\n  white-space: nowrap;\n}\n\n.model-field-label {\n  font-weight: 500;\n}\n\n.select-shell {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n}\n\n.select-shell select {\n  appearance: none;\n  -webkit-appearance: none;\n  min-width: 162px;\n  min-height: 38px;\n  padding: 7px 36px 7px 12px;\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  background: var(--surface);\n  color: var(--ink);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.4;\n  cursor: pointer;\n  transition: background-color 0.16s ease, border-color 0.16s ease;\n}\n\n.select-shell select:hover {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.select-shell > svg {\n  position: absolute;\n  top: 50%;\n  right: 12px;\n  color: var(--muted);\n  pointer-events: none;\n  transform: translateY(-50%);\n}\n\n/* --------------------------------------------------------------------------\n   Hero\n   -------------------------------------------------------------------------- */\n\n.hero {\n  position: relative;\n  display: grid;\n  grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.88fr);\n  gap: 28px;\n  min-height: 190px;\n  padding: 18px 22px 18px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-panel);\n  background: var(--surface-2);\n  color: var(--ink);\n  animation: enter 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.hero-main {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  min-width: 0;\n}\n\n.hero-topline {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 10px;\n}\n\n.hero .eyebrow {\n  color: var(--muted);\n}\n\n.hero-zh {\n  color: var(--muted);\n  font-size: 11px;\n  letter-spacing: 0.02em;\n}\n\n.hero-total {\n  display: flex;\n  align-items: baseline;\n  gap: 2px;\n  min-width: 0;\n  max-width: 100%;\n  margin: 10px 0 0;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: clamp(30px, 3.8cqw, 48px);\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.035em;\n  line-height: 0.96;\n}\n\n.hero-total .hero-number {\n  display: inline-block;\n  white-space: nowrap;\n}\n\n.hero-total .hero-unit {\n  align-self: flex-end;\n  margin-left: 6px;\n  padding-bottom: 0.34em;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11.5px;\n  font-weight: 500;\n  letter-spacing: 0;\n  line-height: 1.2;\n}\n\n.hero-sub {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 8px;\n  min-height: 24px;\n  margin-top: 10px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.hero-period {\n  color: var(--ink);\n  font-weight: 500;\n}\n\n.hero-compare {\n  color: var(--muted);\n  white-space: nowrap;\n}\n\n.hero-sep {\n  color: var(--line-strong);\n}\n\n.hero .delta {\n  gap: 3px;\n  padding: 2px 8px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 10.5px;\n  font-weight: 500;\n}\n\n.hero .delta.up {\n  border-color: color-mix(in srgb, var(--good) 24%, var(--line));\n  background: color-mix(in srgb, var(--good) 8%, var(--surface));\n  color: var(--good-text);\n}\n\n.hero .delta.down {\n  border-color: color-mix(in srgb, var(--bad) 24%, var(--line));\n  background: color-mix(in srgb, var(--bad) 8%, var(--surface));\n  color: var(--bad);\n}\n\n.hero .delta.flat {\n  color: var(--muted);\n}\n\n.hero-side {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n}\n\n.hero-spark-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.4;\n}\n\n.hero-spark-head span:first-child {\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 500;\n}\n\n.hero-spark {\n  position: relative;\n  width: 100%;\n  height: 82px;\n  margin: 2px 0 5px;\n}\n\n.hero-spark svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n.hero-spark #heroSpark {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: 6px;\n  cursor: crosshair;\n  touch-action: manipulation;\n}\n\n.hero-spark #heroSpark:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 3px;\n}\n\n.hero-spark-guide {\n  position: absolute;\n  top: 4%;\n  bottom: 3%;\n  width: 1px;\n  background: var(--line-strong);\n  pointer-events: none;\n  transform: translateX(-0.5px);\n}\n\n.hero-spark-dot {\n  position: absolute;\n  width: 9px;\n  height: 9px;\n  box-sizing: content-box;\n  border: 2px solid var(--surface-2);\n  border-radius: 50%;\n  background: var(--accent);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);\n  pointer-events: none;\n  transform: translate(-50%, -50%);\n}\n\n.hero-spark-tooltip {\n  position: absolute;\n  z-index: 5;\n  padding: 7px 10px 8px;\n  border: 1px solid var(--tooltip-border);\n  border-radius: 10px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  max-width: calc(100% - 12px);\n  pointer-events: none;\n  white-space: normal;\n}\n\n.hero-spark-tooltip[hidden] {\n  display: none;\n}\n\n.spark-tip-date {\n  display: block;\n  margin-bottom: 3px;\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.35;\n}\n\n.spark-tip-value {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 4px;\n}\n\n.spark-tip-value strong {\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  font-family: var(--font-num);\n  font-size: 14.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n  line-height: 1.15;\n}\n\n.spark-tip-value span {\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.3;\n}\n\n.hero-facts {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 10px;\n  padding-top: 9px;\n  border-top: 1px solid var(--line);\n}\n\n.hero-fact-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.hero-fact-value {\n  max-width: 100%;\n  margin-top: 2px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 14.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.015em;\n  line-height: 1.2;\n  white-space: nowrap;\n}\n\n/* --------------------------------------------------------------------------\n   KPI cards\n   -------------------------------------------------------------------------- */\n\n.kpi-grid {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(0, 1fr));\n  gap: 12px;\n  margin-top: 12px;\n}\n\n.kpi {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  padding: 14px 16px 11px;\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-card);\n  background: var(--surface);\n  box-shadow: var(--shadow-soft);\n  animation: enter 0.5s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.kpi:nth-child(1) {\n  animation-delay: 0.04s;\n}\n\n.kpi:nth-child(2) {\n  animation-delay: 0.08s;\n}\n\n.kpi:nth-child(3) {\n  animation-delay: 0.12s;\n}\n\n.kpi:nth-child(4) {\n  animation-delay: 0.16s;\n}\n\n.kpi::before {\n  position: absolute;\n  top: 0;\n  left: 16px;\n  width: 30px;\n  height: 3px;\n  border-radius: 0 0 4px 4px;\n  background: var(--kpi-accent, var(--ink));\n  content: \"\";\n}\n\n.kpi-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.kpi-label {\n  color: var(--ink-2);\n  font-size: 11.5px;\n  font-weight: 600;\n  letter-spacing: 0.005em;\n  line-height: 1.4;\n}\n\n.kpi-code {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.09em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.kpi-main {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: 8px;\n}\n\n.kpi-value-wrap {\n  display: flex;\n  align-items: baseline;\n  min-width: 0;\n  max-width: 100%;\n  white-space: nowrap;\n}\n\n.kpi-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: clamp(19px, 1.9cqw, 27px);\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1;\n}\n\n.kpi-unit {\n  margin-left: 5px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: -0.02em;\n}\n\n.kpi-spark {\n  width: 60px;\n  height: 32px;\n  flex: none;\n  margin-bottom: 2px;\n  opacity: 0.94;\n}\n\n.kpi-spark svg {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: visible;\n}\n\n.kpi-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px;\n  margin-top: 8px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.kpi-note {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.kpi-foot .delta {\n  flex: none;\n  font-size: 10px;\n  font-weight: 600;\n}\n\n/* --------------------------------------------------------------------------\n   Dashboard panels\n   -------------------------------------------------------------------------- */\n\n.primary-grid,\n.secondary-grid {\n  display: grid;\n  gap: 14px;\n  margin-top: 14px;\n  align-items: stretch;\n}\n\n.primary-grid {\n  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 0.82fr);\n}\n\n.secondary-grid {\n  grid-template-columns: minmax(0, 1.17fr) minmax(0, 0.83fr);\n}\n\n.panel {\n  min-width: 0;\n  padding: 18px 20px 16px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-panel);\n  background: var(--surface);\n  box-shadow: var(--shadow-soft);\n  animation: enter 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n}\n\n.primary-grid > .panel {\n  animation-delay: 0.1s;\n}\n\n.secondary-grid > .panel {\n  animation-delay: 0.15s;\n}\n\n.table-panel {\n  margin-top: 14px;\n  padding-bottom: 14px;\n  animation-delay: 0.2s;\n}\n\n.panel-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.panel h2 {\n  margin: 2px 0 0;\n  color: var(--ink);\n  font-size: 17px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.2;\n}\n\n.panel-sub {\n  margin-top: 4px;\n  color: var(--muted);\n  font-size: 11px;\n}\n\n/* --------------------------------------------------------------------------\n   Trend panel\n   -------------------------------------------------------------------------- */\n\n.trend-head-controls {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.trend-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n  margin-top: 8px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.trend-meta strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 13px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.meta-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 3px 8px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.02em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.meta-chip--filter {\n  cursor: pointer;\n  border-color: var(--line-strong);\n  background: var(--surface);\n  color: var(--ink-2);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.meta-chip--filter:hover {\n  background: var(--surface-2);\n}\n\n.meta-chip--filter span:last-child {\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1;\n}\n\n.chart-wrap {\n  position: relative;\n  min-width: 0;\n  margin-top: 8px;\n}\n\n.chart-canvas {\n  width: 100%;\n  min-height: 0;\n}\n\n#trendChart {\n  display: block;\n  width: 100%;\n  border-radius: 10px;\n  cursor: crosshair;\n  touch-action: manipulation;\n}\n\n#trendChart:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 4px;\n}\n\n.axis-label {\n  fill: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.02em;\n}\n\n.grid-line {\n  stroke: var(--chart-grid);\n  stroke-width: 1;\n  stroke-dasharray: 2 5;\n}\n\n.axis-base {\n  stroke: var(--line-strong);\n  stroke-width: 1;\n}\n\n.focus-col {\n  fill: var(--chart-hover);\n  opacity: 0;\n  transition: opacity 0.16s ease;\n}\n\n.bar-group {\n  transform-box: fill-box;\n  transform-origin: center bottom;\n  opacity: 1;\n  animation: bar-rise 0.55s cubic-bezier(0.22, 0.8, 0.24, 1) both;\n  animation-delay: calc(var(--i, 0) * 11ms);\n  transition: opacity 0.18s ease;\n}\n\n.chart-wrap.has-focus .bar-group:not(.is-active) {\n  opacity: 0.5;\n}\n\n.bar-group .bar-seg {\n  transition: filter 0.16s ease;\n}\n\n.bar-group.is-active .bar-seg {\n  filter: brightness(1.06) saturate(1.06);\n}\n\n.hit-area {\n  cursor: pointer;\n}\n\n.chart-tooltip {\n  position: absolute;\n  z-index: 3;\n  width: 268px;\n  max-width: calc(100% - 12px);\n  padding: 13px 14px 11px;\n  border: 1px solid var(--tooltip-border);\n  border-radius: 14px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  pointer-events: none;\n}\n\n.chart-tooltip[hidden] {\n  display: none;\n}\n\n.tip-date {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  color: var(--tooltip-ink);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.35;\n}\n\n.tip-date span {\n  margin-left: auto;\n  color: var(--tooltip-muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  font-weight: 500;\n  letter-spacing: 0.04em;\n  white-space: nowrap;\n}\n\n.tip-total {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 5px;\n  margin-top: 7px;\n}\n\n.tip-total strong {\n  min-width: 0;\n  max-width: 100%;\n  overflow-wrap: anywhere;\n  font-family: var(--font-num);\n  font-size: 23.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  line-height: 1;\n}\n\n.tip-unit {\n  color: var(--tooltip-muted);\n  font-size: 10px;\n}\n\n.tip-total .delta {\n  margin-left: auto;\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  font-weight: 600;\n}\n\n.chart-tooltip .delta.up {\n  color: var(--tip-up);\n}\n\n.chart-tooltip .delta.down {\n  color: var(--tip-down);\n}\n\n.tip-list {\n  display: grid;\n  gap: 5px;\n  margin-top: 9px;\n}\n\n.tip-row {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--tooltip-muted);\n  font-size: 10.5px;\n  line-height: 1.4;\n}\n\n.tip-row .swatch {\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.tip-row strong {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  margin-left: auto;\n  color: var(--tooltip-ink);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.tip-pct {\n  width: 38px;\n  text-align: right;\n  color: var(--tooltip-muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n}\n\n.tip-foot {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  margin-top: 9px;\n  padding-top: 8px;\n  border-top: 1px solid var(--tooltip-line);\n  color: var(--tooltip-muted);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.chart-tooltip.is-pinned .tip-foot {\n  color: var(--tip-up);\n  font-weight: 600;\n}\n\n.chart-legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 5px 7px;\n  margin-top: 8px;\n  padding-top: 11px;\n  border-top: 1px solid var(--line);\n}\n\n.legend-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  padding: 5px 8px;\n  border: 1px solid transparent;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--ink-2);\n  font-size: 11px;\n  font-weight: 500;\n  line-height: 1.4;\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.legend-btn:hover {\n  background: var(--surface-2);\n}\n\n.legend-btn[aria-pressed=\"false\"] {\n  color: var(--faint);\n}\n\n.legend-dot {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--dot-color);\n  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);\n  flex: none;\n}\n\n.legend-btn[aria-pressed=\"false\"] .legend-dot {\n  opacity: 0.3;\n  box-shadow: none;\n}\n\n.legend-btn[aria-pressed=\"false\"] .legend-label {\n  text-decoration: line-through;\n  text-decoration-thickness: 1px;\n}\n\n.chart-hint {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  margin-left: auto;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n  white-space: nowrap;\n}\n\n.chart-hint kbd {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 19px;\n  height: 18px;\n  padding: 0 4px;\n  border: 1px solid var(--line);\n  border-bottom-color: var(--line-strong);\n  border-radius: 5px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  line-height: 1;\n}\n\n.chart-data {\n  margin-top: 9px;\n  padding-top: 9px;\n  border-top: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 11px;\n}\n\n.chart-data summary {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 2px 0;\n  border-radius: 5px;\n  color: var(--ink-2);\n  font-weight: 500;\n  list-style: none;\n  cursor: pointer;\n}\n\n.chart-data summary::-webkit-details-marker {\n  display: none;\n}\n\n.chart-data summary::after {\n  width: 5px;\n  height: 5px;\n  margin-left: 2px;\n  border-right: 1.5px solid currentColor;\n  border-bottom: 1.5px solid currentColor;\n  content: \"\";\n  transform: rotate(45deg);\n  transition: transform 0.18s ease;\n}\n\n.chart-data[open] summary::after {\n  transform: rotate(-135deg) translate(-1px, -1px);\n}\n\n.data-table-wrap {\n  max-height: 256px;\n  margin-top: 8px;\n  overflow: auto;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n}\n\n.data-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 10.5px;\n}\n\n.data-table th,\n.data-table td {\n  padding: 7px 12px;\n  border-bottom: 1px solid var(--line);\n  text-align: right;\n  white-space: nowrap;\n}\n\n.data-table th {\n  position: sticky;\n  z-index: 1;\n  top: 0;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-size: 10px;\n  font-weight: 600;\n}\n\n.data-table th:first-child,\n.data-table td:first-child {\n  text-align: left;\n}\n\n.data-table td {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.data-table td:first-child {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n}\n\n.data-table tr:last-child td {\n  border-bottom: 0;\n}\n\n/* --------------------------------------------------------------------------\n   Mix / donut panel\n   -------------------------------------------------------------------------- */\n\n.mix-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mix-head-chip {\n  flex: none;\n  padding: 4px 9px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.01em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.mix-content {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  min-width: 0;\n}\n\n.donut-zone {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 1;\n  min-height: 210px;\n  padding: 10px 0 4px;\n}\n\n.donut-svg {\n  display: block;\n  width: min(218px, 76%);\n  height: auto;\n  overflow: visible;\n}\n\n.donut-base {\n  fill: none;\n  stroke: var(--chart-grid);\n  stroke-width: 18;\n}\n\n.donut-seg {\n  fill: none;\n  stroke-width: 18;\n  cursor: pointer;\n  transition: opacity 0.18s ease, stroke-width 0.18s ease;\n}\n\n.donut-seg.is-active {\n  stroke-width: 22;\n}\n\n.donut-center {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 56%;\n  color: var(--ink);\n  text-align: center;\n  pointer-events: none;\n  transform: translate(-50%, -50%);\n}\n\n.donut-center-value {\n  display: block;\n  font-family: var(--font-num);\n  font-size: 27px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1;\n}\n\n.donut-center-label {\n  display: block;\n  margin-top: 6px;\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.donut-center-sub {\n  display: block;\n  margin-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.mix-list {\n  display: grid;\n  gap: 2px;\n  margin-top: 4px;\n}\n\n.mix-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 42px;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 8px 8px;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  color: var(--ink-2);\n  font-size: 11px;\n  line-height: 1.4;\n  text-align: left;\n  transition: background-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n.mix-row:hover {\n  background: var(--surface-2);\n}\n\n.mix-row.is-active,\n.mix-row[aria-pressed=\"true\"] {\n  background: var(--surface-2);\n  box-shadow: inset 0 0 0 1px var(--line);\n}\n\n.mix-row-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mix-row .swatch {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.mix-row-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.mix-row-pct {\n  width: 42px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: right;\n}\n\n.mix-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-top: 12px;\n  padding-top: 10px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.mix-foot strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n/* --------------------------------------------------------------------------\n   Model panel\n   -------------------------------------------------------------------------- */\n\n.model-scope-tag {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.model-head {\n  flex-wrap: wrap;\n}\n\n.model-head-controls {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.model-list {\n  display: grid;\n  gap: 3px;\n  margin-top: 13px;\n}\n\n.account-filter {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  margin-top: 11px;\n}\n\n.account-filter-label {\n  margin-right: 2px;\n  color: var(--faint);\n  font-size: 10px;\n  letter-spacing: 0.04em;\n}\n\n.account-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 5px 10px;\n  border: 1px solid var(--line);\n  border-radius: 999px;\n  background: var(--surface);\n  color: var(--muted);\n  font: inherit;\n  font-size: 10px;\n  line-height: 1.3;\n  cursor: pointer;\n  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;\n}\n\n.account-pill:hover {\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.account-pill.is-active {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.account-pill-value {\n  color: var(--faint);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.account-pill.is-active .account-pill-value {\n  color: var(--muted);\n}\n\n.model-row {\n  display: grid;\n  grid-template-columns: 26px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 9px;\n  width: 100%;\n  padding: 9px 10px;\n  border: 1px solid transparent;\n  border-radius: 12px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.model-row:hover {\n  background: var(--surface-2);\n}\n\n.model-row.is-active {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.model-rank {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.model-body {\n  display: block;\n  min-width: 0;\n}\n\n.model-top {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.model-name {\n  overflow: hidden;\n  color: var(--ink);\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1.4;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.model-account {\n  display: block;\n  margin-top: 1px;\n  overflow: hidden;\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.3;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.model-share {\n  flex: none;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.model-track {\n  display: block;\n  height: 7px;\n  margin-top: 8px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--surface-2);\n  box-shadow: inset 0 0 0 1px var(--line);\n}\n\n.model-row.is-active .model-track {\n  background: var(--surface);\n}\n\n.model-fill {\n  display: block;\n  height: 100%;\n  border-radius: inherit;\n  background: var(--ink-2);\n  transition: width 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);\n}\n\n.model-row.is-active .model-fill {\n  background: var(--good);\n}\n\n.model-value-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n  gap: 2px;\n  min-width: 94px;\n  max-width: 160px;\n}\n\n.model-value {\n  max-width: 100%;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 15px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.model-sessions {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.4;\n  white-space: nowrap;\n}\n\n.model-foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n  margin-top: 10px;\n  padding-top: 10px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.model-panel .model-foot {\n  margin-top: auto;\n}\n\n.model-reset {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 3px 0;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--ink-2);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 1.4;\n}\n\n.model-reset:hover {\n  color: var(--good-text);\n}\n\n/* --------------------------------------------------------------------------\n   Signals panel\n   -------------------------------------------------------------------------- */\n\n.signal-list {\n  display: grid;\n  margin-top: 7px;\n}\n\n.signal-item {\n  display: grid;\n  grid-template-columns: 25px minmax(0, 1fr);\n  gap: 9px;\n  padding: 12px 0;\n  border-bottom: 1px solid var(--line);\n}\n\n.signal-item:last-child {\n  padding-bottom: 2px;\n  border-bottom: 0;\n}\n\n.signal-index {\n  padding-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.signal-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.09em;\n  line-height: 1.4;\n  text-transform: uppercase;\n}\n\n.signal-value {\n  margin: 4px 0 5px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 20px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n  line-height: 1.12;\n  white-space: nowrap;\n}\n\n.signal-desc {\n  margin: 0;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.signal-desc strong {\n  color: var(--ink-2);\n  font-weight: 600;\n}\n\n.top-session-list {\n  display: grid;\n  gap: 2px;\n  margin: 8px 0 6px;\n}\n\n.top-session {\n  display: grid;\n  grid-template-columns: 21px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 6px 6px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: var(--ink-2);\n  font: inherit;\n  text-align: left;\n  transition: background-color 0.15s ease;\n}\n\n.top-session:hover {\n  background: var(--surface-2);\n}\n\n.top-session-rank {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.4;\n}\n\n.top-session-title {\n  overflow: hidden;\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.45;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.top-session-value {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 12.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.2;\n  white-space: nowrap;\n}\n\n.signal-item--top .signal-desc {\n  margin-top: 6px;\n}\n\n/* --------------------------------------------------------------------------\n   Session table\n   -------------------------------------------------------------------------- */\n\n.table-head {\n  align-items: center;\n  flex-wrap: wrap;\n}\n\n.table-actions {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.search-box {\n  position: relative;\n  display: flex;\n  align-items: center;\n  width: 228px;\n  max-width: 100%;\n  height: 38px;\n  padding: 0 12px 0 34px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--bg);\n  color: var(--muted);\n  transition: border-color 0.15s ease, box-shadow 0.15s ease;\n}\n\n.search-box:focus-within {\n  border-color: var(--focus);\n  box-shadow: 0 0 0 3px var(--focus-soft);\n  color: var(--ink-2);\n}\n\n.search-box > svg {\n  position: absolute;\n  top: 50%;\n  left: 12px;\n  pointer-events: none;\n  transform: translateY(-50%);\n}\n\n.search-box input {\n  width: 100%;\n  height: 100%;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: var(--ink);\n  font-size: 11px;\n}\n\n.search-box input::placeholder {\n  color: var(--faint);\n}\n\n.search-box input::-webkit-search-cancel-button {\n  cursor: pointer;\n}\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 7px;\n  height: 38px;\n  padding: 0 13px;\n  border: 1px solid transparent;\n  border-radius: 12px;\n  font-size: 11px;\n  font-weight: 600;\n  line-height: 1.4;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;\n}\n\n.btn.secondary {\n  border-color: var(--line);\n  background: var(--surface);\n  color: var(--ink-2);\n}\n\n.btn.secondary:hover:not(:disabled) {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.btn:disabled {\n  opacity: 0.4;\n}\n\n.table-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 10px;\n  min-height: 28px;\n  margin: 7px 0 2px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.table-meta-count strong {\n  color: var(--ink-2);\n  font-weight: 600;\n}\n\n.table-meta-dot {\n  color: var(--line-strong);\n}\n\n.filter-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  height: 26px;\n  margin-left: 1px;\n  padding: 0 5px 0 9px;\n  border: 1px solid var(--line-strong);\n  border-radius: 999px;\n  background: var(--surface-2);\n  color: var(--ink-2);\n  font-size: 10.5px;\n  font-weight: 600;\n  line-height: 1.4;\n  cursor: pointer;\n}\n\n.filter-chip:hover {\n  background: var(--bg);\n}\n\n.filter-chip .chip-x {\n  display: grid;\n  place-items: center;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background: var(--line);\n  color: var(--ink-2);\n  font-size: 10px;\n  line-height: 1;\n}\n\n.table-scroll {\n  margin-top: 6px;\n  overflow-x: auto;\n  border-radius: 10px;\n  outline-offset: 3px;\n}\n\n.session-table {\n  width: 100%;\n  min-width: 960px;\n  border-collapse: collapse;\n  color: var(--ink-2);\n}\n\n.session-table th {\n  padding: 9px 10px;\n  border-bottom: 1px solid var(--line-strong);\n  background: transparent;\n  color: var(--muted);\n  font-size: 10px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  line-height: 1.4;\n  text-align: left;\n  white-space: nowrap;\n}\n\n.session-table th.num {\n  text-align: right;\n}\n\n.sort-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px 0;\n  border: 0;\n  border-radius: 4px;\n  background: none;\n  color: inherit;\n  font-size: inherit;\n  font-weight: 600;\n  line-height: 1.4;\n}\n\n.sort-btn:hover {\n  color: var(--ink);\n}\n\n.sort-arrow {\n  display: inline-block;\n  width: 13px;\n  font-size: 10px;\n  text-align: center;\n  color: var(--faint);\n}\n\nth[aria-sort=\"descending\"] .sort-arrow::before {\n  color: var(--ink);\n  content: \"↓\";\n}\n\nth[aria-sort=\"ascending\"] .sort-arrow::before {\n  color: var(--ink);\n  content: \"↑\";\n}\n\nth[aria-sort=\"none\"] .sort-arrow::before,\nth:not([aria-sort]) .sort-arrow::before {\n  content: \"↕\";\n  opacity: 0.62;\n}\n\n.session-table tbody tr {\n  border-bottom: 1px solid var(--line);\n  cursor: pointer;\n  transition: background-color 0.14s ease;\n}\n\n.session-table tbody tr:last-child {\n  border-bottom: 0;\n}\n\n.session-table tbody tr:hover {\n  background: var(--surface-2);\n}\n\n.session-table td {\n  padding: 10px;\n  vertical-align: middle;\n  font-size: 11px;\n  line-height: 1.45;\n  white-space: nowrap;\n}\n\n.session-table td.num {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 12.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  text-align: right;\n}\n\n.session-table td.num.muted-num {\n  color: var(--ink-2);\n  font-weight: 500;\n}\n\n.session-table td.num .date-cell {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10.5px;\n  font-weight: 500;\n}\n\n.session-title-cell {\n  max-width: 430px;\n  white-space: normal;\n}\n\n.session-title-btn {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: 5px;\n  max-width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: 5px;\n  background: none;\n  color: var(--ink);\n  font-size: 11.5px;\n  font-weight: 600;\n  line-height: 1.45;\n  text-align: left;\n  transition: color 0.15s ease;\n}\n\n.session-title-btn:hover {\n  color: var(--good-text);\n}\n\n.row-open {\n  width: 12px;\n  height: 12px;\n  margin-top: 2px;\n  color: var(--muted);\n  opacity: 0;\n  transform: translate(-3px, 3px);\n  transition: opacity 0.15s ease, transform 0.15s ease;\n}\n\n.session-table tr:hover .row-open,\n.session-title-btn:focus-visible .row-open {\n  opacity: 1;\n  transform: none;\n}\n\n.session-id {\n  display: block;\n  margin-top: 3px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.01em;\n  line-height: 1.4;\n}\n\n.model-chip {\n  display: inline-flex;\n  align-items: center;\n  padding: 4px 8px;\n  border: 1px solid var(--line);\n  border-radius: 7px;\n  background: var(--bg);\n  color: var(--ink-2);\n  font-size: 10.5px;\n  line-height: 1.25;\n  white-space: nowrap;\n}\n\n.model-stack {\n  display: inline-flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  min-width: 0;\n}\n\n.account-chip {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n  overflow: hidden;\n  padding: 2px 6px;\n  border-radius: 6px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.25;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.date-cell {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.cache-cell {\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 7px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.cache-mini {\n  position: relative;\n  display: inline-block;\n  width: 36px;\n  height: 4px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--surface-2);\n}\n\n.cache-mini span {\n  position: absolute;\n  inset: 0 auto 0 0;\n  border-radius: inherit;\n  background: var(--s-cache);\n}\n\n.table-empty {\n  padding: 36px 16px 32px !important;\n  text-align: center !important;\n  white-space: normal !important;\n}\n\n.empty-art {\n  display: grid;\n  place-items: center;\n  width: 62px;\n  height: 62px;\n  margin: 0 auto 10px;\n  border: 1px solid var(--line);\n  border-radius: 20px;\n  background: var(--surface-2);\n  color: var(--faint);\n}\n\n.empty-title {\n  color: var(--ink);\n  font-size: 12.5px;\n  font-weight: 600;\n  line-height: 1.5;\n}\n\n.empty-text {\n  margin: 5px 0 13px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.table-pagination {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px 12px;\n  margin-top: 11px;\n  padding-top: 11px;\n  border-top: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.45;\n}\n\n.pagination-count {\n  font-variant-numeric: tabular-nums;\n}\n\n.pagination-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.page-btn {\n  display: grid;\n  place-items: center;\n  width: 34px;\n  height: 34px;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;\n}\n\n.page-btn:hover:not(:disabled) {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n}\n\n.page-btn:disabled {\n  opacity: 0.35;\n}\n\n.page-indicator {\n  min-width: 54px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: center;\n}\n\n/* --------------------------------------------------------------------------\n   Footer\n   -------------------------------------------------------------------------- */\n\n.page-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 16px;\n  padding: 24px 4px 4px;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.footer-brand {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-weight: 600;\n}\n\n.footer-mark {\n  position: relative;\n  display: inline-block;\n  width: 14px;\n  height: 14px;\n  border: 2px solid var(--ink-2);\n  border-radius: 50%;\n}\n\n.footer-mark::after {\n  position: absolute;\n  top: -3px;\n  right: -3px;\n  width: 4px;\n  height: 4px;\n  border-radius: 50%;\n  background: var(--s-cache);\n  content: \"\";\n}\n\n.footer-sep {\n  color: var(--line-strong);\n}\n\n.footer-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 8px;\n  max-width: 940px;\n}\n\n.footer-dot {\n  color: var(--line-strong);\n}\n\n/* --------------------------------------------------------------------------\n   Session drawer\n   -------------------------------------------------------------------------- */\n\n.drawer-scrim {\n  position: absolute;\n  z-index: 60;\n  inset: 0;\n  background: var(--dsw-alias-bg-mask-3, rgba(0, 0, 0, 0.48));\n  animation: scrim-in 0.24s ease both;\n}\n\n.drawer-scrim[hidden],\n.drawer[hidden] {\n  display: none;\n}\n\n.drawer {\n  position: absolute;\n  z-index: 70;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  display: flex;\n  flex-direction: column;\n  width: min(480px, 100%);\n  border-left: 1px solid var(--line);\n  background: var(--surface);\n  box-shadow: var(--dsw-elevation-prominent, -24px 0 48px -30px rgba(0, 0, 0, 0.35));\n  animation: drawer-in 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) both;\n}\n\n.drawer-topbar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex: none;\n  gap: 12px;\n  padding: 18px 20px 8px 26px;\n}\n\n.drawer-kicker {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  line-height: 1.4;\n}\n\n.drawer-kicker::before {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--s-cache);\n  box-shadow: 0 0 0 4px var(--teal-soft);\n  content: \"\";\n}\n\n.drawer-close {\n  display: grid;\n  place-items: center;\n  width: 38px;\n  height: 38px;\n  border: 1px solid var(--line);\n  border-radius: 11px;\n  background: var(--surface);\n  color: var(--ink-2);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n\n.drawer-close:hover {\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.drawer-body {\n  padding: 3px 26px 32px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.drawer-title {\n  margin: 7px 0 9px;\n  color: var(--ink);\n  font-size: 22px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.25;\n}\n\n.drawer-meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px 10px;\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.drawer-id {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n}\n\n.drawer-total-card {\n  position: relative;\n  margin-top: 20px;\n  padding: 17px 18px 15px;\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface-2);\n}\n\n.drawer-total-card::after {\n  display: none;\n  content: none;\n}\n\n.drawer-total-label {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  letter-spacing: 0.1em;\n  line-height: 1.4;\n}\n\n.drawer-total {\n  display: flex;\n  align-items: baseline;\n  gap: 5px;\n  min-width: 0;\n  max-width: 100%;\n  margin-top: 9px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 32px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  letter-spacing: -0.035em;\n  line-height: 0.95;\n}\n\n.drawer-total .unit {\n  color: var(--muted);\n  font-size: 0.3em;\n  font-weight: 600;\n  letter-spacing: 0;\n}\n\n.drawer-total-exact {\n  margin-top: 9px;\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.drawer-section {\n  margin-top: 22px;\n}\n\n.drawer-section-title {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  margin: 0 0 9px;\n  color: var(--ink);\n  font-size: 11.5px;\n  font-weight: 600;\n  letter-spacing: -0.005em;\n  line-height: 1.5;\n}\n\n.drawer-section-title span {\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  font-weight: 500;\n  letter-spacing: 0.06em;\n}\n\n.drawer-mix-bar {\n  display: flex;\n  gap: 2px;\n  height: 10px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--line);\n}\n\n.drawer-mix-bar span {\n  height: 100%;\n  min-width: 2px;\n  background: var(--swatch);\n}\n\n.drawer-mix-list {\n  display: grid;\n  gap: 1px;\n  margin-top: 9px;\n}\n\n.drawer-mix-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto 42px;\n  align-items: center;\n  gap: 8px;\n  padding: 5px 0;\n  color: var(--ink-2);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.drawer-mix-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.drawer-mix-label .swatch {\n  width: 9px;\n  height: 9px;\n  border-radius: 3px;\n  background: var(--swatch);\n  flex: none;\n}\n\n.drawer-mix-row strong {\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.drawer-mix-row .pct {\n  color: var(--muted);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  text-align: right;\n}\n\n.drawer-chart {\n  margin-top: 5px;\n  padding: 11px 12px 8px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: var(--surface-2);\n}\n\n.drawer-chart svg {\n  display: block;\n  width: 100%;\n  height: auto;\n  overflow: visible;\n}\n\n.drawer-chart-foot {\n  display: flex;\n  justify-content: space-between;\n  gap: 10px;\n  margin-top: 5px;\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 9.5px;\n  line-height: 1.45;\n}\n\n.drawer-stats {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 9px;\n  margin-top: 12px;\n}\n\n.drawer-stat {\n  padding: 10px 11px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface);\n}\n\n.drawer-stat dt {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.drawer-stat dd {\n  margin-top: 5px;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 18px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  line-height: 1.1;\n}\n\n.drawer-cost-list {\n  overflow: hidden;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n}\n\n.drawer-cost-row {\n  display: flex;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 8px 12px;\n  border-bottom: 1px solid var(--line);\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.drawer-cost-row:last-child {\n  border-bottom: 0;\n}\n\n.drawer-cost-row strong {\n  color: var(--ink-2);\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.drawer-cost-row.total {\n  background: var(--surface-2);\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.drawer-cost-row.total strong {\n  color: var(--ink);\n  font-size: 14.5px;\n}\n\n.drawer-footnote {\n  margin-top: 9px;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.55;\n}\n\n.drawer-footer-meta {\n  margin-top: 21px;\n  padding-top: 13px;\n  border-top: 1px solid var(--line);\n  color: var(--faint);\n  font-family: var(--font-sans);\n  font-size: 10px;\n  line-height: 1.6;\n  word-break: break-all;\n}\n\n/* --------------------------------------------------------------------------\n   Toast\n   -------------------------------------------------------------------------- */\n\n.toast {\n  position: absolute;\n  z-index: 90;\n  bottom: 26px;\n  left: 50%;\n  max-width: calc(100vw - 32px);\n  padding: 10px 16px;\n  border-radius: 999px;\n  background: var(--tooltip-bg);\n  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);\n  color: var(--tooltip-ink);\n  font-size: 11px;\n  line-height: 1.5;\n  text-align: center;\n  opacity: 0;\n  pointer-events: none;\n  transform: translate(-50%, 12px);\n  transition: opacity 0.22s ease, transform 0.22s ease;\n}\n\n.toast.is-visible {\n  opacity: 1;\n  transform: translate(-50%, 0);\n}\n\n/* IDs stay in the host's code stack; labels use the native UI stack. */\n.session-id,\n.drawer-id {\n  font-family: var(--font-mono);\n}\n\n.data-warning {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  margin: 0 2px 14px;\n  padding: 10px 13px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 32%, var(--line));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 9%, var(--surface));\n  color: var(--ink);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.data-warning[hidden] {\n  display: none;\n}\n\n.data-warning svg {\n  flex: none;\n  margin-top: 2px;\n  color: var(--dsw-alias-state-warn-primary, #b45309);\n}\n\n.sort-control {\n  display: none;\n  align-items: center;\n  gap: 4px;\n}\n\n.sort-select select {\n  min-width: 118px;\n  min-height: 36px;\n  padding: 6px 30px 6px 10px;\n  font-size: 11px;\n}\n\n.sort-select > svg {\n  right: 10px;\n}\n\n.sort-dir-btn {\n  width: 36px;\n  height: 36px;\n}\n\n.sort-dir-btn[data-dir=\"desc\"] svg {\n  transform: rotate(180deg);\n}\n\n.range-overlay {\n  position: absolute;\n  z-index: 55;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 24px;\n  background: color-mix(in srgb, var(--bg) 78%, transparent);\n}\n\n.range-overlay[hidden] {\n  display: none;\n}\n\n.range-overlay-card {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 9px;\n  max-width: 380px;\n  padding: 24px 28px 22px;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface);\n  color: var(--ink);\n  text-align: center;\n}\n\n.range-overlay-card:focus-visible {\n  outline: 2px solid var(--focus);\n  outline-offset: 2px;\n}\n\n.range-overlay-title {\n  margin: 0;\n  font-size: 14.5px;\n  font-weight: 600;\n  letter-spacing: -0.01em;\n}\n\n.range-overlay-text {\n  margin: 0 0 3px;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.6;\n}\n\n.drawer-chart-data {\n  margin-top: 8px;\n}\n\n.data-meta {\n  color: var(--muted);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.refresh-btn:disabled {\n  cursor: wait;\n  opacity: 0.55;\n}\n\n.refresh-btn.is-loading svg {\n  animation: tl-spin 0.9s linear infinite;\n}\n\n.tl-state {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 10px;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  min-height: 360px;\n  padding: 32px;\n  color: var(--ink);\n  text-align: center;\n}\n\n.tl-state .brand-mark {\n  margin-bottom: 4px;\n}\n\n.tl-state-title {\n  margin: 0;\n  color: var(--ink);\n  font-size: 18px;\n  font-weight: 600;\n  letter-spacing: -0.02em;\n}\n\n.tl-spinner {\n  width: 22px;\n  height: 22px;\n  margin: 8px 0 2px;\n  border: 2px solid var(--line);\n  border-top-color: var(--accent);\n  border-radius: 50%;\n  animation: tl-spin 0.85s linear infinite;\n}\n\n.tl-state-text {\n  margin: 0;\n  color: var(--ink);\n  font-size: 11.5px;\n  line-height: 1.5;\n}\n\n.tl-state-sub {\n  max-width: 420px;\n  margin: 0;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.tl-state-error {\n  max-width: 460px;\n  color: var(--bad);\n  font-size: 11px;\n  line-height: 1.55;\n  overflow-wrap: anywhere;\n}\n\n.tl-state .btn {\n  margin-top: 6px;\n}\n\n@keyframes tl-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* --------------------------------------------------------------------------\n   Motion\n   -------------------------------------------------------------------------- */\n\n@keyframes enter {\n  from {\n    opacity: 0;\n    transform: translateY(10px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n@keyframes bar-rise {\n  from {\n    opacity: 0.2;\n    transform: scaleY(0.02);\n  }\n  to {\n    opacity: 1;\n    transform: scaleY(1);\n  }\n}\n\n@keyframes drawer-in {\n  from {\n    opacity: 0.6;\n    transform: translateX(36px);\n  }\n  to {\n    opacity: 1;\n    transform: translateX(0);\n  }\n}\n\n@keyframes scrim-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n/* --------------------------------------------------------------------------\n   Responsive\n   -------------------------------------------------------------------------- */\n\n@container tl (max-width: 1180px) {\n  .secondary-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .signal-list {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 0 20px;\n  }\n\n  .signal-item {\n    grid-template-columns: 23px minmax(0, 1fr);\n    border-bottom: 0;\n    padding-bottom: 4px;\n  }\n}\n\n@container tl (max-width: 1040px) {\n  .primary-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .mix-content {\n    display: grid;\n    grid-template-columns: minmax(200px, 0.45fr) minmax(240px, 1fr);\n    align-items: center;\n    gap: 20px;\n  }\n\n  .donut-zone {\n    min-height: 220px;\n  }\n\n  .mix-list {\n    margin-top: 0;\n  }\n}\n\n@container tl (max-width: 980px) {\n  .kpi-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@container tl (min-width: 981px) and (max-width: 1410px) {\n  .kpi-spark {\n    display: none;\n  }\n}\n\n@container tl (max-width: 900px) {\n  .topbar {\n    padding: 18px 22px 10px;\n  }\n\n  .page {\n    padding: 0 22px 30px;\n  }\n\n  .hero {\n    grid-template-columns: 1fr;\n    gap: 20px;\n    padding: 25px 26px 22px;\n  }\n\n  .hero-spark {\n    height: 86px;\n  }\n\n  .hero-facts {\n    max-width: 560px;\n  }\n\n  .kpi-grid {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n@container tl (max-width: 1080px) {\n  .sort-control {\n    display: flex;\n  }\n\n  .table-scroll {\n    overflow-x: visible;\n  }\n\n  .session-table {\n    display: block;\n    min-width: 0;\n  }\n\n  /* Keep the header row available to assistive technology in card mode. */\n  .session-table thead {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0, 0, 0, 0);\n    white-space: nowrap;\n    border: 0;\n  }\n\n  .session-table tbody {\n    display: grid;\n    gap: 10px;\n  }\n\n  .session-table tbody tr {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    grid-template-areas:\n      \"title total\"\n      \"model hit\"\n      \"date date\";\n    align-items: start;\n    gap: 6px 14px;\n    padding: 12px 13px 10px;\n    border: 1px solid var(--line);\n    border-radius: 14px;\n    background: var(--bg);\n  }\n\n  .session-table tbody tr:last-child {\n    border-bottom: 1px solid var(--line);\n  }\n\n  .session-table tbody tr:hover {\n    background: var(--surface-2);\n  }\n\n  .session-table tbody tr.table-empty-row {\n    display: block;\n    padding: 0;\n    border: 1px solid var(--line);\n    border-radius: 14px;\n    background: var(--surface);\n  }\n\n  .session-table tbody td {\n    display: block;\n    padding: 0;\n    border: 0;\n    white-space: normal;\n  }\n\n  .session-title-cell {\n    grid-area: title;\n    max-width: none;\n  }\n\n  .session-table tbody td:nth-child(2) {\n    grid-area: model;\n    align-self: center;\n  }\n\n  .session-table tbody td:nth-child(3) {\n    grid-area: date;\n    align-self: center;\n    padding-top: 3px;\n    text-align: left;\n  }\n\n  .session-table tbody td:nth-child(4) {\n    grid-area: total;\n    align-self: start;\n  }\n\n  .session-table tbody td:nth-child(5),\n  .session-table tbody td:nth-child(6) {\n    display: none;\n  }\n\n  .session-table tbody td:nth-child(7) {\n    grid-area: hit;\n    align-self: center;\n  }\n\n  .session-table td[data-label]::before {\n    display: block;\n    margin-bottom: 2px;\n    color: var(--muted);\n    content: attr(data-label);\n    font-family: var(--font-sans);\n    font-size: 10px;\n    font-weight: 500;\n    letter-spacing: 0.02em;\n    line-height: 1.3;\n  }\n\n  .session-table td.num .date-cell {\n    font-size: 10.5px;\n  }\n\n  .session-table td.table-empty {\n    grid-area: auto;\n    display: block;\n  }\n}\n\n@container tl (max-width: 760px) {\n  .signal-list {\n    grid-template-columns: 1fr;\n    gap: 0;\n  }\n\n  .signal-item {\n    padding: 12px 0;\n    border-bottom: 1px solid var(--line);\n  }\n\n  .signal-item:last-child {\n    border-bottom: 0;\n  }\n\n  .table-actions {\n    width: 100%;\n    justify-content: flex-start;\n  }\n\n  .search-box {\n    flex: 1 1 180px;\n    width: auto;\n    min-width: 0;\n  }\n\n  .chart-hint {\n    width: 100%;\n    margin-left: 2px;\n    white-space: normal;\n  }\n\n  .panel {\n    padding: 20px 20px 18px;\n  }\n}\n\n@container tl (max-width: 640px) {\n  .topbar {\n    padding: 16px 16px 10px;\n  }\n\n  .page {\n    padding: 0 16px 26px;\n  }\n\n  .hero-total {\n    font-size: clamp(28px, 7.4cqw, 38px);\n  }\n\n  .kpi-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .kpi {\n    padding: 14px 15px 11px;\n  }\n\n  .kpi-value {\n    font-size: 25px;\n  }\n\n  .kpi-spark {\n    width: 56px;\n  }\n\n  .model-share-prefix {\n    display: none;\n  }\n\n  .model-rank {\n    display: none;\n  }\n\n  .model-row {\n    grid-template-columns: minmax(0, 1fr) auto;\n  }\n\n  .model-value-wrap {\n    min-width: 84px;\n  }\n\n  .model-value {\n    font-size: 14.5px;\n  }\n\n  .mix-content {\n    display: flex;\n    flex-direction: column;\n    gap: 0;\n  }\n\n  .mix-list {\n    margin-top: 2px;\n  }\n\n  .panel-head {\n    gap: 10px;\n  }\n\n  .panel h2 {\n    font-size: 17px;\n  }\n\n  .trend-head-controls {\n    flex: none;\n  }\n}\n\n@container tl (max-width: 520px) {\n  .prototype-pill {\n    height: 34px;\n    padding: 0 11px;\n  }\n\n  .model-field {\n    width: 100%;\n    margin-left: 0;\n  }\n\n  .select-shell {\n    flex: 1;\n    justify-content: flex-end;\n  }\n\n  .select-shell select {\n    width: 100%;\n    min-width: 0;\n  }\n\n  .hero {\n    padding: 22px 20px 20px;\n    border-radius: 22px;\n  }\n\n  .hero-sub {\n    margin-top: 13px;\n  }\n\n  .hero-total {\n    font-size: clamp(26px, 7.2cqw, 34px);\n  }\n\n  .hero-facts {\n    gap: 8px;\n  }\n\n  .hero-fact-value {\n    font-size: 13.5px;\n  }\n\n  .hero-spark {\n    height: 76px;\n  }\n\n  .panel {\n    padding: 18px 16px 16px;\n    border-radius: 22px;\n  }\n\n  .trend-head-controls .segmented button {\n    padding-right: 9px;\n    padding-left: 9px;\n  }\n\n  .chart-legend {\n    gap: 2px 3px;\n  }\n\n  .legend-btn {\n    padding-right: 6px;\n    padding-left: 6px;\n  }\n\n  .table-meta {\n    margin-top: 6px;\n  }\n\n  .drawer {\n    border-left: 0;\n  }\n\n  .drawer-topbar {\n    padding: 14px 14px 8px 20px;\n  }\n\n  .drawer-body {\n    padding: 3px 20px 28px;\n  }\n\n  .drawer-title {\n    font-size: 20px;\n  }\n\n  .drawer-total {\n    font-size: 27px;\n  }\n\n  .page-footer {\n    padding-top: 20px;\n    font-size: 10px;\n  }\n}\n\n@container tl (max-width: 440px) {\n  .pill-long {\n    display: none;\n  }\n\n  .brand-sub {\n    letter-spacing: 0.09em;\n  }\n}\n\n@container tl (max-width: 380px) {\n  .topbar-right {\n    gap: 7px;\n  }\n\n  .brand-sub {\n    font-size: 9px;\n  }\n\n  .kpi-value {\n    font-size: 21px;\n  }\n\n  .kpi-spark {\n    width: 48px;\n  }\n\n  .hero-fact-value {\n    font-size: 12.5px;\n  }\n\n  .model-share {\n    display: none;\n  }\n\n  .trend-head-controls .segmented button {\n    padding-right: 8px;\n    padding-left: 8px;\n  }\n}\n\n@container tl (max-width: 340px) {\n  .brand {\n    gap: 8px;\n  }\n\n  .brand-sub {\n    display: none;\n  }\n\n  .topbar {\n    gap: 10px;\n  }\n\n  .prototype-pill {\n    padding: 0 9px;\n  }\n}\n\n@media (pointer: coarse) {\n  .icon-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .segmented button {\n    min-height: 44px;\n    padding: 9px 14px;\n  }\n\n  .segmented.small button {\n    min-height: 44px;\n    padding: 8px 12px;\n  }\n\n  .search-box,\n  .btn,\n  .select-shell select {\n    height: 44px;\n    min-height: 44px;\n  }\n\n  .legend-btn,\n  .mix-row {\n    min-height: 44px;\n    padding-top: 10px;\n    padding-bottom: 10px;\n  }\n\n  .page-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .drawer-close {\n    width: 44px;\n    height: 44px;\n  }\n\n  .filter-chip {\n    height: 32px;\n  }\n\n  .model-reset {\n    min-height: 36px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n\n  .top-session {\n    min-height: 40px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n}\n\n@container tl (max-width: 640px) {\n  .icon-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .segmented button {\n    min-height: 44px;\n    padding: 9px 14px;\n  }\n\n  .segmented.small button {\n    min-height: 44px;\n    padding: 8px 12px;\n  }\n\n  .search-box,\n  .btn,\n  .select-shell select {\n    height: 44px;\n    min-height: 44px;\n  }\n\n  .legend-btn,\n  .mix-row {\n    min-height: 44px;\n    padding-top: 10px;\n    padding-bottom: 10px;\n  }\n\n  .page-btn {\n    width: 44px;\n    height: 44px;\n  }\n\n  .drawer-close {\n    width: 44px;\n    height: 44px;\n  }\n\n  .filter-chip {\n    height: 32px;\n  }\n\n  .model-reset {\n    min-height: 36px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n\n  .top-session {\n    min-height: 40px;\n    padding-top: 8px;\n    padding-bottom: 8px;\n  }\n}\n\n\n/* --------------------------------------------------------------------------\n   v0.3 — custom ranges, budgets, workspaces, heatmap & settings\n   -------------------------------------------------------------------------- */\n\n.auto-refresh-field {\n  display: inline-flex;\n  align-items: center;\n}\n\n.auto-refresh-shell select {\n  min-width: 128px;\n  min-height: 38px;\n  padding: 6px 28px 6px 10px;\n  font-size: 10.5px;\n}\n\n.auto-refresh-shell > svg {\n  right: 10px;\n}\n\n.toolbar > .model-field {\n  margin-left: 0;\n}\n\n.toolbar > label.model-field:first-of-type {\n  margin-left: auto;\n}\n\n#workspaceSelect,\n#sessionTypeSelect {\n  min-width: 136px;\n}\n\n.range-picker {\n  position: relative;\n}\n\n.range-picker > summary {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 7px 10px;\n  border: 1px solid var(--line);\n  border-radius: 10px;\n  background: var(--surface);\n  color: var(--ink-2);\n  font-size: 10.5px;\n  font-weight: 500;\n  line-height: 1.2;\n  white-space: nowrap;\n  cursor: pointer;\n  list-style: none;\n  user-select: none;\n}\n\n.range-picker > summary::-webkit-details-marker {\n  display: none;\n}\n\n.range-picker > summary:hover,\n.range-picker[open] > summary {\n  border-color: var(--line-strong);\n  background: var(--surface-2);\n  color: var(--ink);\n}\n\n.range-picker-arrow {\n  color: var(--muted);\n  font-size: 9px;\n}\n\n.range-picker-panel {\n  position: absolute;\n  z-index: 40;\n  top: calc(100% + 8px);\n  right: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  width: min(440px, calc(100cqw - 56px));\n  padding: 14px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: var(--surface);\n  color: var(--ink);\n  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.42);\n}\n\n.range-picker-field {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.range-picker-label {\n  color: var(--muted);\n  font-size: 10px;\n  font-weight: 500;\n}\n\n.range-picker-row {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 7px;\n  color: var(--muted);\n  font-size: 10.5px;\n}\n\n.range-picker-row input {\n  min-height: 34px;\n  padding: 5px 8px;\n  border: 1px solid var(--line);\n  border-radius: 9px;\n  background: var(--surface);\n  color: var(--ink);\n  font-family: var(--font-sans);\n  font-size: 11px;\n  font-variant-numeric: tabular-nums;\n}\n\n.range-picker-row input:focus-visible {\n  outline: 2px solid var(--focus, var(--accent));\n  outline-offset: 1px;\n}\n\n.range-picker-row .btn {\n  min-height: 34px;\n  padding-top: 5px;\n  padding-bottom: 5px;\n}\n\n.range-picker-actions {\n  display: flex;\n  justify-content: flex-end;\n}\n\n.range-picker-error {\n  margin: 0;\n  color: var(--s-output);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.range-picker-hint {\n  margin: 0;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.budget-alert {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px 10px;\n  margin-bottom: 12px;\n  padding: 9px 13px;\n  border: 1px solid color-mix(in srgb, var(--s-output) 30%, var(--line));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--s-output) 7%, var(--surface));\n  color: var(--ink-2);\n  font-size: 11px;\n  line-height: 1.5;\n}\n\n.budget-alert[hidden] {\n  display: none;\n}\n\n.budget-alert strong {\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.budget-alert > span {\n  flex: 1 1 220px;\n}\n\n.budget-alert .btn,\n.budget-empty .btn,\n.budget-head .btn {\n  min-height: 32px;\n  padding-top: 5px;\n  padding-bottom: 5px;\n  font-size: 10.5px;\n}\n\n.budget-panel {\n  margin-top: 12px;\n  padding: 13px 16px 11px;\n  border: 1px solid var(--line);\n  border-radius: var(--radius-panel);\n  background: var(--surface);\n  box-shadow: var(--shadow-soft);\n}\n\n.budget-empty {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 16px;\n}\n\n.budget-empty > div {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 5px 10px;\n  min-width: 0;\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.budget-empty .eyebrow {\n  flex-basis: 100%;\n}\n\n.budget-empty strong {\n  color: var(--ink);\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.budget-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 8px 12px;\n}\n\n.budget-title-block h2 {\n  margin: 2px 0 0;\n  color: var(--ink);\n  font-size: 17px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.2;\n}\n\n.budget-list {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 10px 20px;\n  margin-top: 9px;\n}\n\n.budget-row {\n  min-width: 0;\n}\n\n.budget-row-head,\n.budget-row-foot {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 3px 10px;\n}\n\n.budget-name {\n  overflow-wrap: anywhere;\n  color: var(--ink);\n  font-size: 11px;\n  font-weight: 600;\n}\n\n.budget-amount {\n  overflow-wrap: anywhere;\n  color: var(--muted);\n  font-family: var(--font-num);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.budget-amount strong {\n  color: var(--ink);\n  font-size: 14px;\n  font-weight: 600;\n}\n\n.budget-bar {\n  height: 6px;\n  margin: 6px 0 5px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: var(--surface-2);\n}\n\n.budget-bar > span {\n  display: block;\n  height: 100%;\n  border-radius: inherit;\n  background: var(--accent);\n  transition: width 0.25s ease;\n}\n\n.budget-row--warn .budget-bar > span {\n  background: color-mix(in srgb, var(--s-output) 55%, var(--accent));\n}\n\n.budget-row--over .budget-bar > span {\n  background: var(--s-output);\n}\n\n.budget-row-foot {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.45;\n}\n\n.budget-partial {\n  color: var(--s-output);\n}\n\n.budget-note {\n  margin: 8px 0 0;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.workspace-panel,\n.heatmap-panel {\n  margin-top: 14px;\n}\n\n.workspace-list {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin-top: 8px;\n}\n\n.workspace-item {\n  border-top: 1px solid var(--line);\n  padding-top: 2px;\n}\n\n.workspace-item:first-child {\n  border-top: 0;\n}\n\n.workspace-row {\n  display: flex;\n  align-items: stretch;\n  gap: 6px;\n}\n\n.workspace-main {\n  display: flex;\n  align-items: center;\n  flex: 1 1 auto;\n  gap: 9px;\n  min-width: 0;\n  padding: 7px 6px;\n  border: 0;\n  border-radius: 9px;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.workspace-main:hover {\n  background: var(--surface-2);\n}\n\n.workspace-item.is-active .workspace-main {\n  background: color-mix(in srgb, var(--accent) 8%, var(--surface));\n}\n\n.workspace-body {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.workspace-name {\n  color: var(--ink);\n  font-size: 11.5px;\n  font-weight: 600;\n  line-height: 1.35;\n  overflow-wrap: anywhere;\n}\n\n.workspace-meta {\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.35;\n}\n\n.workspace-value {\n  flex: none;\n  color: var(--ink);\n  font-family: var(--font-num);\n  font-size: 14px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.workspace-expand {\n  flex: none;\n  align-self: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 10px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.workspace-expand:hover {\n  border-color: var(--line-strong);\n  color: var(--ink);\n}\n\n.workspace-top-list {\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n  margin: 2px 0 6px 26px;\n  padding-left: 10px;\n  border-left: 1px solid var(--line);\n}\n\n.workspace-top-session {\n  grid-template-columns: minmax(0, 1fr) auto;\n}\n\n.heatmap-top {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 4px 16px;\n  margin-top: 8px;\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.heat-top-item strong {\n  color: var(--ink);\n  font-weight: 600;\n}\n\n.heatmap-scroll {\n  margin-top: 8px;\n  padding-bottom: 2px;\n  overflow-x: auto;\n  border-radius: 8px;\n}\n\n.heatmap {\n  display: grid;\n  grid-template-columns: 40px repeat(24, minmax(14px, 1fr));\n  align-items: center;\n  gap: 3px;\n  min-width: 620px;\n}\n\n.heat-day {\n  color: var(--muted);\n  font-size: 10px;\n  white-space: nowrap;\n}\n\n.heat-hour {\n  color: var(--faint);\n  font-size: 9px;\n  line-height: 1.3;\n  text-align: center;\n  white-space: nowrap;\n}\n\n.heat-cell {\n  display: block;\n  height: 18px;\n  border-radius: 4px;\n  background: color-mix(in srgb, var(--accent) var(--heat-alpha, 0%), var(--surface-2));\n}\n\n.heat-cell.is-empty {\n  background: var(--surface-2);\n}\n\n.heatmap-legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 8px;\n  color: var(--faint);\n  font-size: 10px;\n}\n\n.heat-legend-swatch {\n  width: 24px;\n  height: 8px;\n  border-radius: 3px;\n  background: linear-gradient(90deg, var(--surface-2), var(--accent));\n}\n\n.heatmap-foot {\n  margin-left: auto;\n}\n\n.heatmap-advice {\n  margin: 7px 0 0;\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.55;\n}\n\n.kind-chip {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 6px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));\n  color: var(--accent);\n  font-size: 10px;\n  line-height: 1.25;\n  white-space: nowrap;\n}\n\n.session-workspace {\n  color: var(--faint);\n}\n\n.compare-toggle {\n  min-height: 28px;\n  padding: 5px 9px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: var(--surface);\n  color: var(--muted);\n  font-size: 10.5px;\n  line-height: 1.3;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.compare-toggle:hover {\n  border-color: var(--line-strong);\n  color: var(--ink);\n}\n\n.compare-toggle.is-active {\n  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));\n  background: color-mix(in srgb, var(--accent) 10%, var(--surface));\n  color: var(--accent);\n  font-weight: 600;\n}\n\n.compare-line {\n  stroke: var(--muted);\n  stroke-width: 1.4;\n  stroke-dasharray: 4 4;\n  opacity: 0.75;\n  pointer-events: none;\n  vector-effect: non-scaling-stroke;\n}\n\n.tip-compare {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px;\n  margin-top: 6px;\n  padding-top: 6px;\n  border-top: 1px dashed var(--tooltip-border, var(--line));\n  color: var(--tooltip-muted, var(--muted));\n  font-size: 10px;\n}\n\n.tip-compare strong {\n  color: var(--tooltip-ink, var(--ink));\n  font-family: var(--font-num);\n  font-size: 10.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n}\n\n.drawer-family {\n  padding-top: 10px;\n  border-top: 1px solid var(--line);\n}\n\n.family-session {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  padding: 7px 8px;\n  padding-left: calc(8px + var(--family-depth, 0) * 14px);\n  border: 0;\n  border-radius: 8px;\n  background: transparent;\n  color: var(--ink);\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.family-session:hover {\n  background: var(--surface-2);\n}\n\n.family-tag {\n  flex: none;\n  padding: 2px 6px;\n  border-radius: 5px;\n  background: var(--surface-2);\n  color: var(--muted);\n  font-size: 9.5px;\n  line-height: 1.3;\n}\n\n.family-title {\n  flex: 1 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  font-size: 11px;\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.family-value {\n  flex: none;\n  font-family: var(--font-num);\n  font-size: 11.5px;\n  font-variant-numeric: tabular-nums;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.settings-dialog {\n  width: min(760px, calc(100vw - 32px));\n  max-width: 100%;\n  max-height: min(88vh, 820px);\n  padding: 0;\n  overflow: auto;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  background: var(--surface);\n  color: var(--ink);\n  box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.55);\n}\n\n.settings-dialog::backdrop {\n  background: rgba(0, 0, 0, 0.38);\n}\n\n.settings-card {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 18px 20px 16px;\n}\n\n.settings-head {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 12px;\n}\n\n.settings-head h2 {\n  margin: 2px 0 0;\n  color: var(--ink);\n  font-size: 18px;\n  font-weight: 600;\n  letter-spacing: -0.025em;\n  line-height: 1.2;\n}\n\n.settings-desc {\n  margin: 0;\n  color: var(--muted);\n  font-size: 11px;\n  line-height: 1.55;\n}\n\n.settings-textarea {\n  width: 100%;\n  min-height: 320px;\n  resize: vertical;\n  padding: 12px;\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  background: var(--surface-2);\n  color: var(--ink);\n  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);\n  font-size: 10.5px;\n  line-height: 1.55;\n  tab-size: 2;\n}\n\n.settings-error {\n  margin: 0;\n  color: var(--s-output);\n  font-size: 10.5px;\n  line-height: 1.5;\n}\n\n.settings-hint {\n  margin: 0;\n  color: var(--faint);\n  font-size: 10px;\n  line-height: 1.55;\n}\n\n.settings-hint code {\n  font-family: var(--font-mono, ui-monospace, monospace);\n  color: var(--muted);\n}\n\n.settings-actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.settings-actions-grow {\n  flex: 1 1 12px;\n}\n\n.settings-actions .btn {\n  min-height: 34px;\n  padding-top: 6px;\n  padding-bottom: 6px;\n  font-size: 10.5px;\n}\n\n.report-btn {\n  padding-left: 9px;\n  padding-right: 9px;\n  font-size: 10.5px;\n}\n\n@container tl (max-width: 640px) {\n  .auto-refresh-field {\n    display: none;\n  }\n\n  .range-picker-panel {\n    right: auto;\n    left: 0;\n  }\n\n  .budget-panel {\n    padding: 12px 14px 10px;\n  }\n\n  .workspace-main {\n    gap: 7px;\n  }\n\n  .workspace-expand {\n    min-height: 34px;\n    padding-right: 7px;\n    padding-left: 7px;\n  }\n\n  .settings-card {\n    padding: 15px 14px 13px;\n  }\n\n  .settings-textarea {\n    min-height: 260px;\n  }\n}\n\n@container tl (max-width: 440px) {\n  .workspace-value {\n    font-size: 12.5px;\n  }\n\n  .workspace-expand {\n    padding-right: 6px;\n    padding-left: 6px;\n  }\n\n  .budget-list {\n    grid-template-columns: 1fr;\n  }\n}\n\n\n.pricing-warning {\n  overflow-wrap: anywhere;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 6px 10px;\n  margin-top: 8px;\n  padding: 8px 10px;\n  border: 1px solid color-mix(in srgb, var(--s-output) 24%, var(--line));\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--s-output) 5%, var(--surface));\n  color: var(--muted);\n  font-size: 10px;\n  line-height: 1.5;\n}\n\n.pricing-warning .btn {\n  min-height: 28px;\n  padding-top: 4px;\n  padding-bottom: 4px;\n  font-size: 10px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  *,\n  *::before,\n  *::after {\n    scroll-behavior: auto !important;\n    animation-duration: 0.01ms !important;\n    animation-delay: 0ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n  }\n\n  .bar-group {\n    transform: none !important;\n  }\n}\n";
+    const TEMPLATE = "<div id=\"pageShell\">\n  <header class=\"topbar\">\n    <div class=\"brand\" aria-label=\"Token Lens\">\n      <span class=\"brand-mark\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\" focusable=\"false\">\n          <rect width=\"40\" height=\"40\" rx=\"12\" fill=\"currentColor\"></rect>\n          <circle cx=\"19.5\" cy=\"20.5\" r=\"9\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"></circle>\n          <path d=\"M19.5 11.5a9 9 0 0 1 8.7 6.7\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\"></path>\n          <circle cx=\"28\" cy=\"11.2\" r=\"2.8\" fill=\"var(--accent)\"></circle>\n        </svg>\n      </span>\n      <div class=\"brand-copy\">\n        <h1 class=\"brand-name\">Token Lens</h1>\n        <span class=\"brand-sub\">DEEPSEEK HARNESS</span>\n      </div>\n    </div>\n    <div class=\"topbar-right\">\n      <span class=\"data-meta\" id=\"dataMeta\"></span>\n      <label class=\"auto-refresh-field\" for=\"autoRefreshSelect\">\n        <span class=\"sr-only\">自动刷新间隔</span>\n        <span class=\"select-shell auto-refresh-shell\">\n          <select id=\"autoRefreshSelect\" aria-label=\"自动刷新间隔\">\n            <option value=\"0\">自动刷新：关</option>\n            <option value=\"15\">自动刷新：15 秒</option>\n            <option value=\"30\">自动刷新：30 秒</option>\n            <option value=\"60\">自动刷新：60 秒</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n      <button id=\"settingsBtn\" class=\"icon-btn settings-btn\" type=\"button\" aria-label=\"单价、预算与别名设置\" title=\"单价、预算与别名设置\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <path d=\"M4 7h6M14 7h6M4 12h10M18 12h2M4 17h3M11 17h9\"></path>\n          <circle cx=\"12\" cy=\"7\" r=\"2\"></circle>\n          <circle cx=\"16\" cy=\"12\" r=\"2\"></circle>\n          <circle cx=\"9\" cy=\"17\" r=\"2\"></circle>\n        </svg>\n      </button>\n      <button id=\"refreshBtn\" class=\"icon-btn refresh-btn\" type=\"button\" aria-label=\"刷新用量数据\" title=\"刷新用量数据\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n          <path d=\"M20 11a8 8 0 1 0-2.3 6.2\"></path>\n          <path d=\"M20 4v7h-7\"></path>\n        </svg>\n      </button>\n    </div>\n  </header>\n\n  <main id=\"main\" class=\"page\">\n    <section class=\"toolbar\" aria-label=\"仪表盘筛选\">\n      <div class=\"segmented range-group\" id=\"rangeGroup\" role=\"group\" aria-label=\"时间范围\">\n        <button type=\"button\" data-range=\"7\" aria-pressed=\"false\">7 天</button>\n        <button type=\"button\" data-range=\"30\" aria-pressed=\"true\">30 天</button>\n        <button type=\"button\" data-range=\"90\" aria-pressed=\"false\">90 天</button>\n      </div>\n      <span class=\"date-range\" id=\"dateRange\" aria-live=\"polite\"></span>\n      <details id=\"rangePicker\" class=\"range-picker\">\n        <summary class=\"range-picker-btn\" aria-label=\"选择自然月或自定义日期范围\" title=\"选择自然月或自定义日期范围\">日期范围<span class=\"range-picker-arrow\" aria-hidden=\"true\">▾</span></summary>\n        <div class=\"range-picker-panel\">\n          <div class=\"range-picker-field\">\n            <label class=\"range-picker-label\" for=\"monthInput\">自然月</label>\n            <div class=\"range-picker-row\">\n              <input id=\"monthInput\" type=\"month\" aria-label=\"选择自然月\">\n              <button type=\"button\" class=\"btn secondary\" data-action=\"apply-month\">查看该月</button>\n            </div>\n          </div>\n          <div class=\"range-picker-field\">\n            <span class=\"range-picker-label\">自定义日期</span>\n            <div class=\"range-picker-row\">\n              <input id=\"rangeStartInput\" type=\"date\" aria-label=\"开始日期\">\n              <span aria-hidden=\"true\">至</span>\n              <input id=\"rangeEndInput\" type=\"date\" aria-label=\"结束日期\">\n            </div>\n            <div class=\"range-picker-actions\">\n              <button type=\"button\" class=\"btn primary\" data-action=\"apply-custom-range\">应用自定义范围</button>\n            </div>\n          </div>\n          <p id=\"rangePickerError\" class=\"range-picker-error\" role=\"alert\" hidden></p>\n          <p class=\"range-picker-hint\">数据窗口覆盖最近 185 天；自定义范围最长 90 天，并需保留等长的对比周期。</p>\n        </div>\n      </details>\n      <span class=\"toolbar-grow\"></span>\n      <label class=\"model-field\" for=\"accountSelect\">\n        <span class=\"model-field-label\">账号</span>\n        <span class=\"select-shell\">\n          <select id=\"accountSelect\" aria-label=\"按账号筛选\" title=\"账号按模型调用使用的 provider 路由区分\">\n            <option value=\"all\">全部账号</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n      <label class=\"model-field\" for=\"modelSelect\">\n        <span class=\"model-field-label\">模型</span>\n        <span class=\"select-shell\">\n          <select id=\"modelSelect\" aria-label=\"按模型筛选\">\n            <option value=\"all\">全部模型</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n      <label class=\"model-field\" for=\"workspaceSelect\">\n        <span class=\"model-field-label\">工作区</span>\n        <span class=\"select-shell\">\n          <select id=\"workspaceSelect\" aria-label=\"按工作区筛选\" title=\"工作区来自会话记录的工作目录\">\n            <option value=\"all\">全部工作区</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n      <label class=\"model-field\" for=\"sessionTypeSelect\">\n        <span class=\"model-field-label\">会话</span>\n        <span class=\"select-shell\">\n          <select id=\"sessionTypeSelect\" aria-label=\"按会话类型筛选\">\n            <option value=\"all\">全部会话</option>\n          </select>\n          <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n        </span>\n      </label>\n    </section>\n\n    <div id=\"dataWarning\" class=\"data-warning\" role=\"status\" hidden></div>\n    <div id=\"budgetAlert\" class=\"budget-alert\" role=\"status\" hidden></div>\n\n    <section id=\"heroSection\" class=\"hero\" aria-label=\"用量总览\"></section>\n\n    <section id=\"kpiSection\" class=\"kpi-grid\" aria-label=\"关键指标\"></section>\n\n    <section id=\"budgetPanel\" class=\"budget-panel\" aria-label=\"本月预算\" aria-labelledby=\"budgetTitle\"></section>\n\n    <div class=\"primary-grid\">\n      <article id=\"trendPanel\" class=\"panel trend-panel\" aria-labelledby=\"trendTitle\"></article>\n      <article id=\"mixPanel\" class=\"panel mix-panel\" aria-labelledby=\"mixTitle\"></article>\n    </div>\n\n    <div class=\"secondary-grid\">\n      <article id=\"modelPanel\" class=\"panel model-panel\" aria-labelledby=\"modelTitle\"></article>\n      <article id=\"signalPanel\" class=\"panel signal-panel\" aria-labelledby=\"signalTitle\"></article>\n    </div>\n\n    <section id=\"workspacePanel\" class=\"panel workspace-panel\" aria-labelledby=\"workspaceTitle\"></section>\n\n    <section id=\"heatmapPanel\" class=\"panel heatmap-panel\" aria-labelledby=\"heatmapTitle\"></section>\n\n    <section id=\"tablePanel\" class=\"panel table-panel\" aria-labelledby=\"tableTitle\">\n      <header class=\"panel-head table-head\">\n        <div class=\"panel-title-block\">\n          <span class=\"eyebrow\">SESSIONS</span>\n          <h2 id=\"tableTitle\">会话明细</h2>\n        </div>\n        <div class=\"table-actions\">\n          <label class=\"search-box\">\n            <span class=\"sr-only\">搜索会话标题或 ID</span>\n            <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" aria-hidden=\"true\">\n              <circle cx=\"10.8\" cy=\"10.8\" r=\"6.4\"></circle>\n              <path d=\"m15.5 15.5 4.2 4.2\"></path>\n            </svg>\n            <input id=\"sessionSearch\" type=\"search\" placeholder=\"搜索会话标题或 ID\" autocomplete=\"off\" spellcheck=\"false\">\n          </label>\n          <button id=\"exportBtn\" class=\"btn secondary export-btn\" type=\"button\">\n            <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M12 3v12m0 0 4.3-4.3M12 15l-4.3-4.3M4 17.5v1.7A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.7\"></path>\n            </svg>\n            <span>导出 CSV</span>\n          </button>\n          <button id=\"reportMdBtn\" class=\"btn secondary report-btn\" type=\"button\" title=\"导出当前筛选范围的 Markdown 使用报告\">\n            <span>导出月报</span>\n          </button>\n          <button id=\"reportJsonBtn\" class=\"btn secondary report-btn\" type=\"button\" title=\"导出当前筛选范围的 JSON 使用报告\">\n            <span>JSON</span>\n          </button>\n          <div class=\"sort-control\" role=\"group\" aria-label=\"会话排序\">\n            <span class=\"select-shell sort-select\">\n              <select id=\"sortSelect\" aria-label=\"排序字段\">\n                <option value=\"date\">按时间</option>\n                <option value=\"total\">按总量</option>\n                <option value=\"input\">按输入</option>\n                <option value=\"output\">按输出</option>\n                <option value=\"cacheHit\">按缓存命中</option>\n              </select>\n              <svg viewBox=\"0 0 12 8\" width=\"11\" height=\"8\" aria-hidden=\"true\"><path d=\"m1 1.5 5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>\n            </span>\n            <button id=\"sortDirBtn\" class=\"icon-btn sort-dir-btn\" type=\"button\" aria-label=\"切换排序方向\" title=\"切换排序方向\">\n              <svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 13V3M4.4 6.6 8 3l3.6 3.6\"></path></svg>\n            </button>\n          </div>\n        </div>\n      </header>\n\n      <div class=\"table-meta\" id=\"tableMeta\"></div>\n      <span id=\"tableLive\" class=\"sr-only\" aria-live=\"polite\"></span>\n\n      <div class=\"table-scroll\" role=\"region\" aria-label=\"会话用量表格\" tabindex=\"0\">\n        <table class=\"session-table\">\n          <thead>\n            <tr>\n              <th scope=\"col\" class=\"col-session\">会话</th>\n              <th scope=\"col\" class=\"col-model\">模型 / 账号</th>\n              <th scope=\"col\" class=\"num col-date\" data-sort-col=\"date\" aria-sort=\"descending\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"date\" title=\"按时间排序\">时间<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-total\" data-sort-col=\"total\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"total\" title=\"按总量排序\">总量<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-input\" data-sort-col=\"input\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"input\" title=\"按输入排序\">输入<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-output\" data-sort-col=\"output\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"output\" title=\"按输出排序\">输出<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n              <th scope=\"col\" class=\"num col-hit\" data-sort-col=\"cacheHit\">\n                <button class=\"sort-btn\" type=\"button\" data-sort=\"cacheHit\" title=\"按缓存命中率排序\">缓存命中<span class=\"sort-arrow\" aria-hidden=\"true\"></span></button>\n              </th>\n            </tr>\n          </thead>\n          <tbody id=\"sessionBody\"></tbody>\n        </table>\n      </div>\n      <div id=\"tablePagination\" class=\"table-pagination\"></div>\n    </section>\n\n    <footer class=\"page-footer\">\n      <div class=\"footer-brand\">\n        <span class=\"footer-mark\" aria-hidden=\"true\"></span>\n        <span>Token Lens <span class=\"footer-sep\">/</span> DSH 用量观测</span>\n      </div>\n      <div class=\"footer-meta\">\n        <span>数据来源：本机 DSH 会话日志</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>Token = 未缓存输入 + 缓存读取 + 缓存写入 + 输出</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>数据窗口最近 185 天；自定义范围最长 90 天；对比区间为前一个等长周期</span>\n        <span class=\"footer-dot\" aria-hidden=\"true\">·</span>\n        <span>账号 = 模型调用的 provider 路由</span>\n      </div>\n    </footer>\n  </main>\n</div>\n\n<div id=\"drawerScrim\" class=\"drawer-scrim\" hidden></div>\n<aside id=\"sessionDrawer\" class=\"drawer\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawerTitle\" hidden></aside>\n<div id=\"toast\" class=\"toast\" role=\"status\" aria-live=\"polite\"></div>\n<div id=\"rangeOverlay\" class=\"range-overlay\" hidden>\n  <div class=\"range-overlay-card\" role=\"status\" aria-live=\"polite\" tabindex=\"-1\">\n    <div class=\"tl-spinner\" aria-hidden=\"true\"></div>\n    <h2 class=\"range-overlay-title\">正在加载更长的时间范围</h2>\n    <p class=\"range-overlay-text\" id=\"rangeOverlayText\"></p>\n    <button type=\"button\" class=\"btn secondary\" data-action=\"cancel-range-load\">取消加载</button>\n  </div>\n</div>\n<dialog id=\"settingsDialog\" class=\"settings-dialog\" aria-labelledby=\"settingsTitle\">\n  <div class=\"settings-card\">\n    <header class=\"settings-head\">\n      <div>\n        <span class=\"eyebrow\">PRICING, BUDGET &amp; ALIASES</span>\n        <h2 id=\"settingsTitle\">单价、预算与别名</h2>\n      </div>\n      <button type=\"button\" class=\"icon-btn\" data-action=\"close-settings\" aria-label=\"关闭设置\" title=\"关闭设置\">\n        <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M18 6 6 18\"></path></svg>\n      </button>\n    </header>\n    <p class=\"settings-desc\">配置模型单价（每百万 tokens）、美元汇率、月度预算和显示别名。JSON 会写入 Token Lens 的插件配置；保存后插件会重新加载。</p>\n    <label class=\"sr-only\" for=\"settingsTextarea\">Token Lens 设置 JSON</label>\n    <textarea id=\"settingsTextarea\" class=\"settings-textarea\" spellcheck=\"false\" autocomplete=\"off\" aria-describedby=\"settingsHelp\"></textarea>\n    <p id=\"settingsError\" class=\"settings-error\" role=\"alert\" hidden></p>\n    <p id=\"settingsHelp\" class=\"settings-hint\">价格支持可选 <code>currency: \"CNY\"|\"USD\"</code>、<code>usdToCny</code>，以及 DeepSeek 分时价 <code>offPeak</code>（工作日 09–12 / 14–18 为高峰，节假日未计）。预算按人民币自然月。工作区别名键为完整 cwd；<code>autoRefreshSeconds</code> 支持 0 / 15 / 30 / 60（仅保存在此浏览器）。</p>\n    <div class=\"settings-actions\">\n      <button type=\"button\" class=\"btn secondary\" data-action=\"fill-official-prices\">填入官方参考价</button>\n      <span class=\"settings-actions-grow\"></span>\n      <button type=\"button\" class=\"btn secondary\" data-action=\"close-settings\">取消</button>\n      <button type=\"button\" class=\"btn primary\" data-action=\"save-settings\">保存设置</button>\n    </div>\n  </div>\n</dialog>\n";
 
 function mountTokenLens(root, options) {
   'use strict';
 
   const rpcCall = options.call;
   if (typeof rpcCall !== 'function') throw new Error('Token Lens requires an RPC loader.');
+  const saveSettingsRpc = typeof options.saveSettings === 'function' ? options.saveSettings : null;
 
   const styleEl = document.createElement('style');
   styleEl.textContent = options.css || '';
@@ -40,10 +41,46 @@ function mountTokenLens(root, options) {
   const DAYS_IN_HISTORY = 185;
   const PAGE_SIZE = 8;
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const SESSION_TYPES = [
+    { id: 'all', label: '全部会话' },
+    { id: 'main', label: '主会话' },
+    { id: 'subagent', label: '子代理' },
+    { id: 'branch', label: '侧会话与回滚' },
+  ];
   const PROVIDER_FALLBACK_NAMES = {
     'deepseek-official': 'DeepSeek API',
     'deepseek-account': 'DeepSeek Account',
     zai: 'Z.AI',
+  };
+  const AUTO_REFRESH_STORAGE_KEY = 'token-lens.autoRefreshSeconds';
+  // Official public list prices captured on 2026-12-18. This is a convenience preset,
+  // not a built-in price: the user chooses whether to fill and save it.
+  const OFFICIAL_PRICE_PRESET = {
+    usdToCny: 6.706,
+    prices: {
+      'deepseek-flash': {
+        uncachedInput: 2, cacheRead: 0.04, cacheWrite: 2, output: 8,
+        offPeak: { uncachedInput: 1, cacheRead: 0.02, cacheWrite: 1, output: 4 },
+      },
+      'deepseek-v4-flash': {
+        uncachedInput: 2, cacheRead: 0.04, cacheWrite: 2, output: 8,
+        offPeak: { uncachedInput: 1, cacheRead: 0.02, cacheWrite: 1, output: 4 },
+      },
+      'deepseek-v4-flash-vision-exp': {
+        uncachedInput: 2, cacheRead: 0.04, cacheWrite: 2, output: 8,
+        offPeak: { uncachedInput: 1, cacheRead: 0.02, cacheWrite: 1, output: 4 },
+      },
+      'deepseek-v4-pro': {
+        uncachedInput: 9, cacheRead: 0.30, cacheWrite: 9, output: 27,
+        offPeak: { uncachedInput: 4.5, cacheRead: 0.15, cacheWrite: 4.5, output: 13.5 },
+      },
+      'glm-5.3-flash': {
+        currency: 'USD', uncachedInput: 0.15, cacheRead: 0.03, cacheWrite: 0.15, output: 0.50,
+      },
+      'glm-5.4': {
+        currency: 'USD', uncachedInput: 1.40, cacheRead: 0.26, cacheWrite: 1.40, output: 4.40,
+      },
+    },
   };
 
   let TODAY = startOfDay(new Date());
@@ -52,9 +89,12 @@ function mountTokenLens(root, options) {
   let MODELS = [];
   let MODEL_BY_ID = {};
   let ACCOUNTS = [];
+  let WORKSPACES = [];
   let PRICES = {};
   let PRICING_ENABLED = false;
-  let DATA_META = { generatedAt: 0, warnings: 0, stats: null, windowDays: 0, providerNames: {} };
+  let USD_TO_CNY = null;
+  let BUDGETS = { monthly: 0, accounts: {} };
+  let DATA_META = { generatedAt: 0, warnings: 0, stats: null, windowDays: 0, providerNames: {}, aliases: { accounts: {}, workspaces: {} } };
 
   /* ========================================================================
      State
@@ -62,10 +102,18 @@ function mountTokenLens(root, options) {
 
   const state = {
     range: 30,
+    rangeMode: 'preset',
+    rangeEndIdx: null,
+    rangeMonth: null,
     account: 'all',
     model: 'all',
+    workspace: 'all',
+    sessionType: 'all',
     modelMetric: 'tokens',
     trendMode: 'daily',
+    trendMetric: 'tokens',
+    comparePrevious: false,
+    expandedWorkspace: null,
     hiddenSeries: new Set(),
     hoverIndex: null,
     selectedBucket: null,
@@ -87,6 +135,8 @@ function mountTokenLens(root, options) {
   let compactViewport = false;
   let redrawFrame = 0;
   let toastTimer = 0;
+  let autoRefreshTimer = 0;
+  let autoRefreshSeconds = 0;
 
   /* ========================================================================
      Date & number helpers
@@ -148,6 +198,52 @@ function mountTokenLens(root, options) {
       return `${startYear}.${pad2(startDate.getMonth() + 1)}.${pad2(startDate.getDate())} — ${endYear}.${pad2(endDate.getMonth() + 1)}.${pad2(endDate.getDate())}`;
     }
     return `${startYear}.${pad2(startDate.getMonth() + 1)}.${pad2(startDate.getDate())} — ${pad2(endDate.getMonth() + 1)}.${pad2(endDate.getDate())}`;
+  }
+
+  function currentRangeDates() {
+    const days = getCurrentDays();
+    return { start: days[0]?.date || TODAY, end: days[days.length - 1]?.date || TODAY };
+  }
+
+  function rangeShortLabel() {
+    if (state.rangeMode === 'month' && state.rangeMonth) {
+      const [year, month] = state.rangeMonth.split('-');
+      return `${year} 年 ${Number(month)} 月`;
+    }
+    if (state.rangeMode === 'custom') {
+      const { start, end } = currentRangeDates();
+      return `${fmtShort(start)}–${fmtShort(end)}`;
+    }
+    return `${state.range} 天`;
+  }
+
+  function rangeTitle() {
+    if (state.rangeMode === 'month' && state.rangeMonth) {
+      const year = Number(state.rangeMonth.slice(0, 4));
+      const month = Number(state.rangeMonth.slice(5, 7));
+      const isThisMonth = TODAY.getFullYear() === year && TODAY.getMonth() + 1 === month;
+      return `${year} 年 ${month} 月${isThisMonth ? `（截至 ${fmtMonthDay(TODAY)}）` : ''}`;
+    }
+    if (state.rangeMode === 'custom') {
+      const { start, end } = currentRangeDates();
+      return `所选日期 ${fmtMonthDay(start)} – ${fmtMonthDay(end)}`;
+    }
+    return `最近 ${state.range} 天（含今天）`;
+  }
+
+  function rangePhrase() {
+    if (state.rangeMode === 'month' && state.rangeMonth) return rangeShortLabel();
+    if (state.rangeMode === 'custom') return '所选日期范围';
+    return `最近 ${state.range} 天`;
+  }
+
+  function rangeSlug() {
+    if (state.rangeMode === 'month' && state.rangeMonth) return state.rangeMonth;
+    if (state.rangeMode === 'custom') {
+      const { start, end } = currentRangeDates();
+      return `${dateKey(start)}_${dateKey(end)}`;
+    }
+    return `${state.range}d`;
   }
 
   function fmtDuration(totalSeconds) {
@@ -234,7 +330,29 @@ function mountTokenLens(root, options) {
 
   function accountDisplayName(provider) {
     if (!provider || provider === 'unknown') return '未识别账号';
-    return DATA_META.providerNames?.[provider] || PROVIDER_FALLBACK_NAMES[provider] || provider;
+    return DATA_META.aliases?.accounts?.[provider] || DATA_META.providerNames?.[provider] || PROVIDER_FALLBACK_NAMES[provider] || provider;
+  }
+
+  function sessionTypeOf(origin) {
+    if (origin === 'subagent') return 'subagent';
+    if (origin === 'side' || origin === 'rewind') return 'branch';
+    return 'main';
+  }
+
+  function sessionTypeLabel(type) {
+    return SESSION_TYPES.find((entry) => entry.id === type)?.label || '主会话';
+  }
+
+  function workspaceIdOf(cwd) {
+    return typeof cwd === 'string' && cwd.trim() ? cwd.trim() : '__unknown__';
+  }
+
+  function workspaceDisplayName(id) {
+    if (id === '__unknown__') return '未归属工作区';
+    const alias = DATA_META.aliases?.workspaces?.[id];
+    if (alias) return alias;
+    const trimmed = id.replace(/[\\/]+$/, '');
+    return trimmed.split(/[\\/]/).filter(Boolean).pop() || id;
   }
 
   function modelKeyFor(provider, model) {
@@ -247,12 +365,18 @@ function mountTokenLens(root, options) {
   }
 
   function filterScopeLabel() {
+    let label;
     if (state.model !== 'all') {
       const model = MODEL_BY_ID[state.model];
-      return model ? `${model.accountName} · ${model.name}` : state.model;
+      label = model ? `${model.accountName} · ${model.name}` : state.model;
+    } else if (state.account !== 'all') {
+      label = `${accountDisplayName(state.account)} · 全部模型`;
+    } else {
+      label = '全部账号 · 全部模型';
     }
-    if (state.account !== 'all') return `${accountDisplayName(state.account)} · 全部模型`;
-    return '全部账号 · 全部模型';
+    if (state.workspace !== 'all') label += ` · ${workspaceDisplayName(state.workspace)}`;
+    if (state.sessionType !== 'all') label += ` · ${sessionTypeLabel(state.sessionType)}`;
+    return label;
   }
 
   /* ========================================================================
@@ -283,45 +407,69 @@ function mountTokenLens(root, options) {
   function normalizeClientPrices(raw) {
     const prices = {};
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return prices;
-    for (const [key, value] of Object.entries(raw)) {
-      if (!value || typeof value !== 'object') continue;
+    const readRate = (value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
       const fields = ['uncachedInput', 'cacheRead', 'cacheWrite', 'output'];
       const rate = {};
-      let valid = true;
       for (const field of fields) {
         const number = value[field];
-        if (!Number.isFinite(number) || number < 0) {
-          valid = false;
-          break;
-        }
+        if (!Number.isFinite(number) || number < 0) return null;
         rate[field] = number;
       }
+      return rate;
+    };
+    for (const [key, value] of Object.entries(raw)) {
+      if (!value || typeof value !== 'object') continue;
+      const rate = readRate(value);
+      if (!rate) continue;
+      if (value.currency === 'USD' || value.currency === 'CNY') rate.currency = value.currency;
+      if (value.offPeak !== undefined) {
+        const offPeak = readRate(value.offPeak);
+        if (offPeak) rate.offPeak = offPeak;
+      }
       const name = String(key).trim();
-      if (valid && name) prices[name] = rate;
+      if (name) prices[name] = rate;
     }
     return prices;
   }
 
-  function rateFor(provider, model) {
+  function isPeakTimeCst(time) {
+    const date = new Date(time + 8 * 3_600_000);
+    const day = date.getUTCDay();
+    const minutes = date.getUTCHours() * 60 + date.getUTCMinutes();
+    return day >= 1 && day <= 5 && ((minutes >= 540 && minutes < 720) || (minutes >= 840 && minutes < 1080));
+  }
+
+  function rateFor(provider, model, time = null) {
     if (!PRICING_ENABLED) return null;
-    return PRICES[`${provider}/${model}`] ?? PRICES[model] ?? null;
+    const base = PRICES[`${provider}/${model}`] ?? PRICES[model] ?? null;
+    if (!base) return null;
+    // Rules that carry a separate off-peak rate follow DeepSeek's Beijing-time public
+    // schedule: workday 09:00–12:00 and 14:00–18:00 are peak, all other hours are off-peak.
+    // Statutory-holiday exceptions are not modelled.
+    if (base.offPeak && time !== null && !isPeakTimeCst(time)) {
+      return { ...base, ...base.offPeak, currency: base.currency };
+    }
+    return base;
   }
 
   function computeSampleCosts(usage, rate) {
     if (!rate) return { cost: null, savings: null, breakdown: null };
+    const fx = rate.currency === 'USD' ? USD_TO_CNY : 1;
+    if (!Number.isFinite(fx) || fx <= 0) return { cost: null, savings: null, breakdown: null };
     return {
       cost: (
         usage.uncachedInputTokens * rate.uncachedInput +
         usage.cacheReadTokens * rate.cacheRead +
         usage.cacheWriteTokens * rate.cacheWrite +
         usage.outputTokens * rate.output
-      ) / 1e6,
-      savings: (usage.cacheReadTokens * Math.max(0, rate.uncachedInput - rate.cacheRead)) / 1e6,
+      ) / 1e6 * fx,
+      savings: (usage.cacheReadTokens * Math.max(0, rate.uncachedInput - rate.cacheRead)) / 1e6 * fx,
       breakdown: {
-        uncachedInput: (usage.uncachedInputTokens * rate.uncachedInput) / 1e6,
-        cacheRead: (usage.cacheReadTokens * rate.cacheRead) / 1e6,
-        cacheWrite: (usage.cacheWriteTokens * rate.cacheWrite) / 1e6,
-        output: (usage.outputTokens * rate.output) / 1e6,
+        uncachedInput: (usage.uncachedInputTokens * rate.uncachedInput) / 1e6 * fx,
+        cacheRead: (usage.cacheReadTokens * rate.cacheRead) / 1e6 * fx,
+        cacheWrite: (usage.cacheWriteTokens * rate.cacheWrite) / 1e6 * fx,
+        output: (usage.outputTokens * rate.output) / 1e6 * fx,
       },
     };
   }
@@ -333,6 +481,18 @@ function mountTokenLens(root, options) {
 
     PRICES = normalizeClientPrices(nextSnapshot?.prices);
     PRICING_ENABLED = nextSnapshot?.pricingEnabled === true && Object.keys(PRICES).length > 0;
+    USD_TO_CNY = Number.isFinite(nextSnapshot?.usdToCny) && nextSnapshot.usdToCny > 0 ? nextSnapshot.usdToCny : null;
+    const rawBudgets = nextSnapshot?.budgets;
+    BUDGETS = {
+      monthly: Number.isFinite(rawBudgets?.monthly) && rawBudgets.monthly > 0 ? rawBudgets.monthly : 0,
+      accounts: {},
+    };
+    if (rawBudgets?.accounts && typeof rawBudgets.accounts === 'object') {
+      for (const [provider, value] of Object.entries(rawBudgets.accounts)) {
+        if (Number.isFinite(value) && value > 0) BUDGETS.accounts[provider] = value;
+      }
+    }
+    const rawAliases = nextSnapshot?.aliases;
     DATA_META = {
       generatedAt: Number.isFinite(nextSnapshot?.generatedAt) ? nextSnapshot.generatedAt : Date.now(),
       warnings: Array.isArray(nextSnapshot?.warnings) ? nextSnapshot.warnings.length : 0,
@@ -341,18 +501,26 @@ function mountTokenLens(root, options) {
       providerNames: nextSnapshot?.providerNames && typeof nextSnapshot.providerNames === 'object'
         ? nextSnapshot.providerNames
         : {},
+      aliases: {
+        accounts: rawAliases?.accounts && typeof rawAliases.accounts === 'object' ? rawAliases.accounts : {},
+        workspaces: rawAliases?.workspaces && typeof rawAliases.workspaces === 'object' ? rawAliases.workspaces : {},
+      },
     };
 
     const sourceSessions = Array.isArray(nextSnapshot?.sessions) ? nextSnapshot.sessions : [];
     const sessions = [];
     const modelMeta = new Map();
     const accountMeta = new Map();
+    const workspaceMeta = new Map();
 
     for (const source of sourceSessions) {
       if (!source || typeof source !== 'object' || !Array.isArray(source.samples)) continue;
       const sessionId = String(source.id ?? '');
       if (!sessionId) continue;
       const samples = [];
+      const origin = source.origin ?? null;
+      const sessionType = sessionTypeOf(origin);
+      const workspaceId = workspaceIdOf(source.cwd);
       for (const entry of source.samples) {
         const time = Number(entry?.t);
         const usage = normalizeSnapshotUsage(entry?.usage);
@@ -363,7 +531,7 @@ function mountTokenLens(root, options) {
         const total = totalTokensOf(usage);
         if (total <= 0) continue;
         const provider = typeof entry.provider === 'string' && entry.provider.trim() ? entry.provider.trim() : 'unknown';
-        const costs = computeSampleCosts(usage, rateFor(provider, model));
+        const costs = computeSampleCosts(usage, rateFor(provider, model, time));
         const turn = Number.isFinite(entry.turn) ? entry.turn : null;
         const step = Number.isFinite(entry.step) ? entry.step : null;
         samples.push({
@@ -377,6 +545,8 @@ function mountTokenLens(root, options) {
           model,
           usage,
           total,
+          workspace: workspaceId,
+          sessionType,
           cost: costs.cost,
           savings: costs.savings,
           breakdown: costs.breakdown,
@@ -395,6 +565,9 @@ function mountTokenLens(root, options) {
         const account = accountMeta.get(provider) ?? { id: provider, name: accountDisplayName(provider), total: 0 };
         account.total += total;
         accountMeta.set(provider, account);
+        const workspace = workspaceMeta.get(workspaceId) ?? { id: workspaceId, name: workspaceDisplayName(workspaceId), total: 0 };
+        workspace.total += total;
+        workspaceMeta.set(workspaceId, workspace);
       }
       if (samples.length === 0) continue;
       samples.sort((left, right) => left.t - right.t);
@@ -403,7 +576,12 @@ function mountTokenLens(root, options) {
         title: typeof source.title === 'string' && source.title.trim() ? source.title.trim() : '未命名会话',
         createdAt: Number.isFinite(source.createdAt) ? source.createdAt : samples[0].t,
         lastEventAt: Number.isFinite(source.lastEventAt) ? source.lastEventAt : samples[samples.length - 1].t,
-        origin: source.origin ?? null,
+        origin,
+        sessionType,
+        cwd: typeof source.cwd === 'string' && source.cwd.trim() ? source.cwd.trim() : null,
+        workspaceId,
+        parentSession: typeof source.parentSession === 'string' ? source.parentSession : null,
+        agentPreset: typeof source.agentPreset === 'string' ? source.agentPreset : null,
         samples,
       });
     }
@@ -423,44 +601,65 @@ function mountTokenLens(root, options) {
     ACCOUNTS = Array.from(accountMeta.values())
       .sort((left, right) => right.total - left.total || left.name.localeCompare(right.name))
       .map((account) => ({ id: account.id, name: account.name, total: account.total }));
+    WORKSPACES = Array.from(workspaceMeta.values()).sort(
+      (left, right) => right.total - left.total || left.name.localeCompare(right.name, 'zh-CN') || left.id.localeCompare(right.id),
+    );
 
     if (state.account !== 'all' && !ACCOUNTS.some((account) => account.id === state.account)) state.account = 'all';
     if (state.model !== 'all' && !MODEL_BY_ID[state.model]) state.model = 'all';
+    if (state.workspace !== 'all' && !WORKSPACES.some((workspace) => workspace.id === state.workspace)) state.workspace = 'all';
+    if (state.sessionType !== 'all' && !SESSION_TYPES.some((entry) => entry.id === state.sessionType)) state.sessionType = 'all';
     if (state.model !== 'all' && state.account !== 'all' && MODEL_BY_ID[state.model].provider !== state.account) {
       state.model = 'all';
     }
     if (state.modelMetric !== 'tokens' && !PRICING_ENABLED) state.modelMetric = 'tokens';
+    if (state.trendMetric !== 'tokens' && !PRICING_ENABLED) state.trendMetric = 'tokens';
   }
 
-  function sampleMatchesFilters(sample, model = state.model, account = state.account) {
+  function sampleMatchesFilters(
+    sample,
+    model = state.model,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
     if (account !== 'all' && sample.provider !== account) return false;
     if (model !== 'all' && modelKeyFor(sample.provider, sample.model) !== model) return false;
+    if (sessionType !== 'all' && sample.sessionType !== sessionType) return false;
+    if (workspace !== 'all' && sample.workspace !== workspace) return false;
     return true;
   }
 
-  function collectSamples(startIdx, endIdx, model = 'all', account = 'all') {
+  function collectSamples(startIdx, endIdx, model = 'all', account = 'all', sessionType = 'all', workspace = 'all') {
     if (startIdx > endIdx) return [];
     const output = [];
     for (const session of ALL_SESSIONS) {
       for (const sample of session.samples) {
         if (sample.dayIndex < startIdx || sample.dayIndex > endIdx) continue;
-        if (!sampleMatchesFilters(sample, model, account)) continue;
+        if (!sampleMatchesFilters(sample, model, account, sessionType, workspace)) continue;
         output.push(sample);
       }
     }
     return output;
   }
 
+  function getRangeEndIdx() {
+    return Number.isInteger(state.rangeEndIdx) && state.rangeEndIdx >= 0 && state.rangeEndIdx < DAYS.length
+      ? state.rangeEndIdx
+      : DAYS.length - 1;
+  }
+
   function getRangeStart(range = state.range) {
-    return DAYS.length - range;
+    return getRangeEndIdx() - range + 1;
   }
 
   function getCurrentDays(range = state.range) {
-    return DAYS.slice(-range);
+    return DAYS.slice(getRangeStart(range), getRangeEndIdx() + 1);
   }
 
   function getPreviousDays(range = state.range) {
-    return DAYS.slice(-range * 2, -range);
+    const start = getRangeStart(range);
+    return DAYS.slice(Math.max(0, start - range), start);
   }
 
   function isCompactViewport() {
@@ -470,22 +669,54 @@ function mountTokenLens(root, options) {
   }
 
   function getBucketSize(range = state.range) {
-    if (range === 90) return 7;
-    if (range === 30 && isCompactViewport()) return 7;
+    if (range > 62) return 7;
+    if (range >= 28 && isCompactViewport()) return 7;
     return 1;
   }
 
-  function snapshotCoversRange(range) {
-    return (DATA_META.windowDays || 0) >= range * 2;
+  function currentMonthStartIdx() {
+    const start = dateKey(new Date(TODAY.getFullYear(), TODAY.getMonth(), 1));
+    return DAYS.findIndex((day) => day.key === start);
   }
 
-  function getCurrentSamples(range = state.range, model = state.model, account = state.account) {
-    return collectSamples(getRangeStart(range), DAYS.length - 1, model, account);
+  function requiredWindowDaysForWindow(startIdx, endIdx) {
+    const length = Math.max(1, endIdx - startIdx + 1);
+    let earliest = startIdx - length;
+    if (BUDGETS.monthly > 0 || Object.keys(BUDGETS.accounts).length > 0) {
+      const monthStart = currentMonthStartIdx();
+      if (monthStart >= 0) earliest = Math.min(earliest, monthStart);
+    }
+    const raw = DAYS.length - Math.max(0, earliest) + 5;
+    return Math.min(DAYS.length, raw);
   }
 
-  function getPreviousSamples(range = state.range, model = state.model, account = state.account) {
+  function requiredWindowDays(range = state.range) {
+    return requiredWindowDaysForWindow(getRangeStart(range), getRangeEndIdx());
+  }
+
+  function snapshotCoversRange(range = state.range) {
+    return (DATA_META.windowDays || 0) >= requiredWindowDays(range);
+  }
+
+  function getCurrentSamples(
+    range = state.range,
+    model = state.model,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
+    return collectSamples(getRangeStart(range), getRangeEndIdx(), model, account, sessionType, workspace);
+  }
+
+  function getPreviousSamples(
+    range = state.range,
+    model = state.model,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
     const end = getRangeStart(range);
-    return collectSamples(end - range, end - 1, model, account);
+    return collectSamples(end - range, end - 1, model, account, sessionType, workspace);
   }
 
   function aggregate(samples) {
@@ -493,6 +724,7 @@ function mountTokenLens(root, options) {
     let cost = 0;
     let savings = 0;
     let unpricedCount = 0;
+    const costBreakdown = { uncachedInput: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
     const activeDays = new Set();
     const sessionIds = new Set();
     const turnKeys = new Set();
@@ -500,7 +732,12 @@ function mountTokenLens(root, options) {
     for (const sample of samples) {
       usage = addUsage(usage, sample.usage);
       if (sample.cost === null) unpricedCount += 1;
-      else cost += sample.cost;
+      else {
+        cost += sample.cost;
+        if (sample.breakdown) {
+          for (const key of Object.keys(costBreakdown)) costBreakdown[key] += sample.breakdown[key] || 0;
+        }
+      }
       if (sample.savings !== null) savings += sample.savings;
       activeDays.add(sample.dayIndex);
       sessionIds.add(sample.sessionId);
@@ -510,6 +747,7 @@ function mountTokenLens(root, options) {
     return {
       usage,
       cost,
+      costBreakdown,
       savings,
       unpricedCount,
       turns: turnKeys.size,
@@ -519,30 +757,56 @@ function mountTokenLens(root, options) {
     };
   }
 
-  function buildBuckets(range = state.range, model = state.model, account = state.account) {
-    const start = getRangeStart(range);
-    const bucketSize = getBucketSize(range);
-    const samples = getCurrentSamples(range, model, account);
+  function buildBucketsForWindow(
+    startIdx,
+    endIdx,
+    bucketSize,
+    model = state.model,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
+    const samples = collectSamples(startIdx, endIdx, model, account, sessionType, workspace);
     const buckets = [];
-    for (let offset = 0; offset < range; offset += bucketSize) {
-      const startIdx = start + offset;
-      const endIdx = start + Math.min(range, offset + bucketSize) - 1;
-      const bucketSamples = samples.filter((sample) => sample.dayIndex >= startIdx && sample.dayIndex <= endIdx);
+    const length = Math.max(0, endIdx - startIdx + 1);
+    for (let offset = 0; offset < length; offset += bucketSize) {
+      const bucketStart = startIdx + offset;
+      const bucketEnd = startIdx + Math.min(length, offset + bucketSize) - 1;
+      const bucketSamples = samples.filter((sample) => sample.dayIndex >= bucketStart && sample.dayIndex <= bucketEnd);
       const agg = aggregate(bucketSamples);
       buckets.push({
-        key: `b-${startIdx}-${endIdx}`,
-        startIdx,
-        endIdx,
-        startDate: DAYS[startIdx].date,
-        endDate: DAYS[endIdx].date,
+        key: `b-${bucketStart}-${bucketEnd}`,
+        startIdx: bucketStart,
+        endIdx: bucketEnd,
+        startDate: DAYS[bucketStart].date,
+        endDate: DAYS[bucketEnd].date,
         usage: agg.usage,
         cost: agg.cost,
+        costBreakdown: agg.costBreakdown,
         savings: agg.savings,
         total: totalTokensOf(agg.usage),
         unpricedCount: agg.unpricedCount,
       });
     }
     return buckets;
+  }
+
+  function buildBuckets(
+    range = state.range,
+    model = state.model,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
+    return buildBucketsForWindow(
+      getRangeStart(range),
+      getRangeEndIdx(),
+      getBucketSize(range),
+      model,
+      account,
+      sessionType,
+      workspace,
+    );
   }
 
   function getDailyTotals(samples) {
@@ -573,7 +837,7 @@ function mountTokenLens(root, options) {
 
   function getModelStats() {
     const start = getRangeStart();
-    const allSamples = collectSamples(start, DAYS.length - 1, 'all', state.account);
+    const allSamples = collectSamples(start, getRangeEndIdx(), 'all', state.account, state.sessionType, state.workspace);
     const grand = aggregate(allSamples);
     const grandTotal = totalTokensOf(grand.usage);
     const grandCost = grand.cost;
@@ -605,7 +869,7 @@ function mountTokenLens(root, options) {
 
   function getAccountStats() {
     const start = getRangeStart();
-    const allSamples = collectSamples(start, DAYS.length - 1, 'all', 'all');
+    const allSamples = collectSamples(start, getRangeEndIdx(), state.model, 'all', state.sessionType, state.workspace);
     const grand = aggregate(allSamples);
     const grandTotal = totalTokensOf(grand.usage);
     const grandCost = grand.cost;
@@ -626,6 +890,116 @@ function mountTokenLens(root, options) {
       });
     }
     return stats.sort((left, right) => right.total - left.total || left.name.localeCompare(right.name));
+  }
+
+  function getWorkspaceStats() {
+    const start = getRangeStart();
+    const allSamples = collectSamples(start, getRangeEndIdx(), state.model, state.account, state.sessionType, 'all');
+    const grand = aggregate(allSamples);
+    const grandTotal = totalTokensOf(grand.usage);
+    const grandCost = grand.cost;
+    const stats = [];
+    for (const workspace of WORKSPACES) {
+      const samples = allSamples.filter((sample) => sample.workspace === workspace.id);
+      const agg = aggregate(samples);
+      const total = totalTokensOf(agg.usage);
+      if (total <= 0) continue;
+      stats.push({
+        id: workspace.id,
+        name: workspaceDisplayName(workspace.id),
+        total,
+        sessions: agg.sessionCount,
+        share: grandTotal > 0 ? total / grandTotal : 0,
+        cost: agg.cost,
+        costShare: grandCost > 0 ? agg.cost / grandCost : 0,
+        unpricedCount: agg.unpricedCount,
+        priced: agg.unpricedCount < agg.sampleCount,
+      });
+    }
+    return stats.sort((left, right) => right.total - left.total || left.name.localeCompare(right.name, 'zh-CN'));
+  }
+
+  function getSessionTypeStats() {
+    const start = getRangeStart();
+    const allSamples = collectSamples(start, getRangeEndIdx(), state.model, state.account, 'all', state.workspace);
+    const grand = aggregate(allSamples);
+    const grandTotal = totalTokensOf(grand.usage);
+    const grandCost = grand.cost;
+    return ['main', 'subagent', 'branch'].map((type) => {
+      const samples = allSamples.filter((sample) => sample.sessionType === type);
+      const agg = aggregate(samples);
+      const total = totalTokensOf(agg.usage);
+      return {
+        id: type,
+        label: sessionTypeLabel(type),
+        total,
+        sessions: agg.sessionCount,
+        share: grandTotal > 0 ? total / grandTotal : 0,
+        cost: agg.cost,
+        costShare: grandCost > 0 ? agg.cost / grandCost : 0,
+        priced: agg.unpricedCount < agg.sampleCount,
+        unpricedCount: agg.unpricedCount,
+        sampleCount: agg.sampleCount,
+      };
+    });
+  }
+
+  function getBudgetState() {
+    const monthlyBudget = BUDGETS.monthly;
+    const accountBudgets = BUDGETS.accounts || {};
+    if (!(monthlyBudget > 0) && Object.keys(accountBudgets).length === 0) return null;
+
+    const startIdx = currentMonthStartIdx();
+    if (startIdx < 0) return { unavailable: true };
+    const monthSamples = collectSamples(startIdx, DAYS.length - 1, 'all', 'all', 'all', 'all');
+    const monthAgg = aggregate(monthSamples);
+    const daysInMonth = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0).getDate();
+    const elapsedDays = Math.min(TODAY.getDate(), daysInMonth);
+    const monthCostComplete = PRICING_ENABLED && monthAgg.unpricedCount === 0;
+    const monthCost = monthAgg.cost || 0;
+    const average = elapsedDays > 0 ? monthCost / elapsedDays : 0;
+    const rows = [];
+    if (monthlyBudget > 0) {
+      rows.push({
+        id: 'total',
+        label: '本月总额',
+        budget: monthlyBudget,
+        spent: monthCost,
+        percent: monthlyBudget > 0 ? monthCost / monthlyBudget : 0,
+        costComplete: monthCostComplete,
+        forecast: monthCostComplete ? average * daysInMonth : null,
+        unpricedCount: monthAgg.unpricedCount,
+      });
+    }
+    for (const [provider, budget] of Object.entries(accountBudgets)) {
+      if (!(budget > 0)) continue;
+      const samples = monthSamples.filter((sample) => sample.provider === provider);
+      const agg = aggregate(samples);
+      const complete = PRICING_ENABLED && agg.unpricedCount === 0;
+      rows.push({
+        id: `account:${provider}`,
+        label: accountDisplayName(provider),
+        budget,
+        spent: agg.cost || 0,
+        percent: agg.cost / budget,
+        costComplete: complete,
+        forecast: complete ? (agg.cost / Math.max(elapsedDays, 1)) * daysInMonth : null,
+        unpricedCount: agg.unpricedCount,
+      });
+    }
+    return {
+      monthLabel: `${TODAY.getFullYear()} 年 ${TODAY.getMonth() + 1} 月`,
+      daysInMonth,
+      elapsedDays,
+      rows,
+      costComplete: monthCostComplete,
+    };
+  }
+
+  function budgetStatus(percent) {
+    if (percent >= 1) return 'over';
+    if (percent >= 0.8) return 'warn';
+    return 'ok';
   }
 
   function buildSessionView(session, samples, model) {
@@ -699,6 +1073,13 @@ function mountTokenLens(root, options) {
       createdAt: session.createdAt,
       lastEventAt: session.lastEventAt,
       origin: session.origin,
+      sessionType: session.sessionType,
+      sessionTypeLabel: sessionTypeLabel(session.sessionType),
+      workspaceId: session.workspaceId,
+      workspaceName: workspaceDisplayName(session.workspaceId),
+      cwd: session.cwd,
+      parentSession: session.parentSession,
+      agentPreset: session.agentPreset,
       model: primaryModel,
       modelName: modelLabel,
       modelIds,
@@ -725,12 +1106,20 @@ function mountTokenLens(root, options) {
     };
   }
 
-  function getSessionViews(startIdx, endIdx, model = state.model, bucket = null, account = state.account) {
+  function getSessionViews(
+    startIdx,
+    endIdx,
+    model = state.model,
+    bucket = null,
+    account = state.account,
+    sessionType = state.sessionType,
+    workspace = state.workspace,
+  ) {
     const views = [];
     for (const session of ALL_SESSIONS) {
       const samples = session.samples.filter((sample) =>
         sample.dayIndex >= startIdx && sample.dayIndex <= endIdx &&
-        sampleMatchesFilters(sample, model, account) &&
+        sampleMatchesFilters(sample, model, account, sessionType, workspace) &&
         (!bucket || (sample.dayIndex >= bucket.startIdx && sample.dayIndex <= bucket.endIdx)),
       );
       if (!samples.length) continue;
@@ -741,7 +1130,7 @@ function mountTokenLens(root, options) {
   }
 
   function getCurrentSessionViews(bucket = null) {
-    return getSessionViews(getRangeStart(), DAYS.length - 1, state.model, bucket, state.account);
+    return getSessionViews(getRangeStart(), getRangeEndIdx(), state.model, bucket, state.account, state.sessionType, state.workspace);
   }
 
   function makeChange(current, previous, options = {}) {
@@ -846,7 +1235,7 @@ function mountTokenLens(root, options) {
   }
 
   function renderToolbar() {
-    setPressed('#rangeGroup [data-range]', (button) => Number(button.dataset.range) === state.range);
+    setPressed('#rangeGroup [data-range]', (button) => state.rangeMode === 'preset' && Number(button.dataset.range) === state.range);
     const currentDays = getCurrentDays();
     const dateRange = $('#dateRange');
     if (dateRange) {
@@ -880,6 +1269,21 @@ function mountTokenLens(root, options) {
       if (state.model !== 'all' && !visibleModels.some((model) => model.id === state.model)) state.model = 'all';
       select.value = state.model;
     }
+    const workspaceSelect = $('#workspaceSelect');
+    if (workspaceSelect) {
+      workspaceSelect.innerHTML = [
+        '<option value="all">全部工作区</option>',
+        ...WORKSPACES.map((workspace) => `<option value="${escapeHtml(workspace.id)}">${escapeHtml(workspaceDisplayName(workspace.id))}</option>`),
+      ].join('');
+      workspaceSelect.value = state.workspace;
+    }
+    const sessionTypeSelect = $('#sessionTypeSelect');
+    if (sessionTypeSelect) {
+      sessionTypeSelect.innerHTML = SESSION_TYPES
+        .map((entry) => `<option value="${entry.id}">${entry.label}</option>`)
+        .join('');
+      sessionTypeSelect.value = state.sessionType;
+    }
   }
 
   function renderHero() {
@@ -895,7 +1299,7 @@ function mountTokenLens(root, options) {
     const sparkValues = sparkBuckets.map((bucket) => bucket.total);
     const spark = sparkGeometry(sparkValues, 540, 96);
     const sparkWeekly = getBucketSize() > 1;
-    const sparkBaseLabel = `消耗节奏折线图：最近 ${state.range} 天，${sparkWeekly ? '按周' : '按日'}，共 ${sparkBuckets.length} 个数据点。悬停或使用左右方向键查看每个时间点的 Token 用量。`;
+    const sparkBaseLabel = `消耗节奏折线图：${rangePhrase()}，${sparkWeekly ? '按周' : '按日'}，共 ${sparkBuckets.length} 个数据点。悬停或使用左右方向键查看每个时间点的 Token 用量。`;
     const peak = getPeakDay(samples);
     const currentDays = getCurrentDays();
     const previousDays = getPreviousDays();
@@ -914,7 +1318,7 @@ function mountTokenLens(root, options) {
             <span class="hero-number">${formatInteger(total)}</span><span class="hero-unit">tokens</span>
           </div>
           <div class="hero-sub">
-            <span class="hero-period">总 Token · 最近 ${state.range} 天（含今天）</span>
+            <span class="hero-period">总 Token · ${rangeTitle()}</span>
             <span class="hero-sep" aria-hidden="true">/</span>
             <span>${escapeHtml(filterScopeLabel())}</span>
             <span class="hero-compare" title="对比区间：${escapeHtml(fmtFullDate(previousStart))} 至 ${escapeHtml(fmtFullDate(previousEnd))}">较前 ${state.range} 天（${compareLabel}）</span>
@@ -1151,18 +1555,70 @@ function mountTokenLens(root, options) {
      Trend chart
      ======================================================================== */
 
+  function chartMetricName() {
+    return state.trendMetric === 'cost' ? '费用' : 'Token';
+  }
+
+  function trendChartName() {
+    return state.trendMetric === 'cost' ? '费用趋势' : 'Token 用量趋势';
+  }
+
+  function formatChartValue(value, metric = state.trendMetric) {
+    return metric === 'cost' ? formatMoney(value) : formatInteger(value);
+  }
+
   function getChartContext() {
     const buckets = buildBuckets();
     const visible = SERIES.filter((series) => !state.hiddenSeries.has(series.key));
     const shown = visible.length ? visible : SERIES;
-    let running = zeroUsage();
-    const displayUsages = buckets.map((bucket) => {
-      running = addUsage(running, bucket.usage);
-      return state.trendMode === 'cumulative' ? { ...running } : bucket.usage;
+    const useCost = state.trendMetric === 'cost' && PRICING_ENABLED;
+    let runningUsage = zeroUsage();
+    const runningCost = { uncachedInput: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
+    const displayValues = buckets.map((bucket) => {
+      runningUsage = addUsage(runningUsage, bucket.usage);
+      for (const key of Object.keys(runningCost)) runningCost[key] += bucket.costBreakdown?.[key] || 0;
+      const cumulative = state.trendMode === 'cumulative';
+      const values = {};
+      for (const series of SERIES) {
+        if (useCost) {
+          values[series.key] = cumulative ? runningCost[series.key] : (bucket.costBreakdown?.[series.key] || 0);
+        } else {
+          values[series.key] = cumulative ? runningUsage[series.field] : (bucket.usage[series.field] || 0);
+        }
+      }
+      return values;
     });
-    const totals = displayUsages.map((usage) =>
-      shown.reduce((sum, series) => sum + (usage[series.field] || 0), 0),
+    const totals = displayValues.map((values) =>
+      shown.reduce((sum, series) => sum + (values[series.key] || 0), 0),
     );
+    let compareTotals = null;
+    if (state.comparePrevious) {
+      const rangeStart = getRangeStart();
+      const previousStart = rangeStart - state.range;
+      if (previousStart >= 0) {
+        const previousBuckets = buildBucketsForWindow(
+          previousStart,
+          rangeStart - 1,
+          getBucketSize(),
+          state.model,
+          state.account,
+          state.sessionType,
+          state.workspace,
+        );
+        let runningPreviousUsage = zeroUsage();
+        const runningPreviousCost = { uncachedInput: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
+        compareTotals = previousBuckets.map((bucket) => {
+          runningPreviousUsage = addUsage(runningPreviousUsage, bucket.usage);
+          for (const key of Object.keys(runningPreviousCost)) runningPreviousCost[key] += bucket.costBreakdown?.[key] || 0;
+          if (useCost) {
+            const values = state.trendMode === 'cumulative' ? runningPreviousCost : bucket.costBreakdown;
+            return shown.reduce((sum, series) => sum + (values?.[series.key] || 0), 0);
+          }
+          const values = state.trendMode === 'cumulative' ? runningPreviousUsage : bucket.usage;
+          return shown.reduce((sum, series) => sum + (values[series.field] || 0), 0);
+        });
+      }
+    }
     const maxVal = Math.max(...totals, 0);
     const selectedIndex = buckets.findIndex((bucket) => bucket.key === state.selectedBucket);
     const weekly = getBucketSize() > 1;
@@ -1170,12 +1626,14 @@ function mountTokenLens(root, options) {
     return {
       buckets,
       visible: shown,
-      displayUsages,
+      displayValues,
       totals,
+      compareTotals,
       maxVal,
-      niceMax: niceCeil(maxVal),
+      niceMax: niceCeil(Math.max(maxVal, ...(compareTotals || []), 0)),
       selectedIndex,
       weekly,
+      metric: useCost ? 'cost' : 'tokens',
     };
   }
 
@@ -1201,12 +1659,13 @@ function mountTokenLens(root, options) {
       const average = ctx.totals.reduce((sum, value) => sum + value, 0) / Math.max(ctx.totals.length, 1);
       const peakIndex = ctx.totals.reduce((best, value, index) => (value > ctx.totals[best] ? index : best), 0);
       const peakBucket = ctx.buckets[peakIndex];
-      parts.push(`${ctx.weekly ? '周均' : '日均'} <strong>${formatInteger(average)}</strong>`);
-      parts.push(`峰值 <strong>${formatInteger(ctx.maxVal)}</strong> · ${escapeHtml(peakBucket ? (ctx.weekly ? fmtMonthDay(peakBucket.startDate) : fmtMonthDay(peakBucket.startDate)) : '—')}`);
+      parts.push(`${ctx.weekly ? '周均' : '日均'} <strong>${formatChartValue(average, ctx.metric)}</strong>`);
+      parts.push(`峰值 <strong>${formatChartValue(ctx.maxVal, ctx.metric)}</strong> · ${escapeHtml(peakBucket ? fmtMonthDay(peakBucket.startDate) : '—')}`);
     } else {
-      parts.push(`区间累计 <strong>${formatInteger(ctx.totals[ctx.totals.length - 1] || 0)}</strong>`);
+      parts.push(`区间累计 <strong>${formatChartValue(ctx.totals[ctx.totals.length - 1] || 0, ctx.metric)}</strong>`);
       parts.push(`覆盖 <strong>${ctx.buckets.length}</strong> 个${ctx.weekly ? '周' : '日'}`);
     }
+    if (ctx.compareTotals) parts.push('<span class="meta-chip">虚线 · 上期</span>');
     parts.push(`<span class="meta-chip">${ctx.weekly ? '按周汇总' : '按日汇总'}</span>`);
     if (ctx.visible.length < SERIES.length) {
       parts.push(`<span class="meta-chip">仅显示 ${ctx.visible.length} 类</span>`);
@@ -1221,12 +1680,12 @@ function mountTokenLens(root, options) {
   function chartDataTableHtml(ctx) {
     const columns = ctx.visible.map((series) => `<th scope="col">${series.label}</th>`).join('');
     const rows = ctx.buckets.map((bucket, index) => {
-      const usage = ctx.displayUsages[index];
+      const values = ctx.displayValues[index];
       return `
         <tr>
           <td>${escapeHtml(bucketFullLabel(bucket, ctx.weekly))}</td>
-          ${ctx.visible.map((series) => `<td>${formatInteger(usage[series.field] || 0)}</td>`).join('')}
-          <td>${formatInteger(ctx.totals[index] || 0)}</td>
+          ${ctx.visible.map((series) => `<td>${formatChartValue(values[series.key] || 0, ctx.metric)}</td>`).join('')}
+          <td>${formatChartValue(ctx.totals[index] || 0, ctx.metric)}</td>
         </tr>
       `;
     }).join('');
@@ -1236,7 +1695,7 @@ function mountTokenLens(root, options) {
         <summary>查看图表数据</summary>
         <div class="data-table-wrap">
           <table class="data-table">
-            <caption class="sr-only">Token 用量趋势图数据，最近 ${state.range} 天，${valueLabel}</caption>
+            <caption class="sr-only">${trendChartName()}数据，${rangePhrase()}，${valueLabel}</caption>
             <thead><tr><th scope="col">${ctx.weekly ? '周期' : '日期'}</th>${columns}<th scope="col">合计</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
@@ -1252,13 +1711,18 @@ function mountTokenLens(root, options) {
       <header class="panel-head">
         <div class="panel-title-block">
           <span class="eyebrow">USAGE TREND</span>
-          <h2 id="trendTitle">Token 用量趋势</h2>
+          <h2 id="trendTitle">${trendChartName()}</h2>
         </div>
         <div class="trend-head-controls">
+          <div class="segmented small" role="group" aria-label="趋势图指标">
+            <button type="button" data-trend-metric="tokens" aria-pressed="${ctx.metric === 'tokens'}">Token</button>
+            <button type="button" data-trend-metric="cost" aria-pressed="${ctx.metric === 'cost'}" ${PRICING_ENABLED ? '' : 'disabled title="配置模型单价后可用"'}>费用</button>
+          </div>
           <div class="segmented small" role="group" aria-label="趋势图模式">
             <button type="button" data-trend-mode="daily" aria-pressed="${state.trendMode === 'daily'}">${ctx.weekly ? '按周' : '按日'}</button>
             <button type="button" data-trend-mode="cumulative" aria-pressed="${state.trendMode === 'cumulative'}">累计</button>
           </div>
+          <button type="button" class="compare-toggle ${state.comparePrevious ? 'is-active' : ''}" data-action="toggle-compare" aria-pressed="${state.comparePrevious}" title="叠加显示前一个等长周期的${chartMetricName()}">对比上期</button>
         </div>
       </header>
       <div class="trend-meta" id="trendMeta">${trendMetaHtml(ctx)}</div>
@@ -1267,7 +1731,7 @@ function mountTokenLens(root, options) {
         <div id="chartTooltip" class="chart-tooltip" hidden></div>
         <span id="chartLive" class="sr-only" aria-live="polite"></span>
       </div>
-      <div class="chart-legend" role="group" aria-label="趋势图显示的 Token 类型，仅影响本图">
+      <div class="chart-legend" role="group" aria-label="趋势图显示的${chartMetricName()}类型，仅影响本图">
         ${SERIES.map((series) => `
           <button type="button" class="legend-btn" data-series-toggle="${series.key}" aria-pressed="${!state.hiddenSeries.has(series.key)}" title="在趋势图中显示或隐藏 ${series.label}">
             <span class="legend-dot" style="--dot-color: var(${series.varName})" aria-hidden="true"></span>
@@ -1284,7 +1748,7 @@ function mountTokenLens(root, options) {
   function buildTrendSvg(ctx, layout) {
     const { W, H, left, right, top, bottom, plotW, plotH, slot, barW } = layout;
     const count = ctx.buckets.length;
-    const baseLabel = `Token 用量趋势图，最近 ${state.range} 天，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图。使用左右方向键切换数据点，Enter 筛选对应${ctx.weekly ? '周' : '日'}的会话，Escape 清除。`;
+    const baseLabel = `${trendChartName()}，${rangePhrase()}，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图。使用左右方向键切换数据点，Enter 筛选对应${ctx.weekly ? '周' : '日'}的会话，Escape 清除。`;
 
     const ticks = [0, 0.25, 0.5, 0.75, 1];
     const grid = ticks.map((fraction) => {
@@ -1292,7 +1756,7 @@ function mountTokenLens(root, options) {
       const isBase = fraction === 0;
       return `
         ${isBase ? `<line class="axis-base" x1="${left}" x2="${W - right}" y1="${y}" y2="${y}"></line>` : `<line class="grid-line" x1="${left}" x2="${W - right}" y1="${y}" y2="${y}"></line>`}
-        <text class="axis-label" x="${left - 8}" y="${y + 3.5}" text-anchor="end">${formatInteger(ctx.niceMax * fraction)}</text>
+        <text class="axis-label" x="${left - 8}" y="${y + 3.5}" text-anchor="end">${formatChartValue(ctx.niceMax * fraction, ctx.metric)}</text>
       `;
     }).join('');
 
@@ -1317,10 +1781,10 @@ function mountTokenLens(root, options) {
     }).join('');
 
     const bars = ctx.buckets.map((bucket, index) => {
-      const usage = ctx.displayUsages[index];
+      const values = ctx.displayValues[index];
       const segments = [];
       for (const series of ctx.visible) {
-        const value = usage[series.field] || 0;
+        const value = values[series.key] || 0;
         const height = (value / ctx.niceMax) * plotH;
         if (height > 0) segments.push({ series, height, value });
       }
@@ -1346,18 +1810,28 @@ function mountTokenLens(root, options) {
       return `<g class="bar-group" data-index="${index}" style="--i:${index}">${shapes}</g>`;
     }).join('');
 
+    const compareLine = ctx.compareTotals && ctx.compareTotals.length
+      ? `<polyline class="compare-line" fill="none" points="${ctx.buckets.map((bucket, index) => {
+          const value = ctx.compareTotals[index] || 0;
+          const x = left + slot * (index + 0.5);
+          const y = top + plotH - (value / ctx.niceMax) * plotH;
+          return `${x.toFixed(2)},${y.toFixed(2)}`;
+        }).join(' ')}"></polyline>`
+      : '';
+
     const hitAreas = ctx.buckets.map((bucket, index) => `
       <rect class="hit-area" data-index="${index}" x="${(left + slot * index).toFixed(2)}" y="${top}" width="${slot.toFixed(2)}" height="${plotH}" fill="transparent"></rect>
     `).join('');
 
     return `
       <svg id="trendChart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" tabindex="0" aria-describedby="trendHelp" aria-label="${escapeHtml(baseLabel)}">
-        <title>Token 用量趋势</title>
-        <desc>${escapeHtml(`最近 ${state.range} 天，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图，共 ${count} 个数据点。`)}</desc>
+        <title>${trendChartName()}</title>
+        <desc>${escapeHtml(`${rangePhrase()}，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图，共 ${count} 个数据点。`)}</desc>
         <g aria-hidden="true">
           ${grid}
           <rect class="focus-col" x="0" y="${top}" width="0" height="${plotH}" rx="10"></rect>
           ${bars}
+          ${compareLine}
           ${xLabels}
         </g>
         ${hitAreas}
@@ -1372,7 +1846,7 @@ function mountTokenLens(root, options) {
 
     const W = Math.max(240, Math.floor(wrap.clientWidth || 640));
     const ctx = getChartContext();
-    const axisMaxLabel = formatInteger(ctx.niceMax);
+    const axisMaxLabel = formatChartValue(ctx.niceMax, ctx.metric);
     const H = W < 520 ? 224 : 264;
     const left = Math.min(
       Math.max(W < 360 ? 48 : 56, Math.ceil(axisMaxLabel.length * 6.1) + 16),
@@ -1462,27 +1936,31 @@ function mountTokenLens(root, options) {
     if (!hasActive) {
       tip.hidden = true;
       tip.classList.remove('is-pinned');
-      svg.setAttribute('aria-label', `Token 用量趋势图，最近 ${state.range} 天，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图。使用左右方向键切换数据点，Enter 筛选对应${ctx.weekly ? '周' : '日'}的会话，Escape 清除。`);
+      svg.setAttribute('aria-label', `${trendChartName()}，${rangePhrase()}，${ctx.weekly ? '按周' : '按日'}${state.trendMode === 'cumulative' ? '累计' : '堆叠'}柱状图。使用左右方向键切换数据点，Enter 筛选对应${ctx.weekly ? '周' : '日'}的会话，Escape 清除。`);
       return;
     }
 
     const bucket = ctx.buckets[activeIndex];
-    const usage = ctx.displayUsages[activeIndex];
+    const values = ctx.displayValues[activeIndex];
     const total = ctx.totals[activeIndex] || 0;
     const isPinned = state.selectedBucket === bucket.key;
-    const localTotal = ctx.visible.reduce((sum, series) => sum + (usage[series.field] || 0), 0);
+    const localTotal = ctx.visible.reduce((sum, series) => sum + (values[series.key] || 0), 0);
     const rows = ctx.visible.map((series) => {
-      const value = usage[series.field] || 0;
+      const value = values[series.key] || 0;
       const percent = localTotal > 0 ? value / localTotal : 0;
       return `
         <div class="tip-row">
           <span class="swatch" style="--swatch: var(${series.varName})"></span>
           <span>${series.label}</span>
-          <strong>${formatInteger(value)}</strong>
+          <strong>${formatChartValue(value, ctx.metric)}</strong>
           <span class="tip-pct">${formatPercent(percent, 0)}</span>
         </div>
       `;
     }).join('');
+    const compareValue = ctx.compareTotals?.[activeIndex];
+    const compareMarkup = compareValue !== undefined
+      ? `<div class="tip-compare"><span>上期合计</span><strong>${formatChartValue(compareValue, ctx.metric)}</strong></div>`
+      : '';
 
     let deltaMarkup = '';
     if (state.trendMode === 'daily' && activeIndex > 0) {
@@ -1498,10 +1976,11 @@ function mountTokenLens(root, options) {
     tip.innerHTML = `
       <div class="tip-date">${escapeHtml(bucketFullLabel(bucket, ctx.weekly))}<span>${ctx.weekly ? 'WEEK' : 'DAY'}</span></div>
       <div class="tip-total">
-        <strong>${formatInteger(total)}</strong><span class="tip-unit">tokens</span>
+        <strong>${formatChartValue(total, ctx.metric)}</strong><span class="tip-unit">${ctx.metric === 'cost' ? 'CNY' : 'tokens'}</span>
         ${deltaMarkup}
       </div>
       <div class="tip-list">${rows}</div>
+      ${compareMarkup}
       <div class="tip-foot">${isPinned ? '已筛选下方会话表 · 再次点击取消' : `点击柱体筛选下方会话表${ctx.weekly ? '（本周）' : '（当日）'}`}</div>
     `;
 
@@ -1513,10 +1992,10 @@ function mountTokenLens(root, options) {
     tip.style.left = `${Math.round(left)}px`;
     tip.style.top = `${Math.max(6, Math.round(chartGeometry.top * scale))}px`;
 
-    svg.setAttribute('aria-label', `Token 用量趋势图，当前 ${bucketFullLabel(bucket, ctx.weekly)}，${state.trendMode === 'cumulative' ? '累计' : '合计'} ${formatInteger(total)} tokens。${ctx.visible.map((series) => `${series.label} ${formatInteger(usage[series.field] || 0)}`).join('，')}。按 Enter ${isPinned ? '取消筛选' : '筛选该会话范围'}。`);
+    svg.setAttribute('aria-label', `${trendChartName()}，当前 ${bucketFullLabel(bucket, ctx.weekly)}，${state.trendMode === 'cumulative' ? '累计' : '合计'} ${formatChartValue(total, ctx.metric)}${ctx.metric === 'cost' ? '' : ' tokens'}。${ctx.visible.map((series) => `${series.label} ${formatChartValue(values[series.key] || 0, ctx.metric)}`).join('，')}。按 Enter ${isPinned ? '取消筛选' : '筛选该会话范围'}。`);
 
     if (state.announceChart && live) {
-      live.textContent = `${bucketFullLabel(bucket, ctx.weekly)}，合计 ${formatInteger(total)} tokens`;
+      live.textContent = `${bucketFullLabel(bucket, ctx.weekly)}，合计 ${formatChartValue(total, ctx.metric)}`;
       state.announceChart = false;
     }
   }
@@ -1670,7 +2149,7 @@ function mountTokenLens(root, options) {
           <span class="eyebrow">COMPOSITION</span>
           <h2 id="mixTitle">用量构成</h2>
         </div>
-        <span class="mix-head-chip">${state.range} 天</span>
+        <span class="mix-head-chip">${rangeShortLabel()}</span>
       </header>
       <div class="mix-content">
         <div class="donut-zone">
@@ -1800,13 +2279,18 @@ function mountTokenLens(root, options) {
         ? ((b.priced ? b.cost : 0) - (a.priced ? a.cost : 0)) || (b.total - a.total)
         : b.total - a.total,
     );
+    const hasScope = state.model !== 'all' || state.account !== 'all' || state.workspace !== 'all' || state.sessionType !== 'all';
     const footNote = metric === 'cost'
       ? '按已配置单价估算；— 表示未定价'
-      : state.model !== 'all'
+      : hasScope
         ? `已聚焦 ${escapeHtml(filterScopeLabel())}`
-        : state.account !== 'all'
-          ? `已聚焦账号 ${escapeHtml(accountDisplayName(state.account))}`
-          : '点击模型或账号，聚焦全页数据';
+        : '点击模型或账号，聚焦全页数据';
+    const unpricedNames = Array.from(new Set(
+      getCurrentSamples().filter((sample) => sample.cost === null).map((sample) => sample.model),
+    )).sort((left, right) => left.localeCompare(right));
+    const pricingWarning = unpricedNames.length
+      ? `<div class="pricing-warning"><span>${PRICING_ENABLED ? '未定价模型' : '尚未配置模型单价'}：${unpricedNames.map((name) => escapeHtml(name)).join('、')}${PRICING_ENABLED ? '。费用估算不完整。' : '。'}</span><button type="button" class="btn secondary" data-action="open-settings">配置单价</button></div>`
+      : '';
     const accountPills = accountStats.map((account) => {
       const active = state.account === account.id;
       const value = metric === 'cost'
@@ -1828,7 +2312,7 @@ function mountTokenLens(root, options) {
           <h2 id="modelTitle">模型与账号</h2>
         </div>
         <div class="model-head-controls">
-          <span class="model-scope-tag">${state.range} 天 · 按账号与模型</span>
+          <span class="model-scope-tag">${rangeShortLabel()} · 按账号与模型</span>
           <div class="segmented small" role="group" aria-label="模型面板显示指标">
             <button type="button" data-model-metric="tokens" aria-pressed="${metric === 'tokens'}">Token</button>
             <button type="button" data-model-metric="cost" aria-pressed="${metric === 'cost'}" ${PRICING_ENABLED ? '' : 'disabled title="在插件配置中填写 prices 后可用"'}>费用</button>
@@ -1874,6 +2358,7 @@ function mountTokenLens(root, options) {
         <span>${footNote}</span>
         ${state.model === 'all' ? '' : '<button type="button" class="model-reset" data-action="clear-model">查看全部模型 <span aria-hidden="true">×</span></button>'}
       </div>
+      ${pricingWarning}
     `;
   }
 
@@ -1964,6 +2449,263 @@ function mountTokenLens(root, options) {
   }
 
   /* ========================================================================
+     Workspace and session-origin split
+     ======================================================================== */
+
+  function topSessionsForWorkspace(workspaceId) {
+    return getSessionViews(
+      getRangeStart(),
+      getRangeEndIdx(),
+      state.model,
+      null,
+      state.account,
+      state.sessionType,
+      workspaceId,
+    ).sort((left, right) => right.total - left.total).slice(0, 5);
+  }
+
+  function renderWorkspacePanel() {
+    const root = $('#workspacePanel');
+    if (!root) return;
+    const stats = getWorkspaceStats();
+    const typeStats = getSessionTypeStats();
+    const typeTotal = typeStats.reduce((sum, entry) => sum + entry.total, 0);
+    const typePills = typeStats.map((entry) => `
+      <button type="button" class="account-pill ${state.sessionType === entry.id ? 'is-active' : ''}" data-session-type-filter="${entry.id}" aria-pressed="${state.sessionType === entry.id}" title="${entry.sessions} 个会话，${formatInteger(entry.total)} tokens，占 ${formatPercent(entry.share)}${PRICING_ENABLED ? `；估算费用 ${formatMoney(entry.cost)}（${formatPercent(entry.costShare)}）` : ''}">
+        <span>${entry.label}</span>
+        <span class="account-pill-value">${formatPercent(entry.share)}</span>
+      </button>
+    `).join('');
+    const rows = stats.map((workspace, index) => {
+      const active = state.workspace === workspace.id;
+      const expanded = state.expandedWorkspace === workspace.id;
+      const topSessions = expanded ? topSessionsForWorkspace(workspace.id) : [];
+      const topMarkup = expanded
+        ? `<div class="workspace-top-list">
+            ${topSessions.length ? topSessions.map((session) => `
+              <button type="button" class="top-session workspace-top-session" data-session-open="${session.id}" aria-label="查看会话：${escapeHtml(session.title)}，总量 ${formatInteger(session.total)} tokens">
+                <span class="top-session-title">${escapeHtml(session.title)}</span>
+                <span class="top-session-value">${formatInteger(session.total)}</span>
+              </button>
+            `).join('') : '<p class="empty-text">当前筛选下该工作区暂无会话。</p>'}
+          </div>`
+        : '';
+      return `
+        <div class="workspace-item ${active ? 'is-active' : ''}">
+          <div class="workspace-row">
+            <button type="button" class="workspace-main" data-workspace-filter="${escapeHtml(workspace.id)}" aria-pressed="${active}" title="${escapeHtml(state.workspace === workspace.id ? '取消只看此工作区' : `只看 ${workspace.name}`)}">
+              <span class="model-rank">${String(index + 1).padStart(2, '0')}</span>
+              <span class="workspace-body">
+                <span class="workspace-name">${escapeHtml(workspace.name)}</span>
+                <span class="workspace-meta">${workspace.sessions} 个会话 · 占 ${formatPercent(workspace.share)} · ${workspace.priced ? formatMoney(workspace.cost) : '—'}</span>
+                <span class="model-track"><span class="model-fill" style="width:${(stats[0].total > 0 ? (workspace.total / stats[0].total) * 100 : 0).toFixed(1)}%"></span></span>
+              </span>
+              <span class="workspace-value">${formatInteger(workspace.total)}</span>
+            </button>
+            <button type="button" class="workspace-expand" data-workspace-expand="${escapeHtml(workspace.id)}" aria-expanded="${expanded}" aria-label="${expanded ? '收起' : '展开'} ${escapeHtml(workspace.name)} 的 Top 会话">${expanded ? '收起' : 'Top 会话'}</button>
+          </div>
+          ${topMarkup}
+        </div>
+      `;
+    }).join('');
+
+    root.innerHTML = `
+      <header class="panel-head">
+        <div class="panel-title-block">
+          <span class="eyebrow">BY WORKSPACE &amp; SESSION ORIGIN</span>
+          <h2 id="workspaceTitle">工作区与会话来源</h2>
+        </div>
+        <span class="model-scope-tag">${rangeShortLabel()} · 按工作区</span>
+      </header>
+      <div class="account-filter session-type-filter" role="group" aria-label="按会话来源筛选全页数据">
+        <span class="account-filter-label">来源</span>
+        <button type="button" class="account-pill ${state.sessionType === 'all' ? 'is-active' : ''}" data-session-type-filter="all" aria-pressed="${state.sessionType === 'all'}" title="显示全部会话来源">
+          <span>全部会话</span><span class="account-pill-value">${formatPercent(typeTotal > 0 ? 1 : 0)}</span>
+        </button>
+        ${typePills}
+      </div>
+      <div class="workspace-list" role="group" aria-label="工作区用量排行">
+        ${rows || '<p class="empty-text">当前筛选下暂无工作区用量。</p>'}
+      </div>
+      <div class="model-foot">
+        <span>工作区来自会话记录的工作目录；会话来源以 DSH 记录的 origin 分类。</span>
+        ${state.workspace === 'all' ? '' : '<button type="button" class="model-reset" data-action="clear-workspace">查看全部工作区 <span aria-hidden="true">×</span></button>'}
+      </div>
+    `;
+  }
+
+  /* ========================================================================
+     Monthly budget strip
+     ======================================================================== */
+
+  function renderBudgetPanel() {
+    const root = $('#budgetPanel');
+    const alert = $('#budgetAlert');
+    if (!root) return;
+    const budgetState = getBudgetState();
+    if (!budgetState) {
+      root.innerHTML = `
+        <div class="budget-empty">
+          <div>
+            <span class="eyebrow">MONTHLY BUDGET</span>
+            <strong>本月预算</strong>
+            <span>尚未设置月度预算；设置后会按自然月统计并给出月末预测。</span>
+          </div>
+          <button type="button" class="btn secondary" data-action="open-settings">设置预算</button>
+        </div>
+      `;
+      if (alert) alert.hidden = true;
+      return;
+    }
+    if (budgetState.unavailable) {
+      root.innerHTML = `
+        <div class="budget-empty">
+          <div><span class="eyebrow">MONTHLY BUDGET</span><strong>本月预算</strong><span>当前数据窗口未覆盖本月起点，暂时无法计算预算进度。</span></div>
+          <button type="button" class="btn secondary" data-action="open-settings">调整预算</button>
+        </div>
+      `;
+      if (alert) alert.hidden = true;
+      return;
+    }
+    if (!PRICING_ENABLED) {
+      root.innerHTML = `
+        <div class="budget-empty">
+          <div><span class="eyebrow">MONTHLY BUDGET</span><strong>本月预算</strong><span>配置模型单价后，预算才能按金额统计。</span></div>
+          <button type="button" class="btn secondary" data-action="open-settings">设置单价与预算</button>
+        </div>
+      `;
+      if (alert) alert.hidden = true;
+      return;
+    }
+    const rows = budgetState.rows.map((row) => {
+      const status = budgetStatus(row.percent);
+      const width = Math.min(100, row.percent * 100);
+      const remaining = Math.max(0, row.budget - row.spent);
+      const note = row.costComplete
+        ? ''
+        : '<span class="budget-partial">含未定价模型，金额不完整</span>';
+      return `
+        <div class="budget-row budget-row--${status}">
+          <div class="budget-row-head">
+            <span class="budget-name">${escapeHtml(row.label)}</span>
+            <span class="budget-amount"><strong>${row.costComplete ? formatMoney(row.spent) : `≥ ${formatMoney(row.spent)}`}</strong><span> / ${formatMoney(row.budget)}</span></span>
+          </div>
+          <div class="budget-bar" role="progressbar" aria-label="${escapeHtml(row.label)}预算使用进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
+            <span style="width:${width.toFixed(1)}%"></span>
+          </div>
+          <div class="budget-row-foot">
+            <span>已用 ${formatPercent(row.percent)} · ${row.percent >= 1 ? '已超出预算' : `剩余 ${formatMoney(remaining)}`}${note}</span>
+            ${row.forecast !== null ? `<span>月末预测 ${formatMoney(row.forecast)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    root.innerHTML = `
+      <div class="budget-head">
+        <div class="budget-title-block">
+          <span class="eyebrow">MONTHLY BUDGET · ${escapeHtml(budgetState.monthLabel)}</span>
+          <h2 id="budgetTitle">本月预算</h2>
+        </div>
+        <button type="button" class="btn secondary" data-action="open-settings">预算与单价设置</button>
+      </div>
+      <div class="budget-list">${rows}</div>
+      <p class="budget-note">按自然月统计，${budgetState.elapsedDays}/${budgetState.daysInMonth} 天已过；此面板不受上方筛选器影响。实际账单以供应商为准。</p>
+    `;
+    const warnings = budgetState.rows
+      .filter((row) => row.costComplete && row.percent >= 0.8)
+      .sort((left, right) => right.percent - left.percent);
+    if (alert) {
+      if (warnings.length) {
+        const top = warnings[0];
+        alert.hidden = false;
+        alert.classList.toggle('is-over', top.percent >= 1);
+        alert.innerHTML = `<strong>${top.percent >= 1 ? '预算已超出' : '预算提醒'}</strong><span>${escapeHtml(top.label)}已使用 ${formatPercent(top.percent)}（${formatMoney(top.spent)} / ${formatMoney(top.budget)}）。</span><button type="button" class="btn secondary" data-action="open-settings">调整预算</button>`;
+      } else {
+        alert.hidden = true;
+        alert.textContent = '';
+      }
+    }
+  }
+
+  /* ========================================================================
+     Weekday × hour heatmap
+     ======================================================================== */
+
+  function renderHeatmapPanel() {
+    const root = $('#heatmapPanel');
+    if (!root) return;
+    const samples = getCurrentSamples();
+    const weekdayOrder = [1, 2, 3, 4, 5, 6, 0];
+    const cellTotals = new Map();
+    let eligibleTotal = 0;
+    let offPeakTotal = 0;
+    let offPeakSavings = 0;
+    for (const sample of samples) {
+      const date = new Date(sample.t);
+      const key = `${date.getDay()}:${date.getHours()}`;
+      cellTotals.set(key, (cellTotals.get(key) || 0) + sample.total);
+      const baseRate = PRICES[`${sample.provider}/${sample.model}`] ?? PRICES[sample.model];
+      if (baseRate?.offPeak) {
+        eligibleTotal += sample.total;
+        if (!isPeakTimeCst(sample.t)) {
+          offPeakTotal += sample.total;
+          if (sample.cost !== null) {
+            const peakCost = computeSampleCosts(sample.usage, baseRate).cost;
+            if (peakCost !== null) offPeakSavings += Math.max(0, peakCost - sample.cost);
+          }
+        }
+      }
+    }
+    const max = Math.max(...cellTotals.values(), 0);
+    const topCells = Array.from(cellTotals.entries())
+      .filter(([, value]) => value > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    const hours = Array.from({ length: 24 }, (_, hour) => hour);
+    const cells = weekdayOrder.map((day) => `
+      <span class="heat-day">${WEEKDAYS[day]}</span>
+      ${hours.map((hour) => {
+        const value = cellTotals.get(`${day}:${hour}`) || 0;
+        const alpha = max > 0 && value > 0 ? Math.max(8, Math.round(Math.sqrt(value / max) * 85)) : 0;
+        const label = `${WEEKDAYS[day]} ${pad2(hour)}:00–${pad2((hour + 1) % 24)}:00`;
+        return `<span class="heat-cell ${value === 0 ? 'is-empty' : ''}" style="--heat-alpha:${alpha}%" title="${label} · ${formatInteger(value)} tokens"></span>`;
+      }).join('')}
+    `).join('');
+    const topMarkup = topCells.length
+      ? topCells.map(([key, value]) => {
+          const [day, hour] = key.split(':').map(Number);
+          return `<span class="heat-top-item"><strong>${WEEKDAYS[day]} ${pad2(hour)}:00</strong> ${formatInteger(value)} tokens</span>`;
+        }).join('')
+      : '<span class="empty-text">当前筛选下暂无时段数据。</span>';
+    let advice = '';
+    if (eligibleTotal > 0) {
+      const share = offPeakTotal / eligibleTotal;
+      advice = `已启用 DeepSeek 分时价：当前筛选下支持分时价的模型有 ${formatPercent(share)} 的 Token 发生在空闲时段，本期比全按高峰价少估算 ${formatMoney(offPeakSavings)}（未计法定节假日）。`;
+    } else if (Object.values(PRICES).some((rate) => rate.offPeak)) {
+      advice = '已配置分时价；当前筛选下没有命中带分时价的模型。';
+    }
+    root.innerHTML = `
+      <header class="panel-head">
+        <div class="panel-title-block">
+          <span class="eyebrow">WHEN YOU USE IT</span>
+          <h2 id="heatmapTitle">使用时段</h2>
+        </div>
+        <span class="model-scope-tag">${rangeShortLabel()} · 本地时间</span>
+      </header>
+      <div class="heatmap-top">${topMarkup}</div>
+      <div class="heatmap-scroll" role="region" aria-label="按星期和小时的使用时段热力图" tabindex="0">
+        <div class="heatmap" role="img" aria-label="按星期和小时汇总的 Token 用量热力图，深色代表用量更高">
+          <span class="heat-corner"></span>
+          ${hours.map((hour) => `<span class="heat-hour">${hour % 3 === 0 ? `${pad2(hour)}时` : ''}</span>`).join('')}
+          ${cells}
+        </div>
+      </div>
+      <div class="heatmap-legend"><span class="heat-legend-swatch"></span>低 → 高（按 Token）<span class="heatmap-foot">${samples.length} 个用量样本</span></div>
+      ${advice ? `<p class="heatmap-advice">${advice}</p>` : '<p class="heatmap-advice">配置 DeepSeek 峰谷分时价后，这里会显示空闲时段占比和预计节省。</p>'}
+    `;
+  }
+
+  /* ========================================================================
      Session table
      ======================================================================== */
 
@@ -1974,7 +2716,7 @@ function mountTokenLens(root, options) {
       bucket = buildBuckets().find((item) => item.key === state.selectedBucket) ?? null;
       if (!bucket) state.selectedBucket = null;
     }
-    let rows = getSessionViews(start, DAYS.length - 1, state.model, bucket, state.account);
+    let rows = getSessionViews(start, getRangeEndIdx(), state.model, bucket, state.account, state.sessionType, state.workspace);
 
     const query = state.search.trim().toLowerCase();
     if (query) {
@@ -1982,7 +2724,9 @@ function mountTokenLens(root, options) {
         session.title.toLowerCase().includes(query) ||
         session.id.toLowerCase().includes(query) ||
         session.modelName.toLowerCase().includes(query) ||
-        session.accountLabel.toLowerCase().includes(query),
+        session.accountLabel.toLowerCase().includes(query) ||
+        session.workspaceName.toLowerCase().includes(query) ||
+        session.sessionTypeLabel.toLowerCase().includes(query),
       );
     }
 
@@ -2014,12 +2758,13 @@ function mountTokenLens(root, options) {
             <span>${escapeHtml(session.title)}</span>
             <svg class="row-open" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"></path></svg>
           </button>
-          <span class="session-id">${session.id}</span>
+          <span class="session-id">${escapeHtml(session.id)} <span class="session-workspace">· ${escapeHtml(session.workspaceName)}</span></span>
         </td>
         <td>
           <span class="model-stack">
             <span class="model-chip">${escapeHtml(session.modelName)}</span>
             <span class="account-chip" title="${escapeHtml(accountTitle)}">${escapeHtml(session.accountLabel)}</span>
+            ${session.sessionType === 'main' ? '' : `<span class="kind-chip">${escapeHtml(session.sessionTypeLabel)}</span>`}
           </span>
         </td>
         <td class="num"><span class="date-cell">${escapeHtml(fmtDateTime(session.timestamp))}</span></td>
@@ -2196,6 +2941,32 @@ function mountTokenLens(root, options) {
     `;
   }
 
+  function sessionFamilyFor(session) {
+    const views = getCurrentSessionViews();
+    const viewById = new Map(views.map((view) => [view.id, view]));
+    const childrenByParent = new Map();
+    for (const candidate of ALL_SESSIONS) {
+      if (!candidate.parentSession) continue;
+      if (!childrenByParent.has(candidate.parentSession)) childrenByParent.set(candidate.parentSession, []);
+      childrenByParent.get(candidate.parentSession).push(candidate);
+    }
+    const children = [];
+    const walk = (sessionId, depth) => {
+      for (const child of childrenByParent.get(sessionId) || []) {
+        if (children.length >= 20) return;
+        const view = viewById.get(child.id);
+        if (view) children.push({ view, depth });
+        walk(child.id, depth + 1);
+      }
+    };
+    walk(session.id, 0);
+    return {
+      parent: session.parentSession ? viewById.get(session.parentSession) || null : null,
+      parentId: session.parentSession,
+      children,
+    };
+  }
+
   function renderDrawer(session) {
     const root = $('#sessionDrawer');
     const usage = session.usage;
@@ -2287,6 +3058,14 @@ function mountTokenLens(root, options) {
         </div>
       </details>
     `;
+    const family = sessionFamilyFor(session);
+    const familyMarkup = family.parent || family.children.length
+      ? `<section class="drawer-section drawer-family">
+          <h3 class="drawer-section-title">关联会话 <span>RELATED SESSIONS</span></h3>
+          ${family.parent ? `<button type="button" class="family-session" data-session-open="${escapeHtml(family.parent.id)}"><span class="family-tag">父会话</span><span class="family-title">${escapeHtml(family.parent.title)}</span><span class="family-value">${formatInteger(family.parent.total)}</span></button>` : ''}
+          ${family.children.map(({ view, depth }) => `<button type="button" class="family-session" style="--family-depth:${depth}" data-session-open="${escapeHtml(view.id)}"><span class="family-tag">${escapeHtml(view.sessionTypeLabel)}</span><span class="family-title">${escapeHtml(view.title)}</span><span class="family-value">${formatInteger(view.total)}</span></button>`).join('')}
+        </section>`
+      : '';
 
     root.innerHTML = `
       <div class="drawer-topbar">
@@ -2298,6 +3077,8 @@ function mountTokenLens(root, options) {
       <div class="drawer-body">
         <h2 class="drawer-title" id="drawerTitle">${escapeHtml(session.title)}</h2>
         <div class="drawer-meta">
+          <span class="account-chip workspace-chip" title="${escapeHtml(session.cwd || '会话没有记录工作目录')}">${escapeHtml(session.workspaceName)}</span>
+          <span class="kind-chip">${escapeHtml(session.sessionTypeLabel)}</span>
           <span class="model-chip" title="${escapeHtml(modelTitle)}">${escapeHtml(session.modelName)}</span>
           <span class="account-chip" title="${escapeHtml(accountTitle)}">${escapeHtml(session.accountLabel)}</span>
           <span title="最近一次有用量记录的时间">${escapeHtml(fmtFullDateTime(session.timestamp))}</span>
@@ -2308,6 +3089,7 @@ function mountTokenLens(root, options) {
           <div class="drawer-total"><span>${formatInteger(total)}</span><span class="unit">tokens</span></div>
           <div class="drawer-total-exact">${formatInteger(total)} tokens · ${session.turnCount} 个有用量轮次</div>
         </div>
+        ${familyMarkup}
 
         <section class="drawer-section">
           <h3 class="drawer-section-title">用量构成 <span>COMPOSITION</span></h3>
@@ -2333,7 +3115,7 @@ function mountTokenLens(root, options) {
           ${costMarkup}
         </section>
 
-        <div class="drawer-footer-meta">会话 ID · ${escapeHtml(session.id)}<br>开始时间 · ${escapeHtml(isoDateTime(session.createdAt))}<br>最近用量时间 · ${escapeHtml(isoDateTime(session.timestamp))}</div>
+        <div class="drawer-footer-meta">会话 ID · ${escapeHtml(session.id)}<br>工作目录 · ${escapeHtml(session.cwd || '未记录')}<br>开始时间 · ${escapeHtml(isoDateTime(session.createdAt))}<br>最近用量时间 · ${escapeHtml(isoDateTime(session.timestamp))}</div>
       </div>
     `;
   }
@@ -2366,7 +3148,8 @@ function mountTokenLens(root, options) {
       : null;
     const samples = raw.samples.filter((sample) =>
       sample.dayIndex >= start &&
-      sampleMatchesFilters(sample, state.model, state.account) &&
+      sample.dayIndex <= getRangeEndIdx() &&
+      sampleMatchesFilters(sample, state.model, state.account, state.sessionType, state.workspace) &&
       (!bucket || (sample.dayIndex >= bucket.startIdx && sample.dayIndex <= bucket.endIdx)),
     );
     const view = buildSessionView(raw, samples, state.model);
@@ -2405,7 +3188,7 @@ function mountTokenLens(root, options) {
     const headers = [
       '会话ID', '标题', '账号', '模型', '最近用量时间', '会话开始时间', '总Token',
       '未缓存输入', '缓存读取', '缓存写入', '输出',
-      '缓存命中率', '有用量轮次', '估算费用(CNY)',
+      '缓存命中率', '有用量轮次', '估算费用(CNY)', '工作区', '会话类型', '父会话',
     ];
     const quote = (value) => `"${String(value).replace(/"/g, '""')}"`;
     const lines = rows.map((session) => [
@@ -2423,18 +3206,343 @@ function mountTokenLens(root, options) {
       `${(session.cacheHit * 100).toFixed(1)}%`,
       session.turnCount,
       session.cost !== null ? session.cost.toFixed(4) : '',
+      session.workspaceName,
+      session.sessionTypeLabel,
+      session.parentSession || '',
     ].map(quote).join(','));
     const csv = `\uFEFF${[headers.map(quote).join(','), ...lines].join('\r\n')}`;
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `token-lens-usage-${state.range}d-${dateKey(TODAY)}.csv`;
+    link.download = `token-lens-usage-${rangeSlug()}-${dateKey(TODAY)}.csv`;
     app.appendChild(link);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
     showToast(`已导出 ${rows.length} 个会话`);
+  }
+
+  function downloadTextFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    app.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function reportFilterLabels() {
+    return {
+      account: state.account === 'all' ? '全部账号' : accountDisplayName(state.account),
+      model: state.model === 'all' ? '全部模型' : modelName(state.model),
+      workspace: state.workspace === 'all' ? '全部工作区' : workspaceDisplayName(state.workspace),
+      sessionType: state.sessionType === 'all' ? '全部会话' : sessionTypeLabel(state.sessionType),
+    };
+  }
+
+  function buildReportData() {
+    const days = getCurrentDays();
+    const previousDays = getPreviousDays();
+    const samples = getCurrentSamples();
+    const previousSamples = getPreviousSamples();
+    const agg = aggregate(samples);
+    const previousAgg = aggregate(previousSamples);
+    const usage = agg.usage;
+    const previousUsage = previousAgg.usage;
+    const total = totalTokensOf(usage);
+    const previousTotal = totalTokensOf(previousUsage);
+    const views = getCurrentSessionViews();
+    const topSessions = [...views].sort((left, right) => right.total - left.total).slice(0, 10).map((session) => ({
+      id: session.id,
+      title: session.title,
+      workspace: session.workspaceName,
+      kind: session.sessionTypeLabel,
+      account: session.accountLabel,
+      model: session.modelName,
+      tokens: session.total,
+      input: session.input,
+      output: session.output,
+      cost: session.cost,
+      cacheHit: session.cacheHit,
+      timestamp: session.timestamp,
+    }));
+    const slots = new Map();
+    for (const sample of samples) {
+      const date = new Date(sample.t);
+      const key = `${date.getDay()}:${date.getHours()}`;
+      const current = slots.get(key) || { weekday: WEEKDAYS[date.getDay()], hour: date.getHours(), tokens: 0 };
+      current.tokens += sample.total;
+      slots.set(key, current);
+    }
+    const topSlots = Array.from(slots.values()).sort((left, right) => right.tokens - left.tokens).slice(0, 5);
+    const reports = {
+      schema: 'token-lens-report@1',
+      generatedAt: Date.now(),
+      dataGeneratedAt: DATA_META.generatedAt,
+      range: {
+        mode: state.rangeMode,
+        label: rangeTitle(),
+        phrase: rangePhrase(),
+        start: dateKey(days[0].date),
+        end: dateKey(days[days.length - 1].date),
+        days: state.range,
+        previousStart: previousDays.length ? dateKey(previousDays[0].date) : null,
+        previousEnd: previousDays.length ? dateKey(previousDays[previousDays.length - 1].date) : null,
+      },
+      filters: reportFilterLabels(),
+      totals: {
+        tokens: total,
+        input: inputTokensOf(usage),
+        output: usage.outputTokens,
+        cacheRead: usage.cacheReadTokens,
+        cacheWrite: usage.cacheWriteTokens,
+        cacheHit: cacheHitOf(usage),
+        cost: PRICING_ENABLED ? agg.cost : null,
+        unpricedSamples: agg.unpricedCount,
+        sessions: agg.sessionCount,
+        turns: agg.turns,
+        activeDays: agg.activeDays,
+        previousTokens: previousTotal,
+        change: makeChange(total, previousTotal),
+        previousCost: PRICING_ENABLED ? previousAgg.cost : null,
+      },
+      accounts: getAccountStats().filter((entry) => state.account === 'all' || entry.id === state.account),
+      models: getModelStats().filter((entry) => state.model === 'all' || entry.id === state.model),
+      workspaces: getWorkspaceStats().filter((entry) => state.workspace === 'all' || entry.id === state.workspace),
+      sessionTypes: getSessionTypeStats().filter((entry) => state.sessionType === 'all' || entry.id === state.sessionType),
+      budget: getBudgetState(),
+      topSlots,
+      topSessions,
+    };
+    return reports;
+  }
+
+  function reportMarkdown(report) {
+    const esc = (value) => String(value ?? '—').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+    const money = (value) => (value === null || value === undefined ? '—' : formatMoney(value));
+    const filters = report.filters;
+    const lines = [
+      '# Token Lens 使用报告',
+      '',
+      `- 生成时间：${isoDateTime(report.generatedAt)}`,
+      `- 时间范围：${report.range.label}（${report.range.start} 至 ${report.range.end}，共 ${report.range.days} 天）`,
+      `- 对比周期：${report.range.previousStart || '—'} 至 ${report.range.previousEnd || '—'}`,
+      `- 筛选：${filters.account} / ${filters.model} / ${filters.workspace} / ${filters.sessionType}`,
+      '',
+      '## 总览',
+      '',
+      '| 指标 | 值 |',
+      '| --- | ---: |',
+      `| 总 Token | ${formatInteger(report.totals.tokens)} |`,
+      `| 输入 Token | ${formatInteger(report.totals.input)} |`,
+      `| 输出 Token | ${formatInteger(report.totals.output)} |`,
+      `| 缓存命中率 | ${formatPercent(report.totals.cacheHit)} |`,
+      `| 估算费用 | ${money(report.totals.cost)} |`,
+      `| 有用量会话 | ${report.totals.sessions} |`,
+      `| 较上期变化 | ${report.totals.change.text} |`,
+      '',
+    ];
+    const section = (title, headers, rows) => {
+      lines.push(`## ${title}`, '', `| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`);
+      for (const row of rows) lines.push(`| ${row.map(esc).join(' | ')} |`);
+      lines.push('');
+    };
+    if (report.accounts.length) {
+      section('账号', ['账号', 'Token', '占比', '费用', '会话'], report.accounts.map((entry) => [entry.name, formatInteger(entry.total), formatPercent(entry.share), money(entry.cost), entry.sessions]));
+    }
+    if (report.models.length) {
+      section('模型', ['账号', '模型', 'Token', '占比', '费用', '会话'], report.models.map((entry) => [entry.accountName, entry.name, formatInteger(entry.total), formatPercent(entry.share), money(entry.cost), entry.sessions]));
+    }
+    if (report.workspaces.length) {
+      section('工作区', ['工作区', 'Token', '占比', '费用', '会话'], report.workspaces.map((entry) => [entry.name, formatInteger(entry.total), formatPercent(entry.share), money(entry.cost), entry.sessions]));
+    }
+    if (report.sessionTypes.length) {
+      section('会话来源', ['来源', 'Token', '占比', '费用', '会话'], report.sessionTypes.map((entry) => [entry.label, formatInteger(entry.total), formatPercent(entry.share), money(entry.cost), entry.sessions]));
+    }
+    if (report.budget && !report.budget.unavailable && report.budget.rows?.length) {
+      lines.push(`## 本月预算（${report.budget.monthLabel}）`, '');
+      for (const row of report.budget.rows) {
+        lines.push(`- ${row.label}：${row.costComplete ? formatMoney(row.spent) : `≥ ${formatMoney(row.spent)}`} / ${formatMoney(row.budget)}（${formatPercent(row.percent)}）${row.forecast !== null ? `，月末预测 ${formatMoney(row.forecast)}` : ''}`);
+      }
+      lines.push('');
+    }
+    if (report.topSlots.length) {
+      lines.push('## 使用时段 Top', '');
+      for (const slot of report.topSlots) lines.push(`- ${slot.weekday} ${pad2(slot.hour)}:00：${formatInteger(slot.tokens)} tokens`);
+      lines.push('');
+    }
+    if (report.topSessions.length) {
+      section('Top 会话', ['会话', '工作区', '来源', '账号', '模型', 'Token', '费用'], report.topSessions.map((session) => [session.title, session.workspace, session.kind, session.account, session.model, formatInteger(session.tokens), money(session.cost)]));
+    }
+    lines.push('> 费用为按配置单价和汇率估算的人民币金额，实际账单以模型供应商为准。峰谷价未计法定节假日。');
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  function exportReport(format) {
+    const report = buildReportData();
+    if (!report.totals.tokens && !report.totals.sessions) {
+      showToast('当前筛选下没有可导出的用量');
+      return;
+    }
+    const filename = `token-lens-report-${rangeSlug()}-${dateKey(TODAY)}.${format === 'json' ? 'json' : 'md'}`;
+    if (format === 'json') {
+      downloadTextFile(filename, `${JSON.stringify(report, null, 2)}\n`, 'application/json;charset=utf-8');
+    } else {
+      downloadTextFile(filename, `${reportMarkdown(report)}\n`, 'text/markdown;charset=utf-8');
+    }
+    showToast(`已导出 ${format === 'json' ? 'JSON' : 'Markdown'} 报告`);
+  }
+
+  function currentSettingsObject() {
+    return {
+      prices: JSON.parse(JSON.stringify(PRICES)),
+      usdToCny: USD_TO_CNY,
+      autoRefreshSeconds,
+      budgets: {
+        monthly: BUDGETS.monthly || 0,
+        accounts: { ...(BUDGETS.accounts || {}) },
+      },
+      aliases: {
+        accounts: { ...(DATA_META.aliases?.accounts || {}) },
+        workspaces: { ...(DATA_META.aliases?.workspaces || {}) },
+      },
+    };
+  }
+
+  function setSettingsError(message) {
+    const error = $('#settingsError');
+    if (!error) return;
+    error.textContent = message || '';
+    error.hidden = !message;
+  }
+
+  function openSettingsDialog() {
+    const dialog = $('#settingsDialog');
+    if (!dialog) return;
+    const textarea = $('#settingsTextarea');
+    if (textarea) textarea.value = JSON.stringify(currentSettingsObject(), null, 2);
+    setSettingsError('');
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    requestAnimationFrame(() => textarea?.focus({ preventScroll: true }));
+  }
+
+  function closeSettingsDialog() {
+    const dialog = $('#settingsDialog');
+    if (!dialog) return;
+    if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+    setSettingsError('');
+  }
+
+  function fillOfficialPrices() {
+    const textarea = $('#settingsTextarea');
+    if (!textarea) return;
+    let data;
+    try {
+      data = JSON.parse(textarea.value || '{}');
+    } catch {
+      data = currentSettingsObject();
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) data = currentSettingsObject();
+    data.prices = JSON.parse(JSON.stringify(OFFICIAL_PRICE_PRESET.prices));
+    data.usdToCny = OFFICIAL_PRICE_PRESET.usdToCny;
+    textarea.value = JSON.stringify(data, null, 2);
+    setSettingsError('');
+    textarea.focus({ preventScroll: true });
+  }
+
+  async function saveSettingsFromDialog() {
+    const textarea = $('#settingsTextarea');
+    if (!textarea) return;
+    if (!saveSettingsRpc) {
+      setSettingsError('当前 DSH 不支持在页面内保存设置；请编辑插件配置。');
+      return;
+    }
+    let data;
+    try {
+      data = JSON.parse(textarea.value);
+    } catch (error) {
+      setSettingsError(`设置不是有效的 JSON：${error instanceof Error ? error.message : String(error)}`);
+      return;
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      setSettingsError('设置必须是一个 JSON 对象。');
+      return;
+    }
+    setSettingsError('');
+    const button = $('[data-action="save-settings"]');
+    if (button) {
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+    }
+    let result;
+    try {
+      result = await saveSettingsRpc(data);
+    } catch (error) {
+      result = { ok: false, error: { message: error instanceof Error ? error.message : String(error) } };
+    }
+    if (button) {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+    }
+    if (!result || result.ok !== true) {
+      setSettingsError(`保存失败：${result?.error?.message || '未知错误'}`);
+      return;
+    }
+    if (data.autoRefreshSeconds !== undefined) setAutoRefreshSeconds(data.autoRefreshSeconds);
+    closeSettingsDialog();
+    showToast('设置已保存，Token Lens 正在重新加载…');
+    window.setTimeout(() => {
+      if (!disposed) refreshData(true);
+    }, 800);
+  }
+
+  function loadAutoRefreshPreference() {
+    try {
+      const raw = Number(window.localStorage.getItem(AUTO_REFRESH_STORAGE_KEY));
+      if ([0, 15, 30, 60].includes(raw)) autoRefreshSeconds = raw;
+    } catch {
+      // Local storage can be unavailable in private or locked-down contexts.
+    }
+  }
+
+  function syncAutoRefreshControl() {
+    const select = $('#autoRefreshSelect');
+    if (select) select.value = String(autoRefreshSeconds);
+  }
+
+  function scheduleAutoRefresh() {
+    if (autoRefreshTimer) window.clearInterval(autoRefreshTimer);
+    autoRefreshTimer = 0;
+    if (!(autoRefreshSeconds > 0)) return;
+    autoRefreshTimer = window.setInterval(() => {
+      if (disposed || !uiReady || state.drawerId || requestController) return;
+      const overlay = $('#rangeOverlay');
+      if (overlay && !overlay.hidden) return;
+      const dialog = $('#settingsDialog');
+      if (dialog?.open) return;
+      refreshData(true);
+    }, autoRefreshSeconds * 1000);
+  }
+
+  function setAutoRefreshSeconds(value) {
+    const seconds = [0, 15, 30, 60].includes(Number(value)) ? Number(value) : 0;
+    autoRefreshSeconds = seconds;
+    try {
+      window.localStorage.setItem(AUTO_REFRESH_STORAGE_KEY, String(seconds));
+    } catch {
+      // Preference simply falls back to this mounted instance.
+    }
+    scheduleAutoRefresh();
   }
 
   function showToast(message) {
@@ -2486,6 +3594,7 @@ function mountTokenLens(root, options) {
       ['.hero-fact-value', null, 10.5],
       ['.signal-value', null, 12],
       ['.model-value-wrap', '.model-value', 10.5],
+      ['.workspace-main', '.workspace-value', 10.5],
       ['.drawer-total', 'span:first-child', 14],
     ];
     for (const [containerSelector, targetSelector, minSize] of groups) {
@@ -2503,10 +3612,13 @@ function mountTokenLens(root, options) {
     renderToolbar();
     renderHero();
     renderKpis();
+    renderBudgetPanel();
     renderTrendPanel();
     renderMixPanel();
     renderModelPanel();
     renderSignalPanel();
+    renderWorkspacePanel();
+    renderHeatmapPanel();
     renderTable();
     fitNumberElements();
   }
@@ -2521,12 +3633,14 @@ function mountTokenLens(root, options) {
     state.focusChartAfterRender = false;
   }
 
-  function showRangeOverlay(days) {
+  function showRangeOverlay(days, label = '') {
     const overlay = $('#rangeOverlay');
     if (!overlay) return;
     const text = $('#rangeOverlayText');
     if (text) {
-      text.textContent = `正在读取最近 ${days} 天用量…首次读取更长范围可能需要一些时间，当前视图会在加载完成后更新。`;
+      text.textContent = label
+        ? `正在读取${label}的用量…首次读取更长范围可能需要一些时间，当前视图会在加载完成后更新。`
+        : `正在读取最近 ${days} 天用量…首次读取更长范围可能需要一些时间，当前视图会在加载完成后更新。`;
     }
     const shell = $('#pageShell');
     if (shell) shell.inert = true;
@@ -2543,12 +3657,102 @@ function mountTokenLens(root, options) {
     if (shell) shell.inert = false;
   }
 
-  async function setRange(range) {
-    if (range === state.range) return;
-    const hadBucket = state.selectedBucket !== null;
+  function setRangePickerError(message) {
+    const error = $('#rangePickerError');
+    if (!error) return;
+    error.textContent = message || '';
+    error.hidden = !message;
+  }
 
-    if (snapshotCoversRange(range)) {
-      state.range = range;
+  function syncRangeInputs() {
+    const { start, end } = currentRangeDates();
+    const monthInput = $('#monthInput');
+    const startInput = $('#rangeStartInput');
+    const endInput = $('#rangeEndInput');
+    const earliest = DAYS[0]?.date || TODAY;
+    if (monthInput) {
+      monthInput.min = dateKey(earliest).slice(0, 7);
+      monthInput.max = dateKey(TODAY).slice(0, 7);
+      monthInput.value = state.rangeMonth || dateKey(TODAY).slice(0, 7);
+    }
+    if (startInput) {
+      startInput.min = dateKey(earliest);
+      startInput.max = dateKey(TODAY);
+      startInput.value = dateKey(start);
+    }
+    if (endInput) {
+      endInput.min = dateKey(earliest);
+      endInput.max = dateKey(TODAY);
+      endInput.value = dateKey(end);
+    }
+    setRangePickerError('');
+  }
+
+  function parseInputDate(key) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!match) return null;
+    const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    if (Number.isNaN(date.getTime()) || dateKey(date) !== key) return null;
+    return startOfDay(date);
+  }
+
+  function resolveDateWindow(startKey, endKey) {
+    const startDate = parseInputDate(startKey);
+    const endDate = parseInputDate(endKey);
+    if (!startDate || !endDate) return { error: '请输入有效的起止日期。' };
+    if (startDate > endDate) return { error: '开始日期不能晚于结束日期。' };
+    const startIdx = DAYS.findIndex((day) => day.key === startKey);
+    const endIdx = DAYS.findIndex((day) => day.key === endKey);
+    if (startIdx < 0 || endIdx < 0) {
+      return { error: `请选择数据窗口内的日期（${dateKey(DAYS[0].date)} 至 ${dateKey(TODAY)}）。` };
+    }
+    const length = endIdx - startIdx + 1;
+    if (length > 90) return { error: '自定义日期范围最长 90 天。' };
+    if (startIdx - length < 0) {
+      return { error: '起始日期太早，缺少前一个等长周期的数据；请选择更近的日期。' };
+    }
+    return {
+      startIdx,
+      endIdx,
+      length,
+      required: requiredWindowDaysForWindow(startIdx, endIdx),
+      start: startDate,
+      end: endDate,
+    };
+  }
+
+  function resolveMonthWindow(monthKey) {
+    const match = /^(\d{4})-(\d{2})$/.exec(String(monthKey || ''));
+    if (!match) return { error: '请选择有效的自然月。' };
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    if (month < 1 || month > 12) return { error: '请选择有效的自然月。' };
+    const first = new Date(year, month - 1, 1);
+    if (first > TODAY) return { error: '不能查看未来月份。' };
+    const last = new Date(year, month, 0);
+    const end = last > TODAY ? TODAY : last;
+    const resolved = resolveDateWindow(dateKey(first), dateKey(end));
+    if (resolved.error) return resolved;
+    return { ...resolved, monthKey };
+  }
+
+  function applyRangeState(mode, range, endIdx = null, monthKey = null) {
+    state.rangeMode = mode;
+    state.range = range;
+    state.rangeEndIdx = endIdx;
+    state.rangeMonth = monthKey;
+    setRangePickerError('');
+    const picker = $('#rangePicker');
+    if (picker) picker.open = false;
+  }
+
+  async function setRange(range) {
+    if (state.rangeMode === 'preset' && state.range === range && state.rangeEndIdx === null) return;
+    const hadBucket = state.selectedBucket !== null;
+    const required = requiredWindowDaysForWindow(DAYS.length - range, DAYS.length - 1);
+
+    if ((DATA_META.windowDays || 0) >= required) {
+      applyRangeState('preset', range);
       resetScope();
       renderAll();
       if (hadBucket) showToast('时间范围已切换，已清除会话表的日期筛选');
@@ -2556,7 +3760,7 @@ function mountTokenLens(root, options) {
     }
 
     showRangeOverlay(range);
-    const result = await fetchSnapshot(false, range, false);
+    const result = await fetchSnapshot(false, required, false);
     hideRangeOverlay();
     const trigger = $(`#rangeGroup [data-range="${range}"]`);
     if (result?.aborted) {
@@ -2570,13 +3774,70 @@ function mountTokenLens(root, options) {
     }
     try {
       buildDataModel(result.value);
-      state.range = range;
+      applyRangeState('preset', range);
       resetScope();
       mountDashboard(`#rangeGroup [data-range="${range}"]`);
     } catch (error) {
       trigger?.focus({ preventScroll: true });
       showToast(`无法加载最近 ${range} 天用量：${error instanceof Error ? error.message : String(error)}`);
     }
+  }
+
+  async function applyResolvedRange(resolved, mode, monthKey = null) {
+    const hadBucket = state.selectedBucket !== null;
+    const apply = () => {
+      applyRangeState(mode, resolved.length, resolved.endIdx, monthKey);
+      resetScope();
+    };
+    if ((DATA_META.windowDays || 0) >= resolved.required) {
+      apply();
+      renderAll();
+      if (hadBucket) showToast('时间范围已切换，已清除会话表的日期筛选');
+      return true;
+    }
+    showRangeOverlay(resolved.length, '所选日期范围');
+    const result = await fetchSnapshot(false, resolved.required, false);
+    hideRangeOverlay();
+    if (result?.aborted) return false;
+    if (!result || result.ok !== true) {
+      const message = `无法加载所选日期范围用量：${result?.error?.message || '未知错误'}`;
+      const picker = $('#rangePicker');
+      if (picker) picker.open = true;
+      setRangePickerError(message);
+      showToast(message);
+      return false;
+    }
+    try {
+      buildDataModel(result.value);
+      apply();
+      mountDashboard('.range-picker-btn');
+      return true;
+    } catch (error) {
+      const message = `无法加载所选日期范围用量：${error instanceof Error ? error.message : String(error)}`;
+      setRangePickerError(message);
+      showToast(message);
+      return false;
+    }
+  }
+
+  async function applyMonthSelection() {
+    const resolved = resolveMonthWindow($('#monthInput')?.value || '');
+    if (resolved.error) {
+      setRangePickerError(resolved.error);
+      return;
+    }
+    setRangePickerError('');
+    await applyResolvedRange(resolved, 'month', resolved.monthKey);
+  }
+
+  async function applyCustomSelection() {
+    const resolved = resolveDateWindow($('#rangeStartInput')?.value || '', $('#rangeEndInput')?.value || '');
+    if (resolved.error) {
+      setRangePickerError(resolved.error);
+      return;
+    }
+    setRangePickerError('');
+    await applyResolvedRange(resolved, 'custom', null);
   }
 
   function setModelFilter(modelId) {
@@ -2591,6 +3852,20 @@ function mountTokenLens(root, options) {
     if (state.model !== 'all' && accountId !== 'all' && MODEL_BY_ID[state.model]?.provider !== accountId) {
       state.model = 'all';
     }
+    resetScope({ keepBucket: true });
+    renderAll();
+  }
+
+  function setWorkspaceFilter(workspaceId) {
+    if (workspaceId !== 'all' && !WORKSPACES.some((workspace) => workspace.id === workspaceId)) workspaceId = 'all';
+    state.workspace = workspaceId;
+    resetScope({ keepBucket: true });
+    renderAll();
+  }
+
+  function setSessionTypeFilter(sessionType) {
+    if (!SESSION_TYPES.some((entry) => entry.id === sessionType)) sessionType = 'all';
+    state.sessionType = sessionType;
     resetScope({ keepBucket: true });
     renderAll();
   }
@@ -2614,6 +3889,31 @@ function mountTokenLens(root, options) {
       return;
     }
 
+    if (element.closest('#settingsBtn') || element.closest('[data-action="open-settings"]')) {
+      openSettingsDialog();
+      return;
+    }
+
+    if (element.closest('[data-action="close-settings"]')) {
+      closeSettingsDialog();
+      return;
+    }
+
+    if (element.closest('[data-action="fill-official-prices"]')) {
+      fillOfficialPrices();
+      return;
+    }
+
+    if (element.closest('[data-action="save-settings"]')) {
+      saveSettingsFromDialog();
+      return;
+    }
+
+    if (element.id === 'settingsDialog') {
+      closeSettingsDialog();
+      return;
+    }
+
     if (element.closest('[data-action="cancel-range-load"]')) {
       if (requestController) requestController.abort();
       return;
@@ -2622,6 +3922,25 @@ function mountTokenLens(root, options) {
     const retryButton = element.closest('[data-action="retry-load"]');
     if (retryButton) {
       loadInitial();
+      return;
+    }
+
+    const rangeSummary = element.closest('#rangePicker > summary');
+    if (rangeSummary) {
+      const picker = rangeSummary.closest('#rangePicker');
+      if (picker && !picker.open) syncRangeInputs();
+      return;
+    }
+
+    const applyMonthButton = element.closest('[data-action="apply-month"]');
+    if (applyMonthButton) {
+      applyMonthSelection();
+      return;
+    }
+
+    const applyCustomButton = element.closest('[data-action="apply-custom-range"]');
+    if (applyCustomButton) {
+      applyCustomSelection();
       return;
     }
 
@@ -2641,6 +3960,29 @@ function mountTokenLens(root, options) {
         renderTrendPanel();
         finalizeRender();
       }
+      return;
+    }
+
+    const trendMetricButton = element.closest('[data-trend-metric]');
+    if (trendMetricButton) {
+      const metric = trendMetricButton.dataset.trendMetric;
+      if (metric !== state.trendMetric && (metric === 'tokens' || (metric === 'cost' && PRICING_ENABLED))) {
+        state.trendMetric = metric;
+        state.hoverIndex = null;
+        if (event.detail === 0) state.focusAfter = `[data-trend-metric="${metric}"]`;
+        renderTrendPanel();
+        finalizeRender();
+      }
+      return;
+    }
+
+    const compareToggle = element.closest('[data-action="toggle-compare"]');
+    if (compareToggle) {
+      state.comparePrevious = !state.comparePrevious;
+      state.hoverIndex = null;
+      if (event.detail === 0) state.focusAfter = '[data-action="toggle-compare"]';
+      renderTrendPanel();
+      finalizeRender();
       return;
     }
 
@@ -2697,10 +4039,53 @@ function mountTokenLens(root, options) {
       return;
     }
 
+    const sessionTypeButton = element.closest('[data-session-type-filter]');
+    if (sessionTypeButton) {
+      const typeId = sessionTypeButton.dataset.sessionTypeFilter;
+      const nextType = state.sessionType === typeId && typeId !== 'all' ? 'all' : typeId;
+      if (nextType !== state.sessionType) setSessionTypeFilter(nextType);
+      if (event.detail === 0) {
+        const target = nextType === 'all' ? $('#sessionTypeSelect') : $(`[data-session-type-filter="${typeId}"]`);
+        target?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    const workspaceButton = element.closest('[data-workspace-filter]');
+    if (workspaceButton) {
+      const workspaceId = workspaceButton.dataset.workspaceFilter;
+      const nextWorkspace = state.workspace === workspaceId ? 'all' : workspaceId;
+      if (nextWorkspace !== state.workspace) setWorkspaceFilter(nextWorkspace);
+      if (event.detail === 0) {
+        const target = nextWorkspace === 'all' ? $('#workspaceSelect') : $(`[data-workspace-filter="${CSS.escape(workspaceId)}"]`);
+        target?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    const workspaceExpand = element.closest('[data-workspace-expand]');
+    if (workspaceExpand) {
+      const workspaceId = workspaceExpand.dataset.workspaceExpand;
+      state.expandedWorkspace = state.expandedWorkspace === workspaceId ? null : workspaceId;
+      renderWorkspacePanel();
+      if (event.detail === 0) {
+        const target = $$('[data-workspace-expand]').find((button) => button.dataset.workspaceExpand === workspaceId);
+        target?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
     const clearModel = element.closest('[data-action="clear-model"]');
     if (clearModel) {
       setModelFilter('all');
       if (event.detail === 0) $('#modelSelect')?.focus({ preventScroll: true });
+      return;
+    }
+
+    const clearWorkspace = element.closest('[data-action="clear-workspace"]');
+    if (clearWorkspace) {
+      setWorkspaceFilter('all');
+      if (event.detail === 0) $('#workspaceSelect')?.focus({ preventScroll: true });
       return;
     }
 
@@ -2754,6 +4139,8 @@ function mountTokenLens(root, options) {
       state.hoverIndex = null;
       state.account = 'all';
       state.model = 'all';
+      state.workspace = 'all';
+      state.sessionType = 'all';
       state.page = 1;
       const searchInput = $('#sessionSearch');
       if (searchInput) searchInput.value = '';
@@ -2771,6 +4158,16 @@ function mountTokenLens(root, options) {
     const exportButton = element.closest('#exportBtn');
     if (exportButton) {
       exportCsv();
+      return;
+    }
+
+    if (element.closest('#reportMdBtn')) {
+      exportReport('md');
+      return;
+    }
+
+    if (element.closest('#reportJsonBtn')) {
+      exportReport('json');
       return;
     }
 
@@ -2798,6 +4195,15 @@ function mountTokenLens(root, options) {
   }
 
   function onDocumentKeydown(event) {
+    if (event.key === 'Escape' && !state.drawerId) {
+      const picker = $('#rangePicker');
+      if (picker?.open) {
+        event.preventDefault();
+        picker.open = false;
+        picker.querySelector('summary')?.focus({ preventScroll: true });
+        return;
+      }
+    }
     if (event.key === 'Escape' && state.drawerId) {
       event.preventDefault();
       closeDrawer();
@@ -2832,6 +4238,15 @@ function mountTokenLens(root, options) {
     if (target instanceof Element && target.id === 'modelSelect') {
       setModelFilter(target.value);
     }
+    if (target instanceof Element && target.id === 'workspaceSelect') {
+      setWorkspaceFilter(target.value);
+    }
+    if (target instanceof Element && target.id === 'sessionTypeSelect') {
+      setSessionTypeFilter(target.value);
+    }
+    if (target instanceof Element && target.id === 'autoRefreshSelect') {
+      setAutoRefreshSeconds(target.value);
+    }
     if (target instanceof Element && target.id === 'sortSelect') {
       state.sortKey = target.value;
       state.sortDir = 'desc';
@@ -2846,6 +4261,9 @@ function mountTokenLens(root, options) {
       state.search = target.value;
       state.page = 1;
       renderTable();
+    }
+    if (target instanceof Element && ['monthInput', 'rangeStartInput', 'rangeEndInput'].includes(target.id)) {
+      setRangePickerError('');
     }
   }
 
@@ -2908,6 +4326,8 @@ function mountTokenLens(root, options) {
     uiReady = true;
     renderAll();
     updateDataMeta();
+    syncAutoRefreshControl();
+    scheduleAutoRefresh();
     if (focusSelector) {
       $(focusSelector)?.focus({ preventScroll: true });
     }
@@ -2955,14 +4375,14 @@ function mountTokenLens(root, options) {
     `;
   }
 
-  async function fetchSnapshot(refresh, rangeDays, showLoading) {
+  async function fetchSnapshot(refresh, windowDays, showLoading) {
+    if (showLoading) showLoadingState(state.range);
     if (requestController) requestController.abort();
     const controller = new AbortController();
     requestController = controller;
-    if (showLoading) showLoadingState(rangeDays);
     let result;
     try {
-      result = await rpcCall(refresh === true, rangeDays, controller.signal);
+      result = await rpcCall(refresh === true, windowDays, controller.signal);
     } catch (error) {
       if (controller.signal.aborted || disposed) return { aborted: true };
       result = { ok: false, error: { message: error instanceof Error ? error.message : String(error) } };
@@ -2973,7 +4393,7 @@ function mountTokenLens(root, options) {
   }
 
   async function loadInitial() {
-    const result = await fetchSnapshot(false, state.range, true);
+    const result = await fetchSnapshot(false, 65, true);
     if (result?.aborted) return;
     if (!result || result.ok !== true) {
       showErrorState(result?.error?.message || '未能读取用量数据');
@@ -2987,7 +4407,7 @@ function mountTokenLens(root, options) {
     }
   }
 
-  async function refreshData() {
+  async function refreshData(silent = false) {
     if (!uiReady) {
       loadInitial();
       return;
@@ -2995,7 +4415,7 @@ function mountTokenLens(root, options) {
     const button = $('#refreshBtn');
     if (button && button.disabled) return;
     setRefreshState(true);
-    const result = await fetchSnapshot(true, state.range, false);
+    const result = await fetchSnapshot(true, requiredWindowDays(), false);
     if (result?.aborted) {
       setRefreshState(false);
       return;
@@ -3011,7 +4431,7 @@ function mountTokenLens(root, options) {
       resetScope();
       renderAll();
       updateDataMeta();
-      showToast('用量数据已刷新');
+      if (!silent) showToast('用量数据已刷新');
     } catch (error) {
       showToast(`刷新失败：${error instanceof Error ? error.message : String(error)}`);
     }
@@ -3028,6 +4448,7 @@ function mountTokenLens(root, options) {
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme'] });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-platform'] });
 
+  loadAutoRefreshPreference();
   loadInitial();
 
   return () => {
@@ -3037,6 +4458,7 @@ function mountTokenLens(root, options) {
     if (resizeObserver) resizeObserver.disconnect();
     if (redrawFrame) cancelAnimationFrame(redrawFrame);
     window.clearTimeout(toastTimer);
+    if (autoRefreshTimer) window.clearInterval(autoRefreshTimer);
     app.remove();
     styleEl.remove();
   };
@@ -3076,6 +4498,8 @@ function mountTokenLens(root, options) {
     const hostRef = React.useRef(null);
     const callRef = React.useRef(props.load);
     callRef.current = props.load;
+    const saveSettingsRef = React.useRef(props.saveSettings);
+    saveSettingsRef.current = props.saveSettings;
 
     React.useEffect(() => {
       const host = hostRef.current;
@@ -3089,7 +4513,8 @@ function mountTokenLens(root, options) {
       let dispose;
       try {
         dispose = mountTokenLens(root, {
-          call: (refresh, rangeDays, signal) => callRef.current(refresh, rangeDays, signal),
+          call: (refresh, windowDays, signal) => callRef.current(refresh, windowDays, signal),
+          saveSettings: (settings, signal) => saveSettingsRef.current(settings, signal),
           css: CLIENT_CSS,
           template: TEMPLATE,
         });
@@ -3127,7 +4552,7 @@ function mountTokenLens(root, options) {
       const t = ctx.locale.bind(NS);
       const connection = ctx.get('connection');
 
-      const load = (refresh, rangeDays, signal) => {
+      const load = (refresh, windowDays, signal) => {
         if (!connection || !connection.rpc || typeof connection.rpc.call !== 'function') {
           return Promise.resolve({
             ok: false,
@@ -3136,15 +4561,22 @@ function mountTokenLens(root, options) {
         }
         return connection.rpc.call(RPC_CHANNEL, RPC_METHOD, {
           refresh: refresh === true,
-          rangeDays,
+          windowDays,
         }, signal);
+      };
+
+      const saveSettings = (settings, signal) => {
+        if (!connection || !connection.rpc || typeof connection.rpc.call !== 'function') {
+          return Promise.resolve({ ok: false, error: { code: 'token-lens/no-connection', message: 'Connection service is unavailable.', details: {} } });
+        }
+        return connection.rpc.call(RPC_CHANNEL, 'saveSettings', { settings }, signal);
       };
 
       ctx.slots.inject('main', () => ctx.slots.register({
         name: 'main',
         key: PANEL_ID,
         locale: NS,
-        inject: () => ({ load }),
+        inject: () => ({ load, saveSettings }),
       }, TokenLensPage));
 
       ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({

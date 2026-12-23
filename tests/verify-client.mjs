@@ -4,12 +4,14 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   makeUnpricedSnapshot,
+  PRICES,
   scaledSnapshot,
   withPrices,
   samplesInRange,
   sumSamples,
   samplesForSession,
   windowedSnapshot,
+  withSettings,
 } from './fixtures.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -40,6 +42,21 @@ const priced = withPrices(snapshot, { complete: true });
 const partiallyPriced = withPrices(snapshot, { complete: false });
 const bigSnapshot = withPrices(scaledSnapshot(snapshot, 20000), { complete: true });
 const extremeSnapshot = withPrices(scaledSnapshot(snapshot, 1e9), { complete: true });
+const budgetSnapshot = withSettings(priced, {
+  budgets: { monthly: 0.5, accounts: { zai: 0.01 } },
+  usdToCny: 6.706,
+  aliases: { accounts: { zai: 'Z.AI 备用' }, workspaces: { '/Users/demo/projects/deepseek-harness': '主线项目' } },
+});
+const timeOfUseSnapshot = withSettings(snapshot, {
+  usdToCny: 7,
+  prices: {
+    ...PRICES,
+    'other-model': {
+      currency: 'USD', uncachedInput: 2, cacheRead: 0.2, cacheWrite: 2, output: 8,
+      offPeak: { uncachedInput: 1, cacheRead: 0.1, cacheWrite: 1, output: 4 },
+    },
+  },
+});
 
 const report = [];
 const consoleErrors = [];
@@ -90,7 +107,7 @@ async function newPage(label) {
 
 async function mount(page, options = {}) {
   const initial = options.initial ?? snapshot;
-  await page.evaluate(({ initial, refresh, css, template, initialDelay, refreshDelay, initialError, rangeSnapshot, rangeDelay, rangeError }) => {
+  await page.evaluate(({ initial, refresh, css, template, initialDelay, refreshDelay, initialError, rangeSnapshot, rangeDelay, rangeError, saveSettingsError }) => {
     window.__rpc = {
       initial,
       refresh: refresh ?? initial,
@@ -101,19 +118,26 @@ async function mount(page, options = {}) {
       rangeSnapshot: rangeSnapshot ?? null,
       rangeDelay: rangeDelay || 0,
       rangeError: rangeError || null,
+      saveSettingsError: saveSettingsError || null,
     };
     window.__calls = [];
+    window.__settingsCalls = [];
     const host = document.getElementById('host');
     const shadow = host.attachShadow({ mode: 'open' });
     window.__shadow = shadow;
     window.__dispose = mountTokenLens(shadow, {
       css,
       template,
-      call: async (doRefresh, rangeDays, signal) => {
-        window.__calls.push({ refresh: Boolean(doRefresh), rangeDays });
+      saveSettings: async (settings) => {
+        window.__settingsCalls.push(settings);
+        if (window.__rpc.saveSettingsError) return { ok: false, error: { message: window.__rpc.saveSettingsError } };
+        return { ok: true, value: { saved: Object.keys(settings) } };
+      },
+      call: async (doRefresh, windowDays, signal) => {
+        window.__calls.push({ refresh: Boolean(doRefresh), windowDays });
         const cfg = window.__rpc;
         let delay = doRefresh ? cfg.refreshDelay : cfg.initialDelay;
-        if (!doRefresh && rangeDays > 30 && cfg.rangeSnapshot) delay = cfg.rangeDelay;
+        if (!doRefresh && windowDays > 65 && cfg.rangeSnapshot) delay = cfg.rangeDelay;
         if (delay) {
           await new Promise((resolve, reject) => {
             const timer = setTimeout(resolve, delay);
@@ -130,7 +154,7 @@ async function mount(page, options = {}) {
           if (cfg.refreshError) return { ok: false, error: { message: cfg.refreshError } };
           return { ok: true, value: cfg.refresh };
         }
-        if (rangeDays > 30) {
+        if (windowDays > 65) {
           if (cfg.rangeError) return { ok: false, error: { message: cfg.rangeError } };
           if (cfg.rangeSnapshot) return { ok: true, value: cfg.rangeSnapshot };
         }
@@ -149,6 +173,7 @@ async function mount(page, options = {}) {
     rangeSnapshot: options.rangeSnapshot,
     rangeDelay: options.rangeDelay,
     rangeError: options.rangeError,
+    saveSettingsError: options.saveSettingsError,
   });
 }
 async function waitReady(page) {
@@ -467,8 +492,8 @@ try {
     await page.locator('#refreshBtn').click();
     await page.waitForFunction(() => document.getElementById('host').shadowRoot.querySelector('.kpi .kpi-note')?.textContent !== undefined);
     await page.waitForTimeout(350);
-    const calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.rangeDays}`));
-    assert(calls.join(',') === 'false:30,true:30', `应初始一次 + 刷新一次（rangeDays=30），实际 ${calls.join(',')}`);
+    const calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.windowDays}`));
+    assert(calls.join(',') === 'false:65,true:65', `应初始一次 + 刷新一次（rangeDays=30），实际 ${calls.join(',')}`);
     const notes = await kpiNotes(page);
     assert(notes[3] === '部分模型未配置单价', `部分定价提示不正确，实际 ${notes[3]}`);
     assert((await page.locator('[data-model-metric="cost"]').isDisabled()) === false, '配置单价后费用切换应启用');
@@ -561,6 +586,202 @@ try {
     assert(lines[1].includes('"修复 Token 面板"') && lines[1].includes('"深') === false, 'CSV 内容应包含会话标题');
     assert(lines[1].includes('Z.AI') && lines[1].includes('DeepSeek API'), 'CSV 应导出该会话涉及的账号');
     await page.close();
+  });
+
+  await step('工作区、会话来源筛选与关联会话可用', async () => {
+    const page = await newPage('workspace');
+    await mount(page);
+    await waitReady(page);
+    const workspaceOptions = await page.locator('#workspaceSelect option').allInnerTexts();
+    assert(workspaceOptions.includes('starpolaris') && workspaceOptions.includes('deepseek-harness'), '工作区选项应来自会话的 cwd');
+    await page.locator('[data-workspace-expand]').first().click();
+    await page.waitForTimeout(120);
+    assert((await page.locator('.workspace-top-session').count()) > 0, '展开工作区应显示 Top 会话');
+    await page.locator('#workspaceSelect').selectOption('/Users/demo/projects/deepseek-harness');
+    await page.waitForTimeout(150);
+    const rowTexts = await page.locator('#sessionBody tr[data-session-row]').allInnerTexts();
+    assert(rowTexts.length > 0 && rowTexts.every((text) => text.includes('deepseek-harness')), '工作区筛选应只留下该工作区会话');
+    await page.locator('#workspaceSelect').selectOption('all');
+    await page.waitForTimeout(150);
+    await page.locator('#sessionTypeSelect').selectOption('subagent');
+    await page.waitForTimeout(150);
+    let typeRows = await page.locator('#sessionBody tr[data-session-row]').allInnerTexts();
+    assert(typeRows.length === 1 && typeRows[0].includes('分析缓存命中率'), `子代理筛选应只显示子代理会话，实际 ${typeRows.length} 行`);
+    await page.locator('#sessionTypeSelect').selectOption('branch');
+    await page.waitForTimeout(150);
+    typeRows = await page.locator('#sessionBody tr[data-session-row]').allInnerTexts();
+    assert(typeRows.length === 1 && typeRows[0].includes('旧模型会话'), '侧会话筛选应显示 side 会话');
+    await page.locator('#sessionTypeSelect').selectOption('all');
+    await page.locator('#sessionSearch').fill('修复 Token 面板');
+    await page.waitForTimeout(120);
+    await page.locator('#sessionBody [data-session-open="session-alpha"]').click();
+    await page.waitForTimeout(160);
+    const drawerText = await page.locator('#sessionDrawer').innerText();
+    assert(drawerText.includes('deepseek-harness') && drawerText.includes('主会话'), '详情应显示工作区与会话来源');
+    assert(drawerText.includes('分析缓存命中率'), '主会话详情应列出关联的子代理会话');
+    await page.locator('#sessionDrawer .family-session[data-session-open="session-beta"]').click();
+    await page.waitForTimeout(160);
+    assert((await page.locator('#drawerTitle').innerText()) === '分析缓存命中率', '点击关联会话应打开对应详情');
+    await page.keyboard.press('Escape');
+    await page.close();
+  });
+
+  await step('自然月、自定义日期与日期校验可用', async () => {
+    const page = await newPage('date-ranges');
+    await mount(page, { initial: snapshot, rangeSnapshot: snapshot });
+    await waitReady(page);
+    const target = await page.evaluate(() => {
+      const d = new Date();
+      const p = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+      return { key: `${p.getFullYear()}-${String(p.getMonth() + 1).padStart(2, '0')}`, label: `${p.getFullYear()} 年 ${p.getMonth() + 1} 月` };
+    });
+    await page.locator('#rangePicker > summary').click();
+    await page.locator('#monthInput').fill(target.key);
+    await page.locator('[data-action="apply-month"]').click();
+    await page.waitForFunction((label) => {
+      const period = document.getElementById('host').shadowRoot.querySelector('.hero-period');
+      return Boolean(period && period.textContent.includes(label));
+    }, target.label);
+    assert((await page.locator('#rangePicker').evaluate((el) => el.open)) === false, '自然月应用后应关闭日期面板');
+    assert((await page.locator('#rangeGroup [data-range="30"]').getAttribute('aria-pressed')) === 'false', '自然月不应保留旧的 30 天按钮选中态');
+
+    const dates = await page.evaluate(() => {
+      const key = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const now = new Date();
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 3);
+      return { start: key(start), end: key(end) };
+    });
+    await page.locator('#rangePicker > summary').click();
+    await page.locator('#rangeStartInput').fill(dates.start);
+    await page.locator('#rangeEndInput').fill(dates.end);
+    await page.locator('[data-action="apply-custom-range"]').click();
+    await page.waitForFunction(() => {
+      const period = document.getElementById('host').shadowRoot.querySelector('.hero-period');
+      return Boolean(period && period.textContent.includes('所选日期'));
+    });
+    assert((await page.locator('.hero-period').innerText()).includes('所选日期'), '自定义日期应更新 Hero 周期说明');
+
+    await page.locator('#rangePicker > summary').click();
+    await page.locator('#rangeStartInput').fill(dates.end);
+    await page.locator('#rangeEndInput').fill(dates.start);
+    await page.locator('[data-action="apply-custom-range"]').click();
+    await page.waitForFunction(() => {
+      const error = document.getElementById('host').shadowRoot.querySelector('#rangePickerError');
+      return Boolean(error && !error.hidden && error.textContent.includes('开始日期不能晚于结束日期'));
+    });
+    await page.keyboard.press('Escape');
+    await page.locator('#rangeGroup [data-range="30"]').click();
+    await page.waitForTimeout(150);
+    assert((await page.locator('.hero-period').innerText()).includes('最近 30 天'), '预设时间范围仍可恢复');
+    await page.close();
+  });
+
+  await step('预算、费用趋势、上期对比、热力图与设置保存可用', async () => {
+    const page = await newPage('budget-and-settings');
+    await mount(page, { initial: budgetSnapshot });
+    await waitReady(page);
+    assert((await page.locator('#budgetAlert').isVisible()) === true, '超出预算时应显示预算提醒');
+    assert((await page.locator('#budgetAlert').innerText()).includes('预算已超出'), '预算提醒应说明已超出');
+    assert((await page.locator('#budgetPanel .budget-row').count()) === 2, '预算面板应显示月度总预算与账号预算');
+    assert((await page.locator('#budgetPanel .budget-row--over').count()) >= 1, '超出预算的行应有状态样式');
+    const budgetText = await page.locator('#budgetPanel').innerText();
+    assert(budgetText.includes('月末预测') && budgetText.includes('Z.AI 备用'), '预算面板应显示月末预测与账号别名');
+    assert((await page.locator('#accountSelect').innerText()).includes('Z.AI 备用'), '账号别名应进入账号筛选');
+    assert((await page.locator('#workspaceSelect').innerText()).includes('主线项目'), '工作区别名应进入工作区筛选');
+    assert((await page.locator('.heat-cell').count()) === 168, '时段热力图应有 7×24 个格子');
+    assert((await page.locator('.heatmap-advice').innerText()).length > 0, '时段面板应有说明');
+
+    await page.locator('[data-trend-metric="cost"]').click();
+    await page.waitForTimeout(150);
+    assert((await page.locator('#trendTitle').innerText()) === '费用趋势', '费用趋势切换应更新图表标题');
+    assert((await page.locator('#trendMeta').innerText()).includes('¥'), '费用趋势应使用人民币格式');
+    await page.locator('[data-action="toggle-compare"]').click();
+    await page.waitForTimeout(150);
+    assert((await page.locator('#trendChart .compare-line').count()) === 1, '对比上期应绘制虚线');
+    await page.locator('#trendChart .hit-area[data-index="29"]').dispatchEvent('pointerenter');
+    await page.waitForTimeout(120);
+    assert((await page.locator('#chartTooltip').innerText()).includes('上期合计'), 'tooltip 应显示上期合计');
+    await page.locator('#chartWrap').dispatchEvent('pointerleave');
+
+    await page.locator('#settingsBtn').click();
+    await page.waitForSelector('#settingsDialog[open]');
+    const initialSettings = JSON.parse(await page.locator('#settingsTextarea').inputValue());
+    assert(initialSettings.budgets.monthly === 0.5 && initialSettings.aliases.accounts.zai === 'Z.AI 备用', '设置对话框应载入当前预算与别名');
+    await page.locator('[data-action="fill-official-prices"]').click();
+    const preset = JSON.parse(await page.locator('#settingsTextarea').inputValue());
+    assert(preset.prices['glm-5.4'].currency === 'USD' && preset.prices['deepseek-flash'].offPeak, '官方参考价应包含美元与峰谷分时字段');
+    assert(preset.budgets.monthly === 0.5, '填入官方价不应清除已有预算');
+    await page.locator('[data-action="save-settings"]').click();
+    await page.waitForFunction(() => !document.getElementById('host').shadowRoot.querySelector('#settingsDialog')?.open);
+    const saved = await page.evaluate(() => window.__settingsCalls);
+    assert(saved.length === 1 && saved[0].budgets.monthly === 0.5, '保存设置应发送完整设置对象');
+    assert(saved[0].prices['deepseek-v4-pro'].offPeak.output === 13.5, '保存设置应带上分时价');
+    await page.close();
+  });
+
+  await step('美元单价与 DeepSeek 分时价可用于费用估算', async () => {
+    const page = await newPage('time-of-use');
+    await mount(page, { initial: timeOfUseSnapshot });
+    await waitReady(page);
+    await page.locator('#sessionSearch').fill('旧模型会话');
+    await page.waitForTimeout(120);
+    await page.locator('#sessionBody [data-session-open="session-gamma"]').click();
+    await page.waitForTimeout(160);
+    const total = await page.locator('#sessionDrawer .drawer-cost-row.total strong').innerText();
+    assert(total === '¥0.51', `12:00 空闲价 + USD 7.0 应约 ¥0.51，实际 ${total}`);
+    assert((await page.locator('.heatmap-advice').innerText()).includes('空闲时段'), '配置分时价后热力图应给出空闲时段提示');
+    await page.keyboard.press('Escape');
+    await page.close();
+  });
+
+  await step('月报 Markdown/JSON 导出与自动刷新可用', async () => {
+    const page = await newPage('reports');
+    await mount(page, { initial: budgetSnapshot });
+    await waitReady(page);
+    const markdownPromise = page.waitForEvent('download', { timeout: 5000 });
+    await page.locator('#reportMdBtn').click();
+    const markdownDownload = await markdownPromise;
+    const markdownPath = await markdownDownload.path();
+    const markdown = fs.readFileSync(markdownPath, 'utf8');
+    assert(markdownDownload.suggestedFilename().startsWith('token-lens-report-30d-'), 'Markdown 报告文件名应带时间范围');
+    assert(markdown.includes('# Token Lens 使用报告') && markdown.includes('## 工作区') && markdown.includes('## 本月预算'), 'Markdown 报告应包含总览、工作区与预算');
+    const jsonPromise = page.waitForEvent('download', { timeout: 5000 });
+    await page.locator('#reportJsonBtn').click();
+    const jsonDownload = await jsonPromise;
+    const report = JSON.parse(fs.readFileSync(await jsonDownload.path(), 'utf8'));
+    assert(report.schema === 'token-lens-report@1', 'JSON 报告应带 schema 标识');
+    assert(report.workspaces.length > 0 && report.topSessions.length > 0, 'JSON 报告应包含工作区与 Top 会话');
+    assert(report.budget && report.budget.rows.length === 2, 'JSON 报告应包含预算行');
+    await page.close();
+
+    const autoPage = await newPage('auto-refresh');
+    await autoPage.evaluate(() => {
+      const original = window.setInterval.bind(window);
+      window.__intervals = [];
+      window.setInterval = (fn, ms) => {
+        const id = original(fn, ms);
+        window.__intervals.push({ fn, ms, id });
+        return id;
+      };
+    });
+    await mount(autoPage);
+    await waitReady(autoPage);
+    await autoPage.locator('#autoRefreshSelect').selectOption('15');
+    await autoPage.waitForTimeout(100);
+    const before = await autoPage.evaluate(() => window.__calls.length);
+    const scheduled = await autoPage.evaluate(() => {
+      const item = window.__intervals.filter((entry) => entry.ms === 15000).at(-1);
+      if (!item) return false;
+      item.fn();
+      return true;
+    });
+    assert(scheduled, '选择 15 秒应创建自动刷新定时器');
+    await autoPage.waitForFunction((count) => window.__calls.length > count, before);
+    const lastCall = await autoPage.evaluate(() => window.__calls.at(-1));
+    assert(lastCall.refresh === true, '自动刷新应请求 refresh=true');
+    await autoPage.locator('#autoRefreshSelect').selectOption('0');
+    await autoPage.close();
   });
 
   await step('大 Token 数在 1042px 与窄容器下不裁切，数字自动缩放', async () => {
@@ -662,8 +883,8 @@ try {
     }, { expected: total90 }, { timeout: 10_000 });
     await page.waitForTimeout(900);
     assert((await heroNumber(page)) === total90, '按需加载后的 90 天总量不正确');
-    let calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.rangeDays}`));
-    assert(calls.join(',') === 'false:30,false:90', `应按需请求 rangeDays=90，实际 ${calls.join(',')}`);
+    let calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.windowDays}`));
+    assert(calls.join(',') === 'false:65,false:185', `应按需请求 rangeDays=90，实际 ${calls.join(',')}`);
     const focused90 = await page.evaluate(() => document.getElementById('host').shadowRoot.activeElement?.getAttribute('data-range'));
     assert(focused90 === '90', `90 天加载成功后焦点应留在 90 天按钮，实际 ${focused90}`);
     await page.locator('#rangeGroup [data-range="30"]').click();
@@ -671,7 +892,7 @@ try {
     assert((await heroNumber(page)) === fmtInteger(sumSamples(samplesInRange(snapshot, { days: 30 })).total), '回到 30 天时使用了错误数据');
     await page.locator('#rangeGroup [data-range="90"]').click();
     await page.waitForTimeout(200);
-    calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.rangeDays}`));
+    calls = await page.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.windowDays}`));
     assert(calls.length === 2, '已加载 185 天窗口后再次切到 90 天不应重复请求');
     await page.close();
 
@@ -700,8 +921,8 @@ try {
     await cancelPage.waitForTimeout(150);
     assert((await heroNumber(cancelPage)) === fmtInteger(sumSamples(samplesInRange(small, { days: 30 })).total), '取消加载后应保留原 30 天视图');
     assert((await cancelPage.locator('#rangeGroup [data-range="30"]').getAttribute('aria-pressed')) === 'true', '取消加载后范围选择应保持 30 天');
-    const cancelCalls = await cancelPage.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.rangeDays}`));
-    assert(cancelCalls.join(',') === 'false:30,false:90', `取消应只中止 90 天请求，实际 ${cancelCalls.join(',')}`);
+    const cancelCalls = await cancelPage.evaluate(() => window.__calls.map((call) => `${call.refresh}:${call.windowDays}`));
+    assert(cancelCalls.join(',') === 'false:65,false:185', `取消应只中止 90 天请求，实际 ${cancelCalls.join(',')}`);
     assert((await cancelPage.evaluate(() => document.getElementById('host').shadowRoot.activeElement?.getAttribute('data-range'))) === '90', '取消后焦点应回到 90 天按钮');
     await cancelPage.close();
   });

@@ -41,19 +41,34 @@ export function usageTotal(usage) {
 export function normalizePrices(raw) {
   const prices = {};
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return prices;
-  for (const [key, value] of Object.entries(raw)) {
-    const model = String(key).trim();
-    if (!model || value === null || typeof value !== 'object') continue;
-    const rate = (field) => {
+  const readRate = (value) => {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return undefined;
+    const read = (field) => {
       const number = value[field];
       return Number.isFinite(number) && number >= 0 ? number : undefined;
     };
-    const uncachedInput = rate('uncachedInput');
-    const cacheRead = rate('cacheRead');
-    const cacheWrite = rate('cacheWrite');
-    const output = rate('output');
-    if ([uncachedInput, cacheRead, cacheWrite, output].some((number) => number === undefined)) continue;
-    prices[model] = { uncachedInput, cacheRead, cacheWrite, output };
+    const uncachedInput = read('uncachedInput');
+    const cacheRead = read('cacheRead');
+    const cacheWrite = read('cacheWrite');
+    const output = read('output');
+    return [uncachedInput, cacheRead, cacheWrite, output].some((number) => number === undefined)
+      ? undefined
+      : { uncachedInput, cacheRead, cacheWrite, output };
+  };
+  for (const [key, value] of Object.entries(raw)) {
+    const model = String(key).trim();
+    if (!model || value === null || typeof value !== 'object') continue;
+    const rate = readRate(value);
+    if (!rate) continue;
+    if (value.currency !== undefined) {
+      if (value.currency !== 'CNY' && value.currency !== 'USD') continue;
+      rate.currency = value.currency;
+    }
+    if (value.offPeak !== undefined) {
+      const offPeak = readRate(value.offPeak);
+      if (offPeak) rate.offPeak = offPeak;
+    }
+    prices[model] = rate;
   }
   return prices;
 }
@@ -62,6 +77,36 @@ export function normalizePrices(raw) {
 export function rateFor(prices, provider, model) {
   if (!prices || !model) return undefined;
   return prices[`${provider}/${model}`] ?? prices[model];
+}
+
+/** Normalize optional budgets (CNY; monthly total and per-provider monthly limits). */
+export function normalizeBudgets(raw) {
+  const budgets = { monthly: 0, accounts: {} };
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return budgets;
+  if (Number.isFinite(raw.monthly) && raw.monthly >= 0) budgets.monthly = raw.monthly;
+  if (raw.accounts && typeof raw.accounts === 'object' && !Array.isArray(raw.accounts)) {
+    for (const [provider, value] of Object.entries(raw.accounts)) {
+      if (typeof provider === 'string' && provider.trim() && Number.isFinite(value) && value >= 0) {
+        budgets.accounts[provider.trim()] = value;
+      }
+    }
+  }
+  return budgets;
+}
+
+/** Normalize optional display aliases for provider routes and workspace paths. */
+export function normalizeAliases(raw) {
+  const aliases = { accounts: {}, workspaces: {} };
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return aliases;
+  for (const group of ['accounts', 'workspaces']) {
+    if (!raw[group] || typeof raw[group] !== 'object' || Array.isArray(raw[group])) continue;
+    for (const [key, value] of Object.entries(raw[group])) {
+      if (typeof key === 'string' && key.trim() && typeof value === 'string' && value.trim()) {
+        aliases[group][key.trim()] = value.trim();
+      }
+    }
+  }
+  return aliases;
 }
 
 function lastStreamUsage(stream) {
@@ -177,6 +222,9 @@ export function buildSnapshot(entries, options = {}) {
       createdAt,
       lastEventAt: Math.max(folded.lastEventAt || 0, createdAt),
       origin: header.origin ?? entry.origin ?? null,
+      cwd: typeof header.cwd === 'string' && header.cwd.trim() ? header.cwd.trim() : null,
+      parentSession: typeof header.parentSession === 'string' ? header.parentSession : null,
+      agentPreset: typeof header.agentPreset === 'string' ? header.agentPreset : null,
       samples,
     });
   }
@@ -184,6 +232,9 @@ export function buildSnapshot(entries, options = {}) {
   sessions.sort((left, right) => right.lastEventAt - left.lastEventAt);
   const prices = options.prices && typeof options.prices === 'object' ? options.prices : {};
   const providerNames = options.providerNames && typeof options.providerNames === 'object' ? options.providerNames : {};
+  const budgets = normalizeBudgets(options.budgets);
+  const aliases = normalizeAliases(options.aliases);
+  const usdToCny = Number.isFinite(options.usdToCny) && options.usdToCny > 0 ? options.usdToCny : null;
   return {
     version: 1,
     generatedAt: now,
@@ -191,6 +242,9 @@ export function buildSnapshot(entries, options = {}) {
     pricingEnabled: Object.keys(prices).length > 0,
     prices,
     providerNames,
+    usdToCny,
+    budgets,
+    aliases,
     sessions,
     warnings: Array.isArray(options.warnings) ? options.warnings : [],
   };

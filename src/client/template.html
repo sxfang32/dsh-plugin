@@ -16,6 +16,26 @@
     </div>
     <div class="topbar-right">
       <span class="data-meta" id="dataMeta"></span>
+      <label class="auto-refresh-field" for="autoRefreshSelect">
+        <span class="sr-only">自动刷新间隔</span>
+        <span class="select-shell auto-refresh-shell">
+          <select id="autoRefreshSelect" aria-label="自动刷新间隔">
+            <option value="0">自动刷新：关</option>
+            <option value="15">自动刷新：15 秒</option>
+            <option value="30">自动刷新：30 秒</option>
+            <option value="60">自动刷新：60 秒</option>
+          </select>
+          <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </label>
+      <button id="settingsBtn" class="icon-btn settings-btn" type="button" aria-label="单价、预算与别名设置" title="单价、预算与别名设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h6M14 7h6M4 12h10M18 12h2M4 17h3M11 17h9"></path>
+          <circle cx="12" cy="7" r="2"></circle>
+          <circle cx="16" cy="12" r="2"></circle>
+          <circle cx="9" cy="17" r="2"></circle>
+        </svg>
+      </button>
       <button id="refreshBtn" class="icon-btn refresh-btn" type="button" aria-label="刷新用量数据" title="刷新用量数据">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 11a8 8 0 1 0-2.3 6.2"></path>
@@ -33,6 +53,31 @@
         <button type="button" data-range="90" aria-pressed="false">90 天</button>
       </div>
       <span class="date-range" id="dateRange" aria-live="polite"></span>
+      <details id="rangePicker" class="range-picker">
+        <summary class="range-picker-btn" aria-label="选择自然月或自定义日期范围" title="选择自然月或自定义日期范围">日期范围<span class="range-picker-arrow" aria-hidden="true">▾</span></summary>
+        <div class="range-picker-panel">
+          <div class="range-picker-field">
+            <label class="range-picker-label" for="monthInput">自然月</label>
+            <div class="range-picker-row">
+              <input id="monthInput" type="month" aria-label="选择自然月">
+              <button type="button" class="btn secondary" data-action="apply-month">查看该月</button>
+            </div>
+          </div>
+          <div class="range-picker-field">
+            <span class="range-picker-label">自定义日期</span>
+            <div class="range-picker-row">
+              <input id="rangeStartInput" type="date" aria-label="开始日期">
+              <span aria-hidden="true">至</span>
+              <input id="rangeEndInput" type="date" aria-label="结束日期">
+            </div>
+            <div class="range-picker-actions">
+              <button type="button" class="btn primary" data-action="apply-custom-range">应用自定义范围</button>
+            </div>
+          </div>
+          <p id="rangePickerError" class="range-picker-error" role="alert" hidden></p>
+          <p class="range-picker-hint">数据窗口覆盖最近 185 天；自定义范围最长 90 天，并需保留等长的对比周期。</p>
+        </div>
+      </details>
       <span class="toolbar-grow"></span>
       <label class="model-field" for="accountSelect">
         <span class="model-field-label">账号</span>
@@ -52,13 +97,34 @@
           <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </span>
       </label>
+      <label class="model-field" for="workspaceSelect">
+        <span class="model-field-label">工作区</span>
+        <span class="select-shell">
+          <select id="workspaceSelect" aria-label="按工作区筛选" title="工作区来自会话记录的工作目录">
+            <option value="all">全部工作区</option>
+          </select>
+          <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </label>
+      <label class="model-field" for="sessionTypeSelect">
+        <span class="model-field-label">会话</span>
+        <span class="select-shell">
+          <select id="sessionTypeSelect" aria-label="按会话类型筛选">
+            <option value="all">全部会话</option>
+          </select>
+          <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+      </label>
     </section>
 
     <div id="dataWarning" class="data-warning" role="status" hidden></div>
+    <div id="budgetAlert" class="budget-alert" role="status" hidden></div>
 
     <section id="heroSection" class="hero" aria-label="用量总览"></section>
 
     <section id="kpiSection" class="kpi-grid" aria-label="关键指标"></section>
+
+    <section id="budgetPanel" class="budget-panel" aria-label="本月预算" aria-labelledby="budgetTitle"></section>
 
     <div class="primary-grid">
       <article id="trendPanel" class="panel trend-panel" aria-labelledby="trendTitle"></article>
@@ -69,6 +135,10 @@
       <article id="modelPanel" class="panel model-panel" aria-labelledby="modelTitle"></article>
       <article id="signalPanel" class="panel signal-panel" aria-labelledby="signalTitle"></article>
     </div>
+
+    <section id="workspacePanel" class="panel workspace-panel" aria-labelledby="workspaceTitle"></section>
+
+    <section id="heatmapPanel" class="panel heatmap-panel" aria-labelledby="heatmapTitle"></section>
 
     <section id="tablePanel" class="panel table-panel" aria-labelledby="tableTitle">
       <header class="panel-head table-head">
@@ -90,6 +160,12 @@
               <path d="M12 3v12m0 0 4.3-4.3M12 15l-4.3-4.3M4 17.5v1.7A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.7"></path>
             </svg>
             <span>导出 CSV</span>
+          </button>
+          <button id="reportMdBtn" class="btn secondary report-btn" type="button" title="导出当前筛选范围的 Markdown 使用报告">
+            <span>导出月报</span>
+          </button>
+          <button id="reportJsonBtn" class="btn secondary report-btn" type="button" title="导出当前筛选范围的 JSON 使用报告">
+            <span>JSON</span>
           </button>
           <div class="sort-control" role="group" aria-label="会话排序">
             <span class="select-shell sort-select">
@@ -151,7 +227,7 @@
         <span class="footer-dot" aria-hidden="true">·</span>
         <span>Token = 未缓存输入 + 缓存读取 + 缓存写入 + 输出</span>
         <span class="footer-dot" aria-hidden="true">·</span>
-        <span>统计范围最多 90 天；对比区间为前一个等长周期</span>
+        <span>数据窗口最近 185 天；自定义范围最长 90 天；对比区间为前一个等长周期</span>
         <span class="footer-dot" aria-hidden="true">·</span>
         <span>账号 = 模型调用的 provider 路由</span>
       </div>
@@ -170,3 +246,27 @@
     <button type="button" class="btn secondary" data-action="cancel-range-load">取消加载</button>
   </div>
 </div>
+<dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+  <div class="settings-card">
+    <header class="settings-head">
+      <div>
+        <span class="eyebrow">PRICING, BUDGET &amp; ALIASES</span>
+        <h2 id="settingsTitle">单价、预算与别名</h2>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-settings" aria-label="关闭设置" title="关闭设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </header>
+    <p class="settings-desc">配置模型单价（每百万 tokens）、美元汇率、月度预算和显示别名。JSON 会写入 Token Lens 的插件配置；保存后插件会重新加载。</p>
+    <label class="sr-only" for="settingsTextarea">Token Lens 设置 JSON</label>
+    <textarea id="settingsTextarea" class="settings-textarea" spellcheck="false" autocomplete="off" aria-describedby="settingsHelp"></textarea>
+    <p id="settingsError" class="settings-error" role="alert" hidden></p>
+    <p id="settingsHelp" class="settings-hint">价格支持可选 <code>currency: "CNY"|"USD"</code>、<code>usdToCny</code>，以及 DeepSeek 分时价 <code>offPeak</code>（工作日 09–12 / 14–18 为高峰，节假日未计）。预算按人民币自然月。工作区别名键为完整 cwd；<code>autoRefreshSeconds</code> 支持 0 / 15 / 30 / 60（仅保存在此浏览器）。</p>
+    <div class="settings-actions">
+      <button type="button" class="btn secondary" data-action="fill-official-prices">填入官方参考价</button>
+      <span class="settings-actions-grow"></span>
+      <button type="button" class="btn secondary" data-action="close-settings">取消</button>
+      <button type="button" class="btn primary" data-action="save-settings">保存设置</button>
+    </div>
+  </div>
+</dialog>

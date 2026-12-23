@@ -3,6 +3,8 @@ import {
   HISTORY_DAYS,
   buildSnapshot,
   foldSessionUsage,
+  normalizeAliases,
+  normalizeBudgets,
   normalizePrices,
   usageTotal,
 } from './src/host/usage.js';
@@ -49,6 +51,9 @@ async function mapLimit(items, limit, worker, signal) {
  */
 export function apply(ctx, config = {}) {
   const prices = normalizePrices(config?.prices);
+  const budgets = normalizeBudgets(config?.budgets);
+  const aliases = normalizeAliases(config?.aliases);
+  const usdToCny = Number.isFinite(config?.usdToCny) && config.usdToCny > 0 ? config.usdToCny : null;
   const caches = new Map();
   const inflights = new Map();
 
@@ -127,6 +132,9 @@ export function apply(ctx, config = {}) {
       prices,
       warnings,
       providerNames,
+      budgets,
+      aliases,
+      usdToCny,
     });
     snapshot.stats = {
       durationMs: Math.max(0, Date.now() - startedAt),
@@ -170,6 +178,55 @@ export function apply(ctx, config = {}) {
         },
       };
     }
+    if (method === 'saveSettings') {
+      try {
+        const data = payload?.settings;
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          return {
+            ok: false,
+            error: { code: 'token-lens/invalid-settings', message: '缺少设置内容。', details: {} },
+          };
+        }
+        const editor = typeof ctx.get === 'function' ? ctx.get('configEditor') : undefined;
+        const entry = ctx.fiber?.entry;
+        if (!editor || typeof editor.edit !== 'function' || !entry) {
+          return {
+            ok: false,
+            error: { code: 'token-lens/settings-unavailable', message: '当前 DSH 不支持在页面内保存设置。', details: {} },
+          };
+        }
+        const next = {};
+        if (Object.hasOwn(data, 'prices')) {
+          if (!data.prices || typeof data.prices !== 'object' || Array.isArray(data.prices)) {
+            return { ok: false, error: { code: 'token-lens/invalid-prices', message: '价格配置必须是对象。', details: {} } };
+          }
+          const normalized = normalizePrices(data.prices);
+          if (Object.keys(normalized).length !== Object.keys(data.prices).length) {
+            return {
+              ok: false,
+              error: { code: 'token-lens/invalid-prices', message: '价格配置无效：每个模型需要四个非负单价；币种只能是 CNY 或 USD。', details: {} },
+            };
+          }
+          next.prices = normalized;
+        }
+        if (Object.hasOwn(data, 'usdToCny')) {
+          if (data.usdToCny !== null && (!Number.isFinite(data.usdToCny) || data.usdToCny <= 0)) {
+            return { ok: false, error: { code: 'token-lens/invalid-rate', message: '美元汇率必须是正数，或留空。', details: {} } };
+          }
+          next.usdToCny = data.usdToCny;
+        }
+        if (Object.hasOwn(data, 'budgets')) next.budgets = normalizeBudgets(data.budgets);
+        if (Object.hasOwn(data, 'aliases')) next.aliases = normalizeAliases(data.aliases);
+        await editor.edit(entry, (current) => ({ ...current, ...next }));
+        return { ok: true, value: { saved: Object.keys(next) } };
+      } catch (error) {
+        if (signal?.aborted) throw error;
+        return {
+          ok: false,
+          error: { code: 'token-lens/save-failed', message: error instanceof Error ? error.message : String(error), details: {} },
+        };
+      }
+    }
     if (method !== METHOD) {
       return {
         ok: false,
@@ -185,7 +242,10 @@ export function apply(ctx, config = {}) {
       const rangeDays = payload?.rangeDays === 7 || payload?.rangeDays === 30 || payload?.rangeDays === 90
         ? payload.rangeDays
         : null;
-      const windowDays = rangeDays === null ? HISTORY_DAYS : Math.min(HISTORY_DAYS, rangeDays * 2 + 5);
+      const requestedWindow = Number.isFinite(payload?.windowDays)
+        ? Math.max(1, Math.min(HISTORY_DAYS, Math.floor(payload.windowDays)))
+        : null;
+      const windowDays = requestedWindow ?? (rangeDays === null ? HISTORY_DAYS : Math.min(HISTORY_DAYS, rangeDays * 2 + 5));
       const value = await loadSnapshot(payload?.refresh === true, signal, windowDays);
       return { ok: true, value };
     } catch (error) {

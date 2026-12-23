@@ -9,7 +9,7 @@ const usage = (input, output, cacheRead = 0, cacheWrite = 0) => ({
   cacheWriteTokens: cacheWrite,
 });
 
-function makeHarness({ items, logs, listError, providers } = {}) {
+function makeHarness({ items, logs, listError, providers, configEditor } = {}) {
   const handles = [];
   const reads = [];
   const disposed = [];
@@ -24,6 +24,7 @@ function makeHarness({ items, logs, listError, providers } = {}) {
     },
   };
   const ctx = {
+    fiber: { entry: { id: 'token-lens' } },
     sessionController: {
       async list() {
         if (listError) throw listError;
@@ -50,6 +51,7 @@ function makeHarness({ items, logs, listError, providers } = {}) {
       if (name === 'llm' && providers !== undefined) {
         return { listProviders: async () => providers };
       }
+      if (name === 'configEditor') return configEditor;
       return undefined;
     },
     inject(deps, callback) {
@@ -246,4 +248,97 @@ test('prices from config are normalized and exposed with pricingEnabled', async 
   assert.equal(result.ok, true);
   assert.equal(result.value.pricingEnabled, true);
   assert.equal(result.value.prices['deepseek-chat'].output, 8);
+});
+
+
+test('session header metadata exposes workspace and session lineage', async () => {
+  const { ctx, handles } = makeHarness({ items: [summary('s1')], logs: { s1: log('s1', Date.now() - 100) } });
+  ctx.sessionQuery.observeSession = async () => ({
+    header: {
+      id: 's1',
+      createdAt: Date.now() - 2_000,
+      cwd: '/Users/demo/projects/deepseek-harness',
+      parentSession: 'parent-1',
+      origin: 'subagent',
+      agentPreset: 'default',
+    },
+    events: log('s1', Date.now() - 1_000).events,
+    [Symbol.dispose]() {},
+  });
+  apply(ctx, {});
+  const result = await handles[0].handler('summary', {}, signal(), owner);
+  assert.equal(result.ok, true);
+  const session = result.value.sessions[0];
+  assert.equal(session.cwd, '/Users/demo/projects/deepseek-harness');
+  assert.equal(session.parentSession, 'parent-1');
+  assert.equal(session.origin, 'subagent');
+  assert.equal(session.agentPreset, 'default');
+});
+
+test('windowDays accepts larger history windows and config carries budgets, aliases and FX', async () => {
+  const { ctx, handles } = makeHarness({
+    items: [summary('s1')],
+    logs: { s1: log('s1', Date.now() - 100) },
+  });
+  apply(ctx, {
+    windowDays: 88,
+    usdToCny: 6.706,
+    budgets: { monthly: 200, accounts: { zai: 50, bad: -1 } },
+    aliases: { accounts: { zai: 'Z.AI 备用' }, workspaces: { '/Users/demo/projects/deepseek-harness': '主线项目' } },
+    prices: {
+      'deepseek-chat': {
+        uncachedInput: 2, cacheRead: 0.04, cacheWrite: 2, output: 8,
+        offPeak: { uncachedInput: 1, cacheRead: 0.02, cacheWrite: 1, output: 4 },
+      },
+      'zai/glm-5.4': {
+        currency: 'USD', uncachedInput: 1.4, cacheRead: 0.26, cacheWrite: 1.4, output: 4.4,
+      },
+    },
+  });
+  const result = await handles[0].handler('summary', { windowDays: 88 }, signal(), owner);
+  assert.equal(result.ok, true);
+  assert.equal(result.value.historyDays, 88);
+  assert.equal(result.value.usdToCny, 6.706);
+  assert.deepEqual(result.value.budgets, { monthly: 200, accounts: { zai: 50 } });
+  assert.equal(result.value.aliases.accounts.zai, 'Z.AI 备用');
+  assert.equal(result.value.prices['deepseek-chat'].offPeak.output, 4);
+  assert.equal(result.value.prices['zai/glm-5.4'].currency, 'USD');
+});
+
+test('saveSettings validates and writes complete settings through configEditor', async () => {
+  const edited = [];
+  const editor = {
+    async edit(entry, change) {
+      assert.equal(entry.id, 'token-lens');
+      edited.push(change({ prices: { old: { uncachedInput: 1, cacheRead: 0.1, cacheWrite: 1, output: 2 } } }, {}));
+    },
+  };
+  const { ctx, handles } = makeHarness({
+    items: [summary('s1')],
+    logs: { s1: log('s1', Date.now() - 100) },
+    configEditor: editor,
+  });
+  apply(ctx, {});
+  const result = await handles[0].handler('saveSettings', {
+    settings: {
+      usdToCny: 6.706,
+      budgets: { monthly: 200, accounts: { zai: 50 } },
+      aliases: { accounts: { zai: 'Z.AI 备用' }, workspaces: {} },
+      prices: {
+        'deepseek-chat': {
+          uncachedInput: 2, cacheRead: 0.04, cacheWrite: 2, output: 8,
+          offPeak: { uncachedInput: 1, cacheRead: 0.02, cacheWrite: 1, output: 4 },
+        },
+      },
+    },
+  }, signal(), owner);
+  assert.equal(result.ok, true);
+  assert.equal(edited.length, 1);
+  assert.equal(edited[0].usdToCny, 6.706);
+  assert.equal(edited[0].budgets.monthly, 200);
+  assert.equal(edited[0].aliases.accounts.zai, 'Z.AI 备用');
+  assert.equal(edited[0].prices['deepseek-chat'].offPeak.output, 4);
+  const invalid = await handles[0].handler('saveSettings', { settings: { prices: { bad: { uncachedInput: -1 } } } }, signal(), owner);
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.error.code, 'token-lens/invalid-prices');
 });
