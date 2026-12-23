@@ -35,7 +35,7 @@ DSH's built-in usage view tells you what the current session has used. Token Len
 - **Session details**: a per-turn usage chart (with an expandable data table), composition, stats, and a cost breakdown. Long sessions show the latest 16 turns and state the total turn count.
 - **Accessibility**: semantic headings, keyboard support, focus trapping/restoration, `inert` background behind the drawer, `aria-live` table updates, and an expandable per-turn data table; respects `prefers-reduced-motion`.
 - **Native theme**: all styles consume DSH `--dsw-*` tokens and follow the host's light/dark theme. The accent green is consistently `#3BA08E`, reserved for charts and marks. The page runs in a Shadow DOM without an iframe and does not leak styles into the host.
-- **Full integer token values with thousands separators** (e.g. `9,534,330`) — never K/M/B. Cost amounts are shown in CNY with two decimals.
+- **Full integer token values with thousands separators** (e.g. `9,534,330`) — never K/M/B. Cost amounts are shown in CNY with two decimals. Long values scale down automatically inside their card, header, or axis so they do not clip; the overall typography stays compact for the DSH main panel.
 
 ## Installation
 
@@ -162,7 +162,7 @@ Runtime files:
 npm install            # playwright-core for the UI checks
 npm run build          # regenerate client.js
 npm test               # Host aggregation and RPC tests (18)
-npm run test:ui        # component-level interaction checks (20; requires Chrome)
+npm run test:ui        # component-level interaction checks (21; requires Chrome)
 node --check index.js && node --check client.js
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-lens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Token Lens — a native DeepSeek Harness dashboard for real token usage across local sessions.",
   "license": "MIT",

@@ -35,6 +35,18 @@ export function totalOf(usage) {
   return usage.uncachedInputTokens + usage.cacheReadTokens + usage.cacheWriteTokens + usage.outputTokens;
 }
 
+export function scaledSnapshot(snapshot, factor) {
+  const copy = structuredClone(snapshot);
+  for (const session of copy.sessions) {
+    for (const sample of session.samples) {
+      for (const field of ['uncachedInputTokens', 'cacheReadTokens', 'cacheWriteTokens', 'outputTokens']) {
+        sample.usage[field] = Math.round(sample.usage[field] * factor);
+      }
+    }
+  }
+  return copy;
+}
+
 export function makeUnpricedSnapshot() {
   const now = Date.now();
   const sessions = [

@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import {
   makeUnpricedSnapshot,
+  scaledSnapshot,
   withPrices,
   samplesInRange,
   sumSamples,
@@ -37,6 +38,8 @@ const designTheme = fs.readFileSync(path.join(themeFixtures, 'dsh-theme-design-p
 const snapshot = makeUnpricedSnapshot();
 const priced = withPrices(snapshot, { complete: true });
 const partiallyPriced = withPrices(snapshot, { complete: false });
+const bigSnapshot = withPrices(scaledSnapshot(snapshot, 20000), { complete: true });
+const extremeSnapshot = withPrices(scaledSnapshot(snapshot, 1e9), { complete: true });
 
 const report = [];
 const consoleErrors = [];
@@ -159,6 +162,32 @@ const appAttr = (page, name) => page.evaluate((attribute) => {
 const heroNumber = (page) => page.locator('.hero-number').innerText();
 const kpiValues = (page) => page.locator('.kpi .kpi-value').allInnerTexts();
 const kpiNotes = (page) => page.locator('.kpi .kpi-note').allInnerTexts();
+
+async function layoutOverflowReport(page) {
+  return page.evaluate(() => {
+    const shadow = document.getElementById('host').shadowRoot;
+    const issues = [];
+    for (const selector of ['.hero-total', '.hero-fact-value', '.kpi-value-wrap', '.model-value-wrap', '.signal-value', '.drawer-total']) {
+      for (const element of shadow.querySelectorAll(selector)) {
+        if (!element.getClientRects().length) continue;
+        if (element.scrollWidth > element.clientWidth + 1) {
+          issues.push(`${selector} 横向溢出 ${element.scrollWidth - element.clientWidth}px：${element.textContent.trim().slice(0, 40)}`);
+        }
+      }
+    }
+    const shell = shadow.querySelector('#pageShell');
+    if (shell.scrollWidth > shell.clientWidth + 1) issues.push(`pageShell 横向溢出 ${shell.scrollWidth - shell.clientWidth}px`);
+    const svg = shadow.querySelector('#trendChart');
+    if (svg) {
+      const width = svg.viewBox.baseVal.width;
+      for (const label of svg.querySelectorAll('.axis-label')) {
+        const box = label.getBBox();
+        if (box.x < -0.5 || box.x + box.width > width + 0.5) issues.push(`图表刻度越界：${label.textContent}`);
+      }
+    }
+    return issues;
+  });
+}
 
 try {
   /* -------------------------------------------------------------------------- */
@@ -532,6 +561,59 @@ try {
     assert(lines[1].includes('"修复 Token 面板"') && lines[1].includes('"深') === false, 'CSV 内容应包含会话标题');
     assert(lines[1].includes('Z.AI') && lines[1].includes('DeepSeek API'), 'CSV 应导出该会话涉及的账号');
     await page.close();
+  });
+
+  await step('大 Token 数在 1042px 与窄容器下不裁切，数字自动缩放', async () => {
+    const page = await newPage('numeric-overflow');
+    await page.evaluate(() => { document.getElementById('host').style.width = '1042px'; });
+    await mount(page, { initial: bigSnapshot });
+    await waitReady(page);
+    for (const width of [1042, 1360, 900, 600]) {
+      await page.evaluate((nextWidth) => { document.getElementById('host').style.width = `${nextWidth}px`; }, width);
+      await page.waitForTimeout(500);
+      const issues = await layoutOverflowReport(page);
+      assert(issues.length === 0, `${width}px 大数字布局溢出：${issues.slice(0, 4).join('；')}`);
+    }
+
+    await page.evaluate(() => { document.getElementById('host').style.width = '1042px'; });
+    await page.waitForTimeout(450);
+    await page.locator('#trendChart .hit-area[data-index="29"]').dispatchEvent('pointerenter');
+    await page.waitForTimeout(150);
+    const tooltipCheck = await page.evaluate(() => {
+      const shadow = document.getElementById('host').shadowRoot;
+      const wrap = shadow.querySelector('#chartWrap');
+      const tip = shadow.querySelector('#chartTooltip');
+      if (!wrap || !tip || tip.hidden) return { shown: false };
+      return {
+        shown: true,
+        clipped: tip.scrollWidth > tip.clientWidth + 1,
+        outside: tip.getBoundingClientRect().left < wrap.getBoundingClientRect().left - 1 || tip.getBoundingClientRect().right > wrap.getBoundingClientRect().right + 1,
+      };
+    });
+    assert(tooltipCheck.shown, '大数字下趋势图 tooltip 应可显示');
+    assert(!tooltipCheck.clipped && !tooltipCheck.outside, '大数字下趋势图 tooltip 溢出');
+    await page.locator('#chartWrap').dispatchEvent('pointerleave');
+
+    await page.locator('#sessionSearch').fill('旧模型会话');
+    await page.waitForTimeout(120);
+    await page.locator('#sessionBody [data-session-open="session-gamma"]').click();
+    await page.waitForTimeout(180);
+    const drawerIssues = await layoutOverflowReport(page);
+    assert(drawerIssues.length === 0, `详情抽屉大数字溢出：${drawerIssues.slice(0, 4).join('；')}`);
+    await page.keyboard.press('Escape');
+    await page.close();
+
+    const extreme = await newPage('numeric-extreme');
+    await extreme.evaluate(() => { document.getElementById('host').style.width = '1042px'; });
+    await mount(extreme, { initial: extremeSnapshot });
+    await waitReady(extreme);
+    const extremeIssues = await layoutOverflowReport(extreme);
+    assert(extremeIssues.length === 0, `极端大数字布局溢出：${extremeIssues.slice(0, 4).join('；')}`);
+    const shrunk = await extreme.evaluate(() => ({
+      kpi: document.getElementById('host').shadowRoot.querySelector('.kpi-value')?.style.fontSize || '',
+    }));
+    assert(shrunk.kpi !== '', '极端大数字应触发 KPI 数字自动缩小');
+    await extreme.close();
   });
 
   await step('同一容器在 980px 与 600px 下保持可用；窄容器按周聚合', async () => {

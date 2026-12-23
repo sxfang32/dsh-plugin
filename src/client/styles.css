@@ -70,7 +70,7 @@
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 12.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -183,7 +183,7 @@ html.theme-changing * {
   background: var(--ink);
   color: var(--surface);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   transition: top 0.15s ease;
 }
@@ -196,7 +196,7 @@ html.theme-changing * {
   display: inline-block;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.04em;
   line-height: 1.4;
@@ -210,7 +210,7 @@ html.theme-changing * {
   gap: 3px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1.3;
@@ -245,7 +245,7 @@ html.theme-changing * {
   gap: 16px;
   width: min(1440px, 100%);
   margin: 0 auto;
-  padding: 24px 34px 14px;
+  padding: 20px 28px 12px;
 }
 
 /* DSH's macOS window chrome overlays the top of main-panel entry pages. */
@@ -290,7 +290,7 @@ html.theme-changing * {
 .brand-name {
   margin: 0;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.1;
@@ -323,7 +323,7 @@ html.theme-changing * {
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
@@ -379,7 +379,7 @@ html.theme-changing * {
 .page {
   width: min(1440px, 100%);
   margin: 0 auto;
-  padding: 0 34px 38px;
+  padding: 0 28px 30px;
 }
 
 .toolbar {
@@ -411,7 +411,7 @@ html.theme-changing * {
   border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
@@ -432,13 +432,13 @@ html.theme-changing * {
 .segmented.small button {
   min-height: 28px;
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .date-range {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
   white-space: nowrap;
@@ -450,7 +450,7 @@ html.theme-changing * {
   gap: 9px;
   margin-left: auto;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -475,7 +475,7 @@ html.theme-changing * {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
@@ -504,9 +504,9 @@ html.theme-changing * {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.88fr);
-  gap: 38px;
-  min-height: 224px;
-  padding: 24px 28px 22px;
+  gap: 28px;
+  min-height: 190px;
+  padding: 18px 22px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--surface-2);
@@ -534,7 +534,7 @@ html.theme-changing * {
 
 .hero-zh {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.02em;
 }
 
@@ -542,10 +542,12 @@ html.theme-changing * {
   display: flex;
   align-items: baseline;
   gap: 2px;
-  margin: 16px 0 0;
+  min-width: 0;
+  max-width: 100%;
+  margin: 10px 0 0;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: clamp(44px, 5.2vw, 72px);
+  font-size: clamp(30px, 3.8cqw, 48px);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -563,7 +565,7 @@ html.theme-changing * {
   padding-bottom: 0.34em;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.2;
@@ -574,10 +576,10 @@ html.theme-changing * {
   align-items: center;
   flex-wrap: wrap;
   gap: 5px 8px;
-  min-height: 28px;
-  margin-top: 14px;
+  min-height: 24px;
+  margin-top: 10px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -602,7 +604,7 @@ html.theme-changing * {
   border-radius: 999px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 500;
 }
 
@@ -636,22 +638,22 @@ html.theme-changing * {
   gap: 12px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
 
 .hero-spark-head span:first-child {
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
 }
 
 .hero-spark {
   position: relative;
   width: 100%;
-  height: 94px;
-  margin: 3px 0 7px;
+  height: 82px;
+  margin: 2px 0 5px;
 }
 
 .hero-spark svg {
@@ -707,8 +709,9 @@ html.theme-changing * {
   background: var(--tooltip-bg);
   box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.45);
   color: var(--tooltip-ink);
+  max-width: calc(100% - 12px);
   pointer-events: none;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hero-spark-tooltip[hidden] {
@@ -719,19 +722,22 @@ html.theme-changing * {
   display: block;
   margin-bottom: 3px;
   color: var(--tooltip-muted);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.35;
 }
 
 .spark-tip-value {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
 .spark-tip-value strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-num);
-  font-size: 16px;
+  font-size: 14.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -747,24 +753,25 @@ html.theme-changing * {
 .hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-top: 11px;
+  gap: 10px;
+  padding-top: 9px;
   border-top: 1px solid var(--line);
 }
 
 .hero-fact-label {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .hero-fact-value {
-  margin-top: 3px;
+  max-width: 100%;
+  margin-top: 2px;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 18px;
+  font-size: 14.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -779,8 +786,8 @@ html.theme-changing * {
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .kpi {
@@ -788,7 +795,7 @@ html.theme-changing * {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 18px 20px 14px;
+  padding: 14px 16px 11px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -816,7 +823,7 @@ html.theme-changing * {
 .kpi::before {
   position: absolute;
   top: 0;
-  left: 20px;
+  left: 16px;
   width: 30px;
   height: 3px;
   border-radius: 0 0 4px 4px;
@@ -833,7 +840,7 @@ html.theme-changing * {
 
 .kpi-label {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.005em;
   line-height: 1.4;
@@ -842,7 +849,7 @@ html.theme-changing * {
 .kpi-code {
   color: var(--faint);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.09em;
   line-height: 1.4;
   white-space: nowrap;
@@ -852,21 +859,22 @@ html.theme-changing * {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .kpi-value-wrap {
   display: flex;
   align-items: baseline;
   min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
 }
 
 .kpi-value {
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: clamp(26px, 2.5vw, 36px);
+  font-size: clamp(19px, 1.9cqw, 27px);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -877,13 +885,13 @@ html.theme-changing * {
   margin-left: 5px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: -0.02em;
 }
 
 .kpi-spark {
-  width: 68px;
-  height: 36px;
+  width: 60px;
+  height: 32px;
   flex: none;
   margin-bottom: 2px;
   opacity: 0.94;
@@ -900,10 +908,10 @@ html.theme-changing * {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 6px;
+  margin-top: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.45;
 }
 
@@ -916,7 +924,7 @@ html.theme-changing * {
 
 .kpi-foot .delta {
   flex: none;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -927,8 +935,8 @@ html.theme-changing * {
 .primary-grid,
 .secondary-grid {
   display: grid;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 14px;
+  margin-top: 14px;
   align-items: stretch;
 }
 
@@ -942,7 +950,7 @@ html.theme-changing * {
 
 .panel {
   min-width: 0;
-  padding: 22px 24px 20px;
+  padding: 18px 20px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--surface);
@@ -959,8 +967,8 @@ html.theme-changing * {
 }
 
 .table-panel {
-  margin-top: 16px;
-  padding-bottom: 16px;
+  margin-top: 14px;
+  padding-bottom: 14px;
   animation-delay: 0.2s;
 }
 
@@ -968,13 +976,13 @@ html.theme-changing * {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .panel h2 {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   color: var(--ink);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -983,7 +991,7 @@ html.theme-changing * {
 .panel-sub {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1002,17 +1010,17 @@ html.theme-changing * {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 15px;
-  margin-top: 11px;
+  gap: 6px 12px;
+  margin-top: 8px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
 .trend-meta strong {
   color: var(--ink-2);
   font-family: var(--font-num);
-  font-size: 14.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -1027,7 +1035,7 @@ html.theme-changing * {
   background: var(--surface-2);
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.02em;
   line-height: 1.4;
   white-space: nowrap;
@@ -1039,7 +1047,7 @@ html.theme-changing * {
   background: var(--surface);
   color: var(--ink-2);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1049,7 +1057,7 @@ html.theme-changing * {
 
 .meta-chip--filter span:last-child {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1;
 }
 
@@ -1080,7 +1088,7 @@ html.theme-changing * {
 .axis-label {
   fill: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.02em;
 }
 
@@ -1150,7 +1158,7 @@ html.theme-changing * {
   justify-content: space-between;
   gap: 8px;
   color: var(--tooltip-ink);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -1174,8 +1182,11 @@ html.theme-changing * {
 }
 
 .tip-total strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-num);
-  font-size: 26px;
+  font-size: 23.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1184,13 +1195,13 @@ html.theme-changing * {
 
 .tip-unit {
   color: var(--tooltip-muted);
-  font-size: 10.5px;
+  font-size: 10px;
 }
 
 .tip-total .delta {
   margin-left: auto;
   color: var(--tooltip-muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -1213,7 +1224,7 @@ html.theme-changing * {
   align-items: center;
   gap: 6px;
   color: var(--tooltip-muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   line-height: 1.4;
 }
 
@@ -1226,10 +1237,12 @@ html.theme-changing * {
 }
 
 .tip-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin-left: auto;
   color: var(--tooltip-ink);
   font-family: var(--font-num);
-  font-size: 12.5px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -1250,7 +1263,7 @@ html.theme-changing * {
   padding-top: 8px;
   border-top: 1px solid var(--tooltip-line);
   color: var(--tooltip-muted);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
@@ -1278,7 +1291,7 @@ html.theme-changing * {
   border-radius: 8px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -1317,7 +1330,7 @@ html.theme-changing * {
   gap: 5px;
   margin-left: auto;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -1344,7 +1357,7 @@ html.theme-changing * {
   padding-top: 9px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .chart-data summary {
@@ -1390,7 +1403,7 @@ html.theme-changing * {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: 10.5px;
 }
 
 .data-table th,
@@ -1407,7 +1420,7 @@ html.theme-changing * {
   top: 0;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -1419,14 +1432,14 @@ html.theme-changing * {
 .data-table td {
   color: var(--ink-2);
   font-family: var(--font-num);
-  font-size: 12.5px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
 .data-table td:first-child {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 10.5px;
 }
 
 .data-table tr:last-child td {
@@ -1511,7 +1524,7 @@ html.theme-changing * {
 .donut-center-value {
   display: block;
   font-family: var(--font-num);
-  font-size: 34px;
+  font-size: 27px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -1522,7 +1535,7 @@ html.theme-changing * {
   display: block;
   margin-top: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
@@ -1553,7 +1566,7 @@ html.theme-changing * {
   border-radius: 10px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.4;
   text-align: left;
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
@@ -1590,7 +1603,7 @@ html.theme-changing * {
 .mix-row-value {
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -1599,7 +1612,7 @@ html.theme-changing * {
   width: 42px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   text-align: right;
 }
 
@@ -1613,14 +1626,14 @@ html.theme-changing * {
   padding-top: 10px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
 .mix-foot strong {
   color: var(--ink-2);
   font-family: var(--font-num);
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -1632,7 +1645,7 @@ html.theme-changing * {
 .model-scope-tag {
   color: var(--faint);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
   line-height: 1.4;
   white-space: nowrap;
@@ -1672,7 +1685,7 @@ html.theme-changing * {
 .account-filter-label {
   margin-right: 2px;
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
 }
 
@@ -1686,7 +1699,7 @@ html.theme-changing * {
   background: var(--surface);
   color: var(--muted);
   font: inherit;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.3;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -1742,7 +1755,7 @@ html.theme-changing * {
 .model-rank {
   color: var(--faint);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
@@ -1761,7 +1774,7 @@ html.theme-changing * {
 .model-name {
   overflow: hidden;
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -1773,7 +1786,7 @@ html.theme-changing * {
   margin-top: 1px;
   overflow: hidden;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1783,7 +1796,7 @@ html.theme-changing * {
   flex: none;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
@@ -1819,20 +1832,23 @@ html.theme-changing * {
   align-items: flex-end;
   gap: 2px;
   min-width: 94px;
+  max-width: 160px;
 }
 
 .model-value {
+  max-width: 100%;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 18px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .model-sessions {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -1847,7 +1863,7 @@ html.theme-changing * {
   padding-top: 10px;
   border-top: 1px solid var(--line);
   color: var(--faint);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
@@ -1864,7 +1880,7 @@ html.theme-changing * {
   border-radius: 5px;
   background: none;
   color: var(--ink-2);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -1899,14 +1915,14 @@ html.theme-changing * {
   padding-top: 3px;
   color: var(--faint);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
 .signal-label {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.09em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1916,17 +1932,18 @@ html.theme-changing * {
   margin: 4px 0 5px;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 25px;
+  font-size: 20px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.12;
+  white-space: nowrap;
 }
 
 .signal-desc {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
@@ -1971,7 +1988,7 @@ html.theme-changing * {
 .top-session-title {
   overflow: hidden;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.45;
   text-overflow: ellipsis;
@@ -1981,7 +1998,7 @@ html.theme-changing * {
 .top-session-value {
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 14px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1.2;
@@ -2046,7 +2063,7 @@ html.theme-changing * {
   outline: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 11px;
 }
 
 .search-box input::placeholder {
@@ -2066,7 +2083,7 @@ html.theme-changing * {
   padding: 0 13px;
   border: 1px solid transparent;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -2097,7 +2114,7 @@ html.theme-changing * {
   min-height: 28px;
   margin: 7px 0 2px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.45;
 }
 
@@ -2121,7 +2138,7 @@ html.theme-changing * {
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
@@ -2139,7 +2156,7 @@ html.theme-changing * {
   border-radius: 50%;
   background: var(--line);
   color: var(--ink-2);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
 }
 
@@ -2162,7 +2179,7 @@ html.theme-changing * {
   border-bottom: 1px solid var(--line-strong);
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.4;
@@ -2195,7 +2212,7 @@ html.theme-changing * {
 .sort-arrow {
   display: inline-block;
   width: 13px;
-  font-size: 10.5px;
+  font-size: 10px;
   text-align: center;
   color: var(--faint);
 }
@@ -2233,7 +2250,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .session-table td {
   padding: 10px;
   vertical-align: middle;
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -2241,7 +2258,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .session-table td.num {
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 14px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   text-align: right;
@@ -2255,7 +2272,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .session-table td.num .date-cell {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 500;
 }
 
@@ -2274,7 +2291,7 @@ th:not([aria-sort]) .sort-arrow::before {
   border-radius: 5px;
   background: none;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.45;
   text-align: left;
@@ -2306,7 +2323,7 @@ th:not([aria-sort]) .sort-arrow::before {
   margin-top: 3px;
   color: var(--faint);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.01em;
   line-height: 1.4;
 }
@@ -2319,7 +2336,7 @@ th:not([aria-sort]) .sort-arrow::before {
   border-radius: 7px;
   background: var(--bg);
   color: var(--ink-2);
-  font-size: 11.5px;
+  font-size: 10.5px;
   line-height: 1.25;
   white-space: nowrap;
 }
@@ -2341,7 +2358,7 @@ th:not([aria-sort]) .sort-arrow::before {
   border-radius: 6px;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2350,7 +2367,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .date-cell {
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2361,7 +2378,7 @@ th:not([aria-sort]) .sort-arrow::before {
   gap: 7px;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -2403,7 +2420,7 @@ th:not([aria-sort]) .sort-arrow::before {
 
 .empty-title {
   color: var(--ink);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -2411,7 +2428,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .empty-text {
   margin: 5px 0 13px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -2425,7 +2442,7 @@ th:not([aria-sort]) .sort-arrow::before {
   padding-top: 11px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.45;
 }
 
@@ -2464,7 +2481,7 @@ th:not([aria-sort]) .sort-arrow::before {
   min-width: 54px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10px;
   text-align: center;
 }
 
@@ -2480,7 +2497,7 @@ th:not([aria-sort]) .sort-arrow::before {
   gap: 8px 16px;
   padding: 24px 4px 4px;
   color: var(--faint);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.5;
 }
 
@@ -2575,7 +2592,7 @@ th:not([aria-sort]) .sort-arrow::before {
   gap: 8px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   line-height: 1.4;
 }
@@ -2615,7 +2632,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .drawer-title {
   margin: 7px 0 9px;
   color: var(--ink);
-  font-size: 27px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -2627,7 +2644,7 @@ th:not([aria-sort]) .sort-arrow::before {
   flex-wrap: wrap;
   gap: 6px 10px;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   line-height: 1.5;
 }
 
@@ -2664,10 +2681,12 @@ th:not([aria-sort]) .sort-arrow::before {
   display: flex;
   align-items: baseline;
   gap: 5px;
+  min-width: 0;
+  max-width: 100%;
   margin-top: 9px;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 42px;
+  font-size: 32px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -2685,7 +2704,7 @@ th:not([aria-sort]) .sort-arrow::before {
   margin-top: 9px;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.5;
 }
 
@@ -2700,7 +2719,7 @@ th:not([aria-sort]) .sort-arrow::before {
   gap: 10px;
   margin: 0 0 9px;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.5;
@@ -2742,7 +2761,7 @@ th:not([aria-sort]) .sort-arrow::before {
   gap: 8px;
   padding: 5px 0;
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -2764,7 +2783,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .drawer-mix-row strong {
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -2818,7 +2837,7 @@ th:not([aria-sort]) .sort-arrow::before {
 
 .drawer-stat dt {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
@@ -2826,7 +2845,7 @@ th:not([aria-sort]) .sort-arrow::before {
   margin-top: 5px;
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 20px;
+  font-size: 18px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   line-height: 1.1;
@@ -2845,7 +2864,7 @@ th:not([aria-sort]) .sort-arrow::before {
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   line-height: 1.5;
 }
 
@@ -2856,7 +2875,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .drawer-cost-row strong {
   color: var(--ink-2);
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: 11.5px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -2869,13 +2888,13 @@ th:not([aria-sort]) .sort-arrow::before {
 
 .drawer-cost-row.total strong {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 14.5px;
 }
 
 .drawer-footnote {
   margin-top: 9px;
   color: var(--faint);
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.55;
 }
 
@@ -2905,7 +2924,7 @@ th:not([aria-sort]) .sort-arrow::before {
   background: var(--tooltip-bg);
   box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45);
   color: var(--tooltip-ink);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.5;
   text-align: center;
   opacity: 0;
@@ -2935,7 +2954,7 @@ th:not([aria-sort]) .sort-arrow::before {
   border-radius: 12px;
   background: color-mix(in srgb, var(--dsw-alias-state-warn-primary, #f59e0b) 9%, var(--surface));
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
@@ -2959,7 +2978,7 @@ th:not([aria-sort]) .sort-arrow::before {
   min-width: 118px;
   min-height: 36px;
   padding: 6px 30px 6px 10px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .sort-select > svg {
@@ -3011,7 +3030,7 @@ th:not([aria-sort]) .sort-arrow::before {
 
 .range-overlay-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -3019,7 +3038,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .range-overlay-text {
   margin: 0 0 3px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -3029,7 +3048,7 @@ th:not([aria-sort]) .sort-arrow::before {
 
 .data-meta {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -3065,7 +3084,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .tl-state-title {
   margin: 0;
   color: var(--ink);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -3083,7 +3102,7 @@ th:not([aria-sort]) .sort-arrow::before {
 .tl-state-text {
   margin: 0;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 11.5px;
   line-height: 1.5;
 }
 
@@ -3091,14 +3110,14 @@ th:not([aria-sort]) .sort-arrow::before {
   max-width: 420px;
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
 .tl-state-error {
   max-width: 460px;
   color: var(--bad);
-  font-size: 12.5px;
+  font-size: 11px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -3356,7 +3375,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .session-table td.num .date-cell {
-    font-size: 11.5px;
+    font-size: 10.5px;
   }
 
   .session-table td.table-empty {
@@ -3412,7 +3431,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .hero-total {
-    font-size: clamp(38px, 9vw, 52px);
+    font-size: clamp(28px, 7.4cqw, 38px);
   }
 
   .kpi-grid {
@@ -3420,11 +3439,11 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .kpi {
-    padding: 17px 18px 13px;
+    padding: 14px 15px 11px;
   }
 
   .kpi-value {
-    font-size: 34px;
+    font-size: 25px;
   }
 
   .kpi-spark {
@@ -3448,7 +3467,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .model-value {
-    font-size: 16px;
+    font-size: 14.5px;
   }
 
   .mix-content {
@@ -3466,7 +3485,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .panel h2 {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .trend-head-controls {
@@ -3505,7 +3524,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .hero-total {
-    font-size: clamp(32px, 10.5vw, 42px);
+    font-size: clamp(26px, 7.2cqw, 34px);
   }
 
   .hero-facts {
@@ -3513,7 +3532,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .hero-fact-value {
-    font-size: 16px;
+    font-size: 13.5px;
   }
 
   .hero-spark {
@@ -3556,16 +3575,16 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .drawer-title {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .drawer-total {
-    font-size: 34px;
+    font-size: 27px;
   }
 
   .page-footer {
     padding-top: 20px;
-    font-size: 10.5px;
+    font-size: 10px;
   }
 }
 
@@ -3589,7 +3608,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .kpi-value {
-    font-size: 31px;
+    font-size: 21px;
   }
 
   .kpi-spark {
@@ -3597,7 +3616,7 @@ th:not([aria-sort]) .sort-arrow::before {
   }
 
   .hero-fact-value {
-    font-size: 15px;
+    font-size: 12.5px;
   }
 
   .model-share {

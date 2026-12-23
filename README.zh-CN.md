@@ -35,7 +35,7 @@ DSH 自带的用量视图能告诉你当前会话用了多少；Token Lens 想�
 - **会话详情**：逐轮用量图（附可展开的数据表）、构成、统计和费用拆分；长会话展示最近 16 轮并明确标出总轮数。
 - **可访问性**：语义化标题、键盘操作、焦点陷阱/归还、抽屉背景 `inert`、`aria-live` 表格结果提示、可展开的逐轮数据表；支持 `prefers-reduced-motion`。
 - **原生主题**：所有样式消费 DSH `--dsw-*` 变量并跟随宿主的明暗主题；强调绿色统一为 `#3BA08E`，用于图表和标记。页面运行在 Shadow DOM 中，不使用 iframe，也不会把样式泄漏到宿主。
-- **所有 Token 数字都是带千分位逗号的完整整数**（例如 `9,534,330`），不使用 K/M/B；金额为人民币两位小数。
+- **所有 Token 数字都是带千分位逗号的完整整数**（例如 `9,534,330`），不使用 K/M/B；金额为人民币两位小数。长数字会在卡片、标题或坐标轴内自动缩放，避免被裁切；整体版式适配 DSH 主面板，保持紧凑。
 
 ## 安装
 
@@ -162,7 +162,7 @@ Host 入口是 `index.js`，纯聚合逻辑在 `src/host/usage.js`。只通过 D
 npm install            # 安装测试用 playwright-core
 npm run build          # 重新生成 client.js
 npm test               # Host 聚合与 RPC 单元测试（18 项）
-npm run test:ui        # 组件级交互检查（20 项，需要本机 Chrome）
+npm run test:ui        # 组件级交互检查（21 项，需要本机 Chrome）
 node --check index.js && node --check client.js
 ```
 

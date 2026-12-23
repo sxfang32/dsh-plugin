@@ -1362,11 +1362,16 @@ function mountTokenLens(root, options) {
     if (!wrap || !canvas) return;
 
     const W = Math.max(240, Math.floor(wrap.clientWidth || 640));
-    const H = W < 520 ? 244 : 292;
-    const left = W < 360 ? 64 : 72;
+    const ctx = getChartContext();
+    const axisMaxLabel = formatInteger(ctx.niceMax);
+    const H = W < 520 ? 224 : 264;
+    const left = Math.min(
+      Math.max(W < 360 ? 48 : 56, Math.ceil(axisMaxLabel.length * 6.1) + 16),
+      Math.floor(W * 0.46),
+    );
     const right = 12;
-    const top = 14;
-    const bottom = 32;
+    const top = 12;
+    const bottom = 28;
     const plotW = W - left - right;
     const plotH = H - top - bottom;
     const count = Math.max(buildBuckets().length, 1);
@@ -1377,7 +1382,6 @@ function mountTokenLens(root, options) {
         ? Math.min(34, slot * 0.5)
         : Math.max(5, Math.min(18, slot * 0.56));
 
-    const ctx = getChartContext();
     const layout = { W, H, left, right, top, bottom, plotW, plotH, slot, barW };
     chartGeometry = { ...layout, count: ctx.buckets.length };
 
@@ -1604,6 +1608,7 @@ function mountTokenLens(root, options) {
       }
       const wrap = $('#chartWrap');
       if (!wrap) return;
+      fitNumberElements();
       const width = Math.max(240, Math.floor(wrap.clientWidth || 0));
       if (!chartGeometry || chartGeometry.W !== width) drawChart();
     });
@@ -2337,6 +2342,7 @@ function mountTokenLens(root, options) {
     scrim.hidden = false;
     $('#pageShell').inert = true;
     app.classList.add('drawer-open');
+    fitNumberElements();
     requestAnimationFrame(() => {
       drawer.querySelector('[data-action="close-drawer"]')?.focus({ preventScroll: true });
     });
@@ -2446,6 +2452,38 @@ function mountTokenLens(root, options) {
       if (chart) chart.focus({ preventScroll: true });
     }
     applyPendingFocus();
+    fitNumberElements();
+  }
+
+  function fitNumberToBox(container, targetSelector, minSize) {
+    const target = targetSelector ? container.querySelector(targetSelector) : container;
+    if (!target) return;
+    target.style.fontSize = '';
+    if (!container.clientWidth) return;
+    let size = Number.parseFloat(getComputedStyle(target).fontSize) || 16;
+    let attempts = 0;
+    while (container.scrollWidth > container.clientWidth + 0.5 && size > minSize && attempts < 80) {
+      size = Math.max(minSize, size - 0.5);
+      target.style.fontSize = `${size}px`;
+      attempts += 1;
+    }
+  }
+
+  function fitNumberElements() {
+    if (!uiReady) return;
+    const groups = [
+      ['.hero-total', '.hero-number', 18],
+      ['.kpi-value-wrap', '.kpi-value', 10.5],
+      ['.hero-fact-value', null, 10.5],
+      ['.signal-value', null, 12],
+      ['.model-value-wrap', '.model-value', 10.5],
+      ['.drawer-total', 'span:first-child', 14],
+    ];
+    for (const [containerSelector, targetSelector, minSize] of groups) {
+      for (const container of $$(containerSelector)) {
+        fitNumberToBox(container, targetSelector, minSize);
+      }
+    }
   }
 
   /* ========================================================================
@@ -2461,6 +2499,7 @@ function mountTokenLens(root, options) {
     renderModelPanel();
     renderSignalPanel();
     renderTable();
+    fitNumberElements();
   }
 
   function resetScope(options = {}) {
